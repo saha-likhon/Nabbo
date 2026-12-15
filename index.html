@@ -173,6 +173,14 @@ section{padding:80px 0}
 }
 @media(max-width:600px){.card,.card.w3,.card.w4{grid-column:1/-1}.band{padding:48px 22px}.c1{left:-2%}.c2{right:-4%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* screenshots */
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.shots figure{margin:0;text-align:center}
+.shots img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 28px rgba(0,0,0,.14))}
+.shots figcaption{margin-top:12px;font-size:14px;color:var(--mute);font-weight:600}
+@media(max-width:900px){.shots{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.shots{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -196,7 +204,7 @@ section{padding:80px 0}
 
 <header id="top"><div class="wrap nav">
 <a class="brand" href="#top"><span class="crow" role="img" aria-label="Yoink crow logo"></span>Yoink</a>
-<nav class="links" aria-label="Primary"><a href="#features">Features</a><a href="#how">How it works</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub</a>
+<nav class="links" aria-label="Primary"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub</a>
 <a class="btn btn-gold btn-sm" href="https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta.3/Yoink-0.1.0-beta.3-arm64.apk" rel="noopener">Download <span class="pill">Beta</span></a></nav>
 </div></header>
 
@@ -236,6 +244,17 @@ section{padding:80px 0}
 <div class="card w3"><div class="ic"><svg class="i"><use href="#term"/></svg></div><h3>Custom commands</h3><p>Fine-tune downloads with your own yt-dlp options.</p><pre><i>-f</i> bestaudio <i>-x</i> --audio-format mp3</pre></div>
 <div class="card w3"><div class="ic"><svg class="i"><use href="#pal"/></svg></div><h3>Dynamic colour</h3><p>The interface adapts to your Android wallpaper colours.</p><div class="sw" aria-hidden="true"><span style="background:#f2b134"></span><span style="background:#e07a5f"></span><span style="background:#3d85c6"></span><span style="background:#6aa84f"></span><span style="background:#8e7cc3"></span></div></div>
 <div class="card w3"><div class="ic"><svg class="i"><use href="#globe"/></svg></div><h3>English and Bangla</h3><p>Use Yoink in English or in Bangla (বাংলা).</p></div>
+</div></div></section>
+
+
+<section id="screenshots"><div class="wrap">
+<div class="head"><h2>See it in action.</h2><p class="lead">Real screens from the app — paste a link, manage your history, and tune every detail.</p></div>
+<div class="shots">
+<figure><img src="assets/screenshots/home.png" alt="Yoink home screen — paste a video or audio link" width="544" height="1153" loading="lazy"><figcaption>Home</figcaption></figure>
+<figure><img src="assets/screenshots/history.png" alt="Yoink download history with search and filters" width="544" height="1153" loading="lazy"><figcaption>History</figcaption></figure>
+<figure><img src="assets/screenshots/settings.png" alt="Yoink settings — general, directory, format, network and more" width="544" height="1153" loading="lazy"><figcaption>Settings</figcaption></figure>
+<figure><img src="assets/screenshots/format.png" alt="Yoink format settings — MP4, MP3, subtitles and thumbnails" width="544" height="1153" loading="lazy"><figcaption>Format</figcaption></figure>
+<figure><img src="assets/screenshots/look-feel.png" alt="Yoink look and feel — themes and colour palettes" width="544" height="1153" loading="lazy"><figcaption>Look &amp; feel</figcaption></figure>
 </div></div></section>
 
 <section id="how" class="soft"><div class="wrap">

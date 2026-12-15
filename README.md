@@ -38,7 +38,17 @@ Paste a link, pick the quality, download — that's it.
 
 ## Screenshots
 
-Real device screenshots will be added here soon. *(No mockups — when this section fills in, every image will be an actual capture from the app.)*
+Real captures from the app on Android — no mockups.
+
+<div align="center">
+
+<img src="assets/screenshots/home.png" width="170" alt="Yoink home screen — paste a link to get started">
+<img src="assets/screenshots/history.png" width="170" alt="Yoink download history">
+<img src="assets/screenshots/settings.png" width="170" alt="Yoink settings">
+<img src="assets/screenshots/format.png" width="170" alt="Yoink format settings — video, audio, subtitles">
+<img src="assets/screenshots/look-feel.png" width="170" alt="Yoink look and feel — theme and colour palette">
+
+</div>
 
 ## Download
 

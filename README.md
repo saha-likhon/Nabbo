@@ -12,14 +12,14 @@ Paste a link, pick the quality, download — that's it.
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](#installation)
 [![Built with yt-dlp](https://img.shields.io/badge/engine-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
 
-[**Download Yoink v0.1.0-beta.3 (APK, arm64)**](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta.3/Yoink-0.1.0-beta.3-arm64.apk)
+[**Download Yoink v0.1 Beta (APK, 64-bit)**](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/Yoink-0.1.0-beta-arm64-v8a.apk) · [32-bit](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/Yoink-0.1.0-beta-armeabi-v7a.apk)
 · [All releases](https://github.com/saha-likhon/Yoink/releases)
 · [Website](https://getyoink.asf.run/)
 · [Report an issue](https://github.com/saha-likhon/Yoink/issues)
 
 </div>
 
-> **Beta notice:** Yoink is in public beta. The current build (0.1.0-beta.3) works on the maintainer's Android 13 phone; fetching a link can take a little time, and rough edges are expected. Bug reports are welcome.
+> **Beta notice:** Yoink is in public beta. The current build is v0.1 Beta for Android 8.0 and above; fetching a link can take a little time, and rough edges are expected. Bug reports are welcome.
 
 ## Features
 
@@ -38,28 +38,32 @@ Paste a link, pick the quality, download — that's it.
 
 ## Screenshots
 
-Real captures from the app on Android — no mockups.
+Real captures from Yoink v0.1 Beta on Android — no mockups. Home · Set up download · Choose format · Downloads · History · Settings · Format · Custom command · Network · About.
 
 <div align="center">
-
-<img src="assets/screenshots/home.png" width="170" alt="Yoink home screen — paste a link to get started">
-<img src="assets/screenshots/history.png" width="170" alt="Yoink download history">
-<img src="assets/screenshots/settings.png" width="170" alt="Yoink settings">
-<img src="assets/screenshots/format.png" width="170" alt="Yoink format settings — video, audio, subtitles">
-<img src="assets/screenshots/look-feel.png" width="170" alt="Yoink look and feel — theme and colour palette">
-
+<img src="assets/screenshots/home.svg" width="170" alt="Yoink home screen — paste a video or audio link">
+<img src="assets/screenshots/setup-download.svg" width="170" alt="Set up this download — type, format and quality options">
+<img src="assets/screenshots/choose-format.svg" width="170" alt="Choose format — suggested, audio and video formats with sizes">
+<img src="assets/screenshots/downloads.svg" width="170" alt="Downloads running with progress">
+<img src="assets/screenshots/history.svg" width="170" alt="Download history with search and filters">
+<img src="assets/screenshots/settings.svg" width="170" alt="Yoink settings">
+<img src="assets/screenshots/format.svg" width="170" alt="Format settings — video, audio, subtitles and thumbnails">
+<img src="assets/screenshots/custom-command.svg" width="170" alt="Custom yt-dlp command templates and shortcuts">
+<img src="assets/screenshots/network.svg" width="170" alt="Network settings — fragments, retries and proxy">
+<img src="assets/screenshots/about.svg" width="170" alt="About Yoink — version, support and credits">
 </div>
 
 ## Download
 
 | Version | File | Notes |
 | --- | --- | --- |
-| **0.1.0-beta.3** (latest beta) | [Yoink-0.1.0-beta.3-arm64.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta.3/Yoink-0.1.0-beta.3-arm64.apk) | arm64-v8a, ~65 MB |
+| **v0.1 Beta** (latest beta) | [Yoink-0.1.0-beta-arm64-v8a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/Yoink-0.1.0-beta-arm64-v8a.apk) | 64-bit arm64-v8a, 33.2 MB — most phones |
+| **v0.1 Beta** | [Yoink-0.1.0-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/Yoink-0.1.0-beta-armeabi-v7a.apk) | 32-bit armeabi-v7a, 31.6 MB — older phones |
 
-SHA-256 of the beta.3 APK:
+SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/SHA256SUMS.txt) on the release. 64-bit APK:
 
 ```
-ed506974f34abcc4fbb7ef2ba23a6724bda318ad19cf49c7aedf1f06a799667c
+e3741fee11f9d78dfe37dc44971e12d3517224f91c504df2e7baf448dcbec594
 ```
 
 Older and future builds live on the [Releases page](https://github.com/saha-likhon/Yoink/releases).
@@ -68,7 +72,7 @@ Older and future builds live on the [Releases page](https://github.com/saha-likh
 
 1. Download the APK from the link above.
 2. Open it and allow installs from your browser or file manager when Android asks.
-3. Yoink needs **Android 8.0 or newer** and an **arm64** device (almost every phone from the last several years).
+3. Yoink needs **Android 8.0 or newer**. Use the 64-bit APK on most modern phones and the 32-bit APK on older phones.
 4. Files save to `Download/Yoink` by default — you can change this in Settings.
 
 Yoink is not on the Google Play Store; GitHub Releases is the only official download source.

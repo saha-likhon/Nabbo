@@ -132,6 +132,10 @@ Yoink stands on excellent open-source work:
 - [youtubedl-android](https://github.com/yausername/youtubedl-android) — yt-dlp, Python and FFmpeg on Android
 - [FFmpeg](https://ffmpeg.org) — merging, converting and embedding
 
+## Support
+
+Yoink is free and ad-free. If it helps you, you can support its development: **[Support page](https://getyoink.asf.run/support)** — Send Money with the bKash app or any bank app (Bangla QR). · বাংলা: অ্যাপটি কাজে লাগলে সাপোর্ট পেজ থেকে Send Money করে পাশে থাকতে পারেন।
+
 ## License
 
 Yoink is free software licensed under the [GNU General Public License v3.0](LICENSE).

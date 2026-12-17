@@ -40,7 +40,8 @@ def probe(url):
     last = None
     for _ in range(3):
         out = subprocess.run(
-            ["yt-dlp", "--dump-single-json", "--no-playlist", "--no-warnings",
+            ["yt-dlp", "--extractor-args",
+             "youtube:player_client=android,ios,tv,web", "--dump-single-json", "--no-playlist", "--no-warnings",
              "--socket-timeout", "30", "--retries", "3",
              "--extractor-retries", "3", url],
             capture_output=True, text=True, timeout=180)
@@ -83,13 +84,15 @@ def api_download(url: str = Query(...), kind: str = Query("v"),
             raise HTTPException(400, "Bad quality.")
         fmt = (f"bestvideo[height<={value}]+bestaudio/"
                f"best[height<={value}]/best")
-        args = ["yt-dlp", "-f", fmt, "--merge-output-format", "mp4",
+        args = ["yt-dlp", "--extractor-args",
+                "youtube:player_client=android,ios,tv,web", "-f", fmt, "--merge-output-format", "mp4",
                 "--no-playlist", "--no-warnings", "--socket-timeout", "30",
                 "--retries", "5", "--fragment-retries", "5",
                 "--max-filesize", str(MAX_BYTES),
                 "-o", os.path.join(job, "%(title).80s.%(ext)s"), url]
     elif kind == "a" and value in ("mp3", "m4a"):
-        args = ["yt-dlp", "-x", "--audio-format", value, "--no-playlist",
+        args = ["yt-dlp", "--extractor-args",
+                "youtube:player_client=android,ios,tv,web", "-x", "--audio-format", value, "--no-playlist",
                 "--no-warnings", "--socket-timeout", "30", "--retries", "5",
                 "--max-filesize", str(MAX_BYTES),
                 "-o", os.path.join(job, "%(title).80s.%(ext)s"), url]

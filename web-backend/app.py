@@ -48,8 +48,12 @@ def probe(url):
         if out.returncode == 0:
             return json.loads(out.stdout)
         last = out.stderr.strip()[-300:]
-    raise HTTPException(502, "Could not fetch this link. It may be private, "
-                             "removed, or the site is slow right now.")
+    msg = ("YouTube is blocking this free server right now. "
+           "Use the Yoink app or Telegram bot for YouTube links."
+           if "youtube" in url or "youtu.be" in url else
+           "Could not fetch this link. It may be private, "
+           "removed, or the site is slow right now.")
+    raise HTTPException(502, msg)
 
 
 @app.get("/")

@@ -209,6 +209,59 @@ section{padding:80px 0}
 </div></header>
 
 <main>
+<section id="web-downloader"><div class="wrap">
+<div class="head"><h2>Download video in your browser.</h2><p class="lead">No install, no account. Paste a link, pick quality, and the file downloads right here. Free, no ads. Files up to 500 MB; for bigger files and full options, use the Yoink app.</p></div>
+<div class="webdl">
+<input id="webdl-url" type="url" placeholder="Paste a video link (YouTube, Facebook, Instagram, TikTok...)" autocomplete="off">
+<button id="webdl-fetch" class="btn btn-gold" type="button">Fetch</button>
+</div>
+<p id="webdl-status" class="fine" role="status"></p>
+<div id="webdl-result" hidden>
+<p><b id="webdl-title"></b><br><span id="webdl-meta" class="fine"></span></p>
+<div id="webdl-buttons" class="cta"></div>
+</div>
+</div></section>
+<style>
+.webdl{display:flex;gap:10px;flex-wrap:wrap}
+.webdl input{flex:1;min-width:240px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--soft);color:var(--ink)}
+</style>
+<script>
+(function(){
+var API="https://yoink-production-e79a20db.up.railway.app";
+var urlEl=document.getElementById("webdl-url"),btn=document.getElementById("webdl-fetch"),
+status=document.getElementById("webdl-status"),result=document.getElementById("webdl-result"),
+title=document.getElementById("webdl-title"),meta=document.getElementById("webdl-meta"),
+buttons=document.getElementById("webdl-buttons");
+function dl(kind,value){
+  var u=API+"/api/download?url="+encodeURIComponent(urlEl.value.trim())+"&kind="+kind+"&value="+value;
+  window.location.href=u;
+}
+btn.addEventListener("click",function(){
+  var url=urlEl.value.trim();
+  if(!url){status.textContent="Paste a link first.";return;}
+  status.textContent="Fetching info... first time can take up to a minute while the free server wakes up.";
+  result.hidden=true;buttons.innerHTML="";
+  fetch(API+"/api/probe?url="+encodeURIComponent(url)).then(function(r){
+    return r.json().then(function(d){if(!r.ok)throw new Error(d.detail||"Could not fetch this link.");return d;});
+  }).then(function(d){
+    status.textContent="";
+    title.textContent=d.title||"Untitled";
+    var mins=d.duration?Math.floor(d.duration/60)+":"+String(d.duration%60).padStart(2,"0"):"";
+    meta.textContent=[d.uploader,mins].filter(Boolean).join(" - ");
+    (d.heights||[]).forEach(function(h){
+      var b=document.createElement("button");b.className="btn btn-gold";b.type="button";
+      b.textContent="Video "+h+"p";b.onclick=function(){dl("v",h);};buttons.appendChild(b);
+    });
+    [["a","mp3","Audio MP3"],["a","m4a","Audio M4A"]].forEach(function(x){
+      var b=document.createElement("button");b.className="btn btn-ghost";b.type="button";
+      b.textContent=x[2];b.onclick=function(){dl(x[0],x[1]);};buttons.appendChild(b);
+    });
+    result.hidden=false;
+  }).catch(function(e){status.textContent=e.message;});
+});
+})();
+</script>
+
 <section class="hero" style="padding-bottom:96px"><div class="wrap">
 <div>
 <a class="tag" href="#open-source"><b>Open source</b> Free forever under GPL-3.0</a>

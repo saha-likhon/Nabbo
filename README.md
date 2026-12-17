@@ -68,6 +68,11 @@ Real captures from Yoink v0.1 Beta on Android — no mockups.
 
 Both need **Android 8.0 or above**. If one says "App not installed", try the other. SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/SHA256SUMS.txt) on the [release page](https://github.com/saha-likhon/Yoink/releases/tag/v0.1.0-beta). Yoink is not on the Google Play Store — GitHub Releases and the [official website](https://getyoink.asf.run/) are the only official download sources.
 
+
+## Telegram bot — no install needed
+
+Prefer not to install anything? [**Yoink Bot**](https://t.me/yoinkdownloader_bot) on Telegram does the same job in chat: send a link, choose video quality or MP3/M4A audio, and the file arrives right there. It also works in a browser through [Telegram Web](https://web.telegram.org/k/#@yoinkdownloader_bot) (free Telegram account, one-time login). Files up to 50 MB in chat — for bigger files and full options, use the Yoink app.
+
 ## How to use
 
 1. Copy a video or audio link, or share it to Yoink from another app.

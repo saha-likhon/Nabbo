@@ -229,7 +229,7 @@
           <div class="meta" id="updated">Updated just now</div>
         </section>
 
-        <div class="tabs" id="tabs"><button type="button" class="tabbtn on" data-tab="website">🌐 Website</button><button type="button" class="tabbtn" data-tab="bot">🤖 Telegram Bot</button></div>
+        <div class="tabs" id="tabs"><button type="button" class="tabbtn on" data-tab="website">🌐 Website</button><button type="button" class="tabbtn" data-tab="bot">🤖 Telegram Bot</button><button type="button" class="tabbtn" data-tab="visitors">👀 Visitors</button></div>
         <section class="stats">
           <div class="stat">
             <div class="stat-top">
@@ -257,6 +257,15 @@
             <div class="note">Files saved by users</div>
           </div>
         </section>
+        <section id="visitorView" style="display:none">
+  <div class="stats">
+    <div class="stat"><div class="label">Visitors (30d)</div><div class="value" id="vVisitors">–</div></div>
+    <div class="stat"><div class="label">Page views (30d)</div><div class="value" id="vViews">–</div></div>
+    <div class="stat"><div class="label">Active now</div><div class="value" id="vActive">–</div></div>
+  </div>
+  <div id="vLists"></div>
+  <p id="vNote" style="color:var(--text-2)"></p>
+</section>
 
         <section class="panel" id="panel">
           <div class="toolbar">
@@ -603,6 +612,9 @@
     state.tab = b.getAttribute('data-tab');
     var btns = document.querySelectorAll('.tabbtn');
     for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i] === b);
+    var vv = document.getElementById('visitorView');
+    if (state.tab === 'visitors') { loadVisitors(); return; }
+    if (vv) vv.style.display = 'none';
     if (state.data) renderStats(state.data);
     renderList();
   });
@@ -616,6 +628,40 @@
     renderList();
   });
 })();
+</script>
+<script>
+function loadVisitors() {
+  var view = document.getElementById('visitorView');
+  view.style.display = '';
+  fetch('/api/admin-visitors?days=30', { headers: { 'x-admin-key': state.key } })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var note = document.getElementById('vNote');
+      if (!d.configured) { note.textContent = 'Umami এখনো set করা হয়নি।'; return; }
+      if (d.error) { note.textContent = 'Umami server-এ পৌঁছানো যাচ্ছে না।'; return; }
+      note.textContent = '';
+      var s = d.stats || {};
+      function val(x) { return (x && typeof x === 'object') ? (x.value || 0) : (x || 0); }
+      document.getElementById('vVisitors').textContent = val(s.visitors);
+      document.getElementById('vViews').textContent = val(s.pageviews);
+      document.getElementById('vActive').textContent = d.active_now || 0;
+      var titles = { path: 'Top pages', referrer: 'কোথা থেকে এলো', country: 'দেশ', device: 'Device', browser: 'Browser' };
+      var html = '';
+      Object.keys(titles).forEach(function (k) {
+        var rows = (d.metrics && d.metrics[k]) || [];
+        if (!rows.length) return;
+        html += '<h3>' + titles[k] + '</h3><table>';
+        rows.forEach(function (r) {
+          html += '<tr><td>' + String(r.x || '(direct)').replace(/</g, '&lt;') + '</td><td>' + (r.y || 0) + '</td></tr>';
+        });
+        html += '</table>';
+      });
+      document.getElementById('vLists').innerHTML = html;
+    })
+    .catch(function () {
+      document.getElementById('vNote').textContent = 'Visitor হিসাব আনা যায়নি।';
+    });
+}
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/admin-sw.js').catch(function(){});}</script>
 </body>

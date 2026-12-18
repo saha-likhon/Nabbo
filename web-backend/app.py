@@ -291,6 +291,72 @@ def admin_log(request: Request):
             "latest": latest}
 
 
+_UMAMI_TOKEN = {"value": "", "at": 0}
+
+
+def _umami_headers(base):
+    key = os.environ.get("UMAMI_API_KEY", "")
+    if key:
+        return {"Authorization": "Bearer " + key}
+    now = time.time()
+    if _UMAMI_TOKEN["value"] and now - _UMAMI_TOKEN["at"] < 3600:
+        return {"Authorization": "Bearer " + _UMAMI_TOKEN["value"]}
+    body = json.dumps({
+        "username": os.environ.get("UMAMI_USERNAME", ""),
+        "password": os.environ.get("UMAMI_PASSWORD", ""),
+    }).encode()
+    req = urllib.request.Request(
+        base + "/api/auth/login", data=body, method="POST",
+        headers={"Content-Type": "application/json"})
+    data = json.loads(urllib.request.urlopen(req, timeout=15).read())
+    _UMAMI_TOKEN["value"] = data.get("token", "")
+    _UMAMI_TOKEN["at"] = now
+    return {"Authorization": "Bearer " + _UMAMI_TOKEN["value"]}
+
+
+def _umami_get(base, path, headers):
+    req = urllib.request.Request(base + path, headers=headers)
+    return json.loads(urllib.request.urlopen(req, timeout=20).read())
+
+
+def fetch_visitor_stats(days=30):
+    """Umami থেকে visitor হিসাব এনে panel-এর মতো করে সাজিয়ে দেয়।"""
+    base = os.environ.get("UMAMI_URL", "").rstrip("/")
+    site = os.environ.get("UMAMI_WEBSITE_ID", "")
+    if not base or not site:
+        return {"configured": False}
+    headers = _umami_headers(base)
+    end = int(time.time() * 1000)
+    start = end - days * 24 * 3600 * 1000
+    q = urllib.parse.urlencode({"startAt": start, "endAt": end})
+    stats = _umami_get(base, f"/api/websites/{site}/stats?{q}", headers)
+    active = _umami_get(base, f"/api/websites/{site}/active", headers)
+    out = {"configured": True, "days": days,
+           "active_now": active.get("visitors", 0) if isinstance(active, dict) else 0,
+           "stats": stats, "metrics": {}}
+    for kind in ("path", "referrer", "country", "device", "browser"):
+        mq = urllib.parse.urlencode(
+            {"startAt": start, "endAt": end, "type": kind, "limit": 10})
+        try:
+            out["metrics"][kind] = _umami_get(
+                base, f"/api/websites/{site}/metrics?{mq}", headers)
+        except Exception:
+            out["metrics"][kind] = []
+    return out
+
+
+@app.get("/api/admin-visitors")
+def admin_visitors(request: Request, days: int = Query(30)):
+    admin_key = os.environ.get("ADMIN_KEY", "")
+    key = request.headers.get("x-admin-key", "")
+    if not admin_key or not hmac.compare_digest(key, admin_key):
+        raise HTTPException(404, "Not found.")
+    days = max(1, min(days, 365))
+    try:
+        return fetch_visitor_stats(days)
+    except Exception:
+        return {"configured": True, "error": "umami unreachable"}
+
 ADMIN_HTML = open(os.path.join(os.path.dirname(__file__), "admin.html"), encoding="utf-8").read()
 
 

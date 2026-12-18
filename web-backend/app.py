@@ -39,10 +39,19 @@ LOG_FILE = "/tmp/yoink-web-log.jsonl"
 def log_event(request, event, **kw):
     ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
           or (request.client.host if request.client else ""))
+    ua = request.headers.get("user-agent", "")
+    device = ("Android" if "Android" in ua else "iPhone" if "iPhone" in ua
+              else "iPad" if "iPad" in ua else "Windows" if "Windows" in ua
+              else "Mac" if "Macintosh" in ua else "Linux" if "Linux" in ua else "Unknown")
+    browser_name = ("Chrome" if "Chrome/" in ua and "Edg/" not in ua else
+                    "Edge" if "Edg/" in ua else "Firefox" if "Firefox/" in ua
+                    else "Safari" if "Safari/" in ua else "Other")
     rec = {"time": datetime.datetime.now(datetime.timezone.utc).isoformat(),
            "event": event,
            "visitor": hashlib.sha256(ip.encode()).hexdigest()[:10] if ip else "",
            "ip": ip,
+           "device": device + " / " + browser_name,
+           "user_agent": ua[:300],
            **kw}
     LOG.append(rec)
     del LOG[:-500]
@@ -56,7 +65,7 @@ def log_event(request, event, **kw):
     if sb_url and sb_key:
         try:
             body = json.dumps({k: rec.get(k) for k in
-                ("event", "visitor", "ip", "url", "title", "kind", "value", "file", "size_mb")}).encode()
+                ("event", "visitor", "ip", "device", "user_agent", "url", "title", "kind", "value", "file", "size_mb")}).encode()
             req = urllib.request.Request(
                 sb_url + "/rest/v1/yoink_events", data=body, method="POST",
                 headers={"apikey": sb_key, "Authorization": "Bearer " + sb_key,

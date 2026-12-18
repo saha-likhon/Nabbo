@@ -13,8 +13,10 @@ import re
 import subprocess
 import tempfile
 import urllib.parse
+import datetime
+import hashlib
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.background import BackgroundTask
@@ -29,6 +31,24 @@ app.add_middleware(
 
 URL_RE = re.compile(r"^https?://\S+$")
 MAX_BYTES = 500 * 1024 * 1024
+LOG = []
+LOG_FILE = "/tmp/yoink-web-log.jsonl"
+
+
+def log_event(request, event, **kw):
+    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+          or (request.client.host if request.client else ""))
+    rec = {"time": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+           "event": event,
+           "visitor": hashlib.sha256(ip.encode()).hexdigest()[:10] if ip else "",
+           **kw}
+    LOG.append(rec)
+    del LOG[:-500]
+    try:
+        with open(LOG_FILE, "a") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
 
 
 def check_url(url):
@@ -63,9 +83,10 @@ def root():
 
 
 @app.get("/api/probe")
-def api_probe(url: str = Query(...)):
+def api_probe(request: Request, url: str = Query(...)):
     check_url(url)
     info = probe(url)
+    log_event(request, "link", url=url, title=info.get("title"))
     heights = sorted({f.get("height") for f in info.get("formats", [])
                       if f.get("height") and f.get("vcodec") not in (None, "none")},
                      reverse=True)
@@ -79,7 +100,7 @@ def api_probe(url: str = Query(...)):
 
 
 @app.get("/api/download")
-def api_download(url: str = Query(...), kind: str = Query("v"),
+def api_download(request: Request, url: str = Query(...), kind: str = Query("v"),
                  value: str = Query("720")):
     check_url(url)
     job = tempfile.mkdtemp(prefix="yoink-")
@@ -109,6 +130,8 @@ def api_download(url: str = Query(...), kind: str = Query("v"),
         subprocess.run(["rm", "-rf", job], check=False)
         raise HTTPException(502, "Download failed. Try another quality.")
     path = max(files, key=os.path.getsize)
+    log_event(request, "download", url=url, kind=kind, value=value,
+              file=os.path.basename(path), size_mb=round(os.path.getsize(path)/1048576, 2))
     filename = urllib.parse.quote(os.path.basename(path))
     return FileResponse(
         path, media_type="application/octet-stream",
@@ -116,3 +139,19 @@ def api_download(url: str = Query(...), kind: str = Query("v"),
                  f"attachment; filename*=UTF-8''{filename}"},
         background=BackgroundTask(
             lambda: subprocess.run(["rm", "-rf", job], check=False)))
+
+
+@app.get("/api/admin-log")
+def admin_log(key: str = Query("")):
+    admin_key = os.environ.get("ADMIN_KEY", "")
+    if not admin_key or key != admin_key:
+        raise HTTPException(404, "Not found.")
+    events = list(LOG)
+    if not events and os.path.exists(LOG_FILE):
+        with open(LOG_FILE) as f:
+            events = [json.loads(x) for x in f if x.strip()][-500:]
+    downloads = [e for e in events if e.get("event") == "download"]
+    return {"visitors": len({e.get("visitor") for e in events if e.get("visitor")}),
+            "links": len([e for e in events if e.get("event") == "link"]),
+            "downloads": len(downloads),
+            "latest": events[-50:][::-1]}

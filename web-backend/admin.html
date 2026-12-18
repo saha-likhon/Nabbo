@@ -4,305 +4,556 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
 <title>Yoink Admin</title>
+<link rel="icon" href="https://getyoink.asf.run/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #ffffff;
-    --text: #0d0d0d;
-    --muted: #6b6b6b;
-    --line: #ececec;
-    --soft: #fafaf7;
-    --gold: #F2B134;
-    --gold-dark: #d99a1c;
-    --danger: #c62828;
-    --radius: 18px;
+  :root{
+    --bg:#ffffff;--text:#0c0c0c;--text-2:#3d3d3d;--muted:#707070;
+    --line:#ececea;--line-2:#f3f2ee;--soft:#faf9f6;
+    --gold:#F2B134;--gold-light:#f8cf6e;--gold-dark:#d9961a;--gold-tint:#fff6e0;
+    --blue:#1d4ed8;--blue-tint:#eaf2ff;--danger:#c62828;--radius:22px;
+    --shadow-sm:0 1px 2px rgba(20,16,4,.04),0 2px 8px rgba(20,16,4,.03);
+    --shadow-md:0 1px 2px rgba(20,16,4,.04),0 12px 32px -8px rgba(20,16,4,.10);
+    --shadow-lg:0 2px 4px rgba(20,16,4,.04),0 30px 60px -20px rgba(20,16,4,.18);
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans','Hind Siliguri',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+  button{font-family:inherit}
+  svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#e6e0cf 1.1px,transparent 1.1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 20%,transparent 78%);opacity:.7}
+  .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(520px 280px at 50% -40px,rgba(242,177,52,.28),transparent 70%),radial-gradient(360px 260px at 88% 8%,rgba(248,207,110,.18),transparent 70%)}
+  .layer{position:relative;z-index:1}
+  .logo-mark{width:40px;height:40px;border-radius:12px;flex:none;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;place-items:center}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14.5px;cursor:pointer;border:none;border-radius:13px;padding:12px 18px;transition:transform .12s,box-shadow .2s,background .2s,border-color .2s,opacity .2s;white-space:nowrap}
+  .btn:disabled{opacity:.65;cursor:default}
+  .btn:active:not(:disabled){transform:translateY(1px) scale(.99)}
+  .btn.gold{color:#111;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 55%,#e8a21c 100%);box-shadow:0 10px 22px -8px rgba(242,177,52,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn.gold:hover:not(:disabled){box-shadow:0 14px 28px -8px rgba(242,177,52,.85),inset 0 1px 0 rgba(255,255,255,.55);transform:translateY(-1px)}
+  .btn.ghost{background:#fff;color:var(--text);border:1.5px solid var(--line);padding:9px 14px;font-size:13.5px;box-shadow:var(--shadow-sm)}
+  .btn.ghost:hover:not(:disabled){border-color:#dcd8cb;background:var(--soft);transform:translateY(-1px)}
+  .btn.dark{background:var(--text);color:#fff;padding:9px 14px;font-size:13.5px}
+  .btn.dark:hover:not(:disabled){background:#222;transform:translateY(-1px)}
+  .spin svg{animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #login{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+  .login-card{width:100%;max-width:420px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:28px;padding:36px 30px 30px;box-shadow:var(--shadow-lg);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+  .login-logo{width:68px;height:68px;border-radius:20px;margin:0 auto 18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px -10px rgba(242,177,52,.7),0 0 0 6px rgba(242,177,52,.12)}
+  .login-logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .login-card h2{margin:0;text-align:center;font-size:24px;font-weight:800;letter-spacing:-.025em}
+  .login-card .sub{margin:6px 0 24px;text-align:center;color:var(--muted);font-size:14px}
+  .login-card label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+  .field{position:relative}
+  .field .lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .field input{width:100%;font:inherit;font-size:15px;font-weight:500;color:var(--text);padding:14px 46px 14px 44px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+  .field input:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(242,177,52,.2)}
+  .field .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:10px;border:none;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+  .field .eye:hover{background:var(--line-2);color:var(--text)}
+  .login-card .btn.gold{width:100%;margin-top:16px;padding:14px 18px;font-size:15.5px}
+  #error{min-height:22px;margin:12px 0 0;text-align:center;color:var(--danger);font-size:14px;font-weight:700}
+  #error.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .login-foot{margin-top:6px;text-align:center;color:#9a9a95;font-size:12.5px}
+  #app{display:none}
+  .nav{position:sticky;top:0;z-index:30;height:66px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .badge-private{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px 4px 8px;border-radius:999px;background:var(--gold-tint);color:#8a5a00;border:1px solid #f6dc9d}
+  .badge-private svg{width:12px;height:12px}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+  .hero{position:relative;overflow:hidden;border-radius:28px;padding:32px 32px 30px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-md);margin-bottom:18px}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 260px at 100% 0%,rgba(242,177,52,.30),transparent 70%),radial-gradient(380px 220px at 0% 120%,rgba(248,207,110,.22),transparent 70%)}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;pointer-events:none;background-image:radial-gradient(rgba(217,150,26,.35) 1.2px,transparent 1.2px);background-size:16px 16px;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+  .hero>*{position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a5a00;background:rgba(255,246,224,.9);border:1px solid #f6dc9d;padding:5px 12px;border-radius:999px}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:#22a35a;box-shadow:0 0 0 0 rgba(34,163,90,.5);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,163,90,.5)}70%{box-shadow:0 0 0 8px rgba(34,163,90,0)}100%{box-shadow:0 0 0 0 rgba(34,163,90,0)}}
+  .hero h2{margin:14px 0 6px;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
+  .hero h2 span{background:linear-gradient(135deg,#e8a21c,#F2B134 60%,#f8cf6e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0;color:var(--text-2);font-size:15px;max-width:520px}
+  .hero .meta{margin-top:16px;font-size:13px;color:var(--muted);font-weight:500}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  .stat{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow-md);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#efe3c4}
+  .stat::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.16),transparent 70%);pointer-events:none}
+  .stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .stat .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fff6e0,#ffe9b8);color:#9a6200;border:1px solid #f6dc9d}
+  .stat .ico svg{width:21px;height:21px}
+  .stat .label{font-size:14px;font-weight:600;color:var(--muted)}
+  .stat .value{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stat .note{margin-top:10px;font-size:12.5px;color:var(--muted);font-weight:500;min-height:18px}
+  .pill{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:#eaf8f0;color:#17803f;border:1px solid #c8ecd6}
+  .pill:empty{display:none}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-md);overflow:hidden;transition:opacity .2s}
+  .panel.busy{opacity:.6}
+  .toolbar{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .toolbar h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .toolbar .count{display:block;margin-top:2px;font-size:13px;color:var(--muted);font-weight:500}
+  .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .search{position:relative}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .search input{font:inherit;font-size:14px;font-weight:500;width:290px;max-width:100%;padding:11px 14px 11px 40px;border:1.5px solid var(--line);border-radius:13px;background:var(--soft);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+  .search input:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(242,177,52,.2)}
+  .chips{display:flex;gap:6px;background:var(--soft);border:1px solid var(--line);padding:4px;border-radius:13px}
+  .chip{border:none;background:transparent;color:var(--text-2);font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s,box-shadow .15s}
+  .chip:hover{background:#fff}
+  .chip.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+  .chip .n{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--line-2);color:var(--muted)}
+  .chip.on .n{background:var(--gold-tint);color:#8a5a00}
+  #tableView{display:block;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--soft);padding:12px 18px;white-space:nowrap;border-bottom:1px solid var(--line)}
+  td{padding:15px 18px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+  tbody tr{transition:background .15s}
+  tbody tr:hover td{background:#fffcf3}
+  tbody tr:last-child td{border-bottom:none}
+  .nw{white-space:nowrap}
+  .rel{font-weight:600;color:var(--text-2);cursor:help;border-bottom:1px dotted #cfcabb}
+  .vtitle{font-weight:700;line-height:1.35;word-break:break-word}
+  .vurl{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);text-decoration:none;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:360px;transition:color .15s}
+  a.vurl:hover{color:#9a6200;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+  .dash{color:#b5b2a8}
+  .ev{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid;white-space:nowrap;text-transform:capitalize}
+  .ev::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .ev.link{background:var(--blue-tint);color:var(--blue);border-color:#cfe0ff}
+  .ev.download{background:var(--gold-tint);color:#8a5a00;border-color:#f6dc9d}
+  .ev.other{background:#f3f3f1;color:#555;border-color:#e5e4df}
+  .qual{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:9px;background:var(--soft);border:1px solid var(--line);color:var(--text-2)}
+  .dev{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--text-2)}
+  .dev .di{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);color:var(--muted);flex:none}
+  .dev .di svg{width:15px;height:15px}
+  .ip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;color:var(--text-2);background:var(--soft);border:1px solid var(--line);padding:5px 10px;border-radius:9px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .ip:hover{background:var(--gold-tint);border-color:#f6dc9d;color:#6b4600}
+  #cardView{display:none;padding:14px;gap:12px;flex-direction:column}
+  .acard{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
+  .acard:hover{border-color:#efe3c4;box-shadow:var(--shadow-md)}
+  .ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .ac-head .rel{font-size:12.5px}
+  .acard .vtitle{font-size:15px}
+  .acard .vurl{max-width:100%}
+  .ac-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ac-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .empty{padding:56px 20px;text-align:center;color:var(--muted)}
+  .empty .eico{width:60px;height:60px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;background:var(--gold-tint);color:#9a6200;border:1px solid #f6dc9d}
+  .empty .eico svg{width:26px;height:26px}
+  .empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:60;background:var(--text);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:13px;box-shadow:0 16px 36px -10px rgba(0,0,0,.4);transition:opacity .2s,transform .2s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .anim>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+  .anim>*:nth-child(2){animation-delay:.06s}
+  .anim>*:nth-child(3){animation-delay:.12s}
+  .anim>*:nth-child(4){animation-delay:.18s}
+  @media (max-width:900px){.stats{grid-template-columns:1fr;gap:12px}.stat .value{font-size:40px}}
+  @media (max-width:760px){
+    #tableView{display:none}#cardView{display:flex}
+    .nav{height:60px}.nav-in{padding:0 14px}
+    .brand h1{font-size:16px}
+    .logo-mark{width:36px;height:36px;border-radius:11px}
+    .btn .txt{display:none}
+    .nav-actions .btn{padding:10px;width:40px;height:40px}
+    .wrap{padding:16px 14px 56px}
+    .hero{padding:24px 20px;border-radius:24px}
+    .hero h2{font-size:27px}
+    .toolbar{padding:16px}
+    .tools{width:100%}
+    .search{flex:1 1 100%}
+    .search input{width:100%}
+    .chips{width:100%;justify-content:space-between}
+    .chip{flex:1;justify-content:center}
   }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
-  header.top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .logo {
-    width: 38px; height: 38px; border-radius: 11px;
-    background: var(--text); color: var(--gold);
-    display: grid; place-items: center; flex: none;
-  }
-  .logo svg { width: 20px; height: 20px; display: block; }
-  h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
-  .badge {
-    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-    background: #fff6df; color: #8a5d00; border: 1px solid #f6dfa6;
-  }
-  #login { max-width: 420px; margin: 12vh auto 0; }
-  .card {
-    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 26px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 8px 30px rgba(0,0,0,.04);
-  }
-  .card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-  .card p.sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
-  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-  input[type="password"] {
-    width: 100%; font: inherit; font-size: 15px; padding: 13px 14px;
-    border: 1.5px solid var(--line); border-radius: 12px;
-    background: var(--soft); color: var(--text); outline: none;
-    transition: border-color .15s, box-shadow .15s, background .15s;
-  }
-  input[type="password"]:focus {
-    border-color: var(--gold); background: #fff;
-    box-shadow: 0 0 0 4px rgba(242,177,52,.2);
-  }
-  .btn {
-    font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
-    background: var(--gold); color: #111; border: none; border-radius: 12px;
-    padding: 13px 20px; transition: background .15s, transform .05s;
-  }
-  .btn:hover { background: var(--gold-dark); }
-  .btn:active { transform: translateY(1px); }
-  .btn:disabled { opacity: .6; cursor: default; }
-  .btn.block { width: 100%; margin-top: 14px; }
-  .btn.ghost {
-    background: #fff; border: 1.5px solid var(--line); color: var(--text);
-    padding: 9px 16px; font-size: 14px;
-  }
-  .btn.ghost:hover { background: var(--soft); border-color: #ddd; }
-  #error { color: var(--danger); font-size: 14px; font-weight: 600; margin: 12px 0 0; min-height: 20px; }
-  #dash { display: none; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
-  .stat {
-    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px 22px; position: relative; overflow: hidden;
-  }
-  .stat::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-    background: var(--gold);
-  }
-  .stat .label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-  .stat .value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-  .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .panel-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 16px 20px; border-bottom: 1px solid var(--line);
-  }
-  .panel-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
-  .count { color: var(--muted); font-size: 13px; font-weight: 500; }
-  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px; }
-  th {
-    text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .05em; color: var(--muted); background: var(--soft);
-    padding: 11px 16px; white-space: nowrap; border-bottom: 1px solid var(--line);
-  }
-  td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover td { background: #fffdf6; }
-  td.nowrap { white-space: nowrap; }
-  .event {
-    display: inline-block; padding: 3px 10px; border-radius: 999px;
-    font-size: 12px; font-weight: 700; background: #fff6df; color: #8a5d00;
-    border: 1px solid #f6dfa6; white-space: nowrap;
-  }
-  .vtitle { font-weight: 600; word-break: break-word; max-width: 340px; }
-  .vurl {
-    display: block; font-size: 12px; color: var(--muted); text-decoration: none;
-    word-break: break-all; max-width: 340px; margin-top: 2px;
-  }
-  .vurl:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); }
-  .muted { color: var(--muted); }
-  .empty { padding: 36px 20px; text-align: center; color: var(--muted); }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
-  @media (max-width: 640px) {
-    .wrap { padding: 20px 14px 48px; }
-    .stats { grid-template-columns: 1fr; gap: 10px; }
-    .stat { padding: 16px 18px; }
-    .stat .value { font-size: 30px; }
-    h1 { font-size: 19px; }
-    #login { margin-top: 6vh; }
-    .card { padding: 20px; }
-  }
+  @media (max-width:380px){.badge-private{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
-      </div>
-      <h1>Yoink Admin</h1>
-    </div>
-    <span class="badge">Private</span>
-  </header>
-
+<div class="bg" aria-hidden="true"></div>
+<div class="layer">
   <section id="login">
-    <form class="card" id="loginForm" autocomplete="off">
-      <h2>Admin access</h2>
-      <p class="sub">Enter your admin key to view activity.</p>
+    <form class="login-card" id="loginForm" autocomplete="off">
+      <div class="login-logo"><img src="https://getyoink.asf.run/favicon.png" alt="Yoink" onerror="this.style.visibility='hidden'"></div>
+      <h2>Yoink Admin</h2>
+      <p class="sub">Enter your admin key to open the dashboard.</p>
       <label for="key">Admin key</label>
-      <input type="password" id="key" name="key" placeholder="Enter admin key" required autofocus>
-      <button type="submit" class="btn block" id="openBtn">Open</button>
+      <div class="field">
+        <span class="lead"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <input type="password" id="key" name="key" placeholder="Enter admin key" required autofocus autocomplete="off" spellcheck="false">
+        <button type="button" class="eye" id="eyeBtn" aria-label="Show or hide key">
+          <svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button type="submit" class="btn gold" id="openBtn">Open</button>
       <div id="error" role="alert"></div>
+      <div class="login-foot">Private area &middot; authorized access only</div>
     </form>
   </section>
 
-  <section id="dash">
-    <div class="stats">
-      <div class="stat"><div class="label">Visitors</div><div class="value" id="sVisitors">0</div></div>
-      <div class="stat"><div class="label">Links fetched</div><div class="value" id="sLinks">0</div></div>
-      <div class="stat"><div class="label">Downloads</div><div class="value" id="sDownloads">0</div></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <div>
-          <h3>Latest activity</h3>
-          <span class="count" id="rowCount"></span>
+  <div id="app">
+    <nav class="nav">
+      <div class="nav-in">
+        <div class="brand">
+          <div class="logo-mark"><img src="https://getyoink.asf.run/favicon.png" alt="Yoink" onerror="this.style.visibility='hidden'"></div>
+          <h1>Yoink Admin</h1>
+          <span class="badge-private"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private</span>
         </div>
-        <button type="button" class="btn ghost" id="refreshBtn">Refresh</button>
+        <div class="nav-actions">
+          <button type="button" class="btn ghost" id="refreshBtn" aria-label="Refresh">
+            <svg class="i" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span class="txt">Refresh</span>
+          </button>
+          <button type="button" class="btn dark" id="logoutBtn" aria-label="Logout">
+            <svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="txt">Logout</span>
+          </button>
+        </div>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Event</th>
-              <th>Video</th>
-              <th>Quality</th>
-              <th>Size</th>
-              <th>Device</th>
-              <th>IP</th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
+    </nav>
+
+    <main class="wrap">
+      <div class="anim">
+        <section class="hero">
+          <span class="eyebrow"><span class="live-dot"></span>Live overview</span>
+          <h2>Welcome back to <span>Yoink</span></h2>
+          <p>Track visitors, fetched links and downloads in one place, with the latest activity as it happens.</p>
+          <div class="meta" id="updated">Updated just now</div>
+        </section>
+
+        <section class="stats">
+          <div class="stat">
+            <div class="stat-top">
+              <div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            </div>
+            <div class="label">Visitors</div>
+            <div class="value" id="sVisitors">0</div>
+            <div class="note">People who opened Yoink</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top">
+              <div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            </div>
+            <div class="label">Links fetched</div>
+            <div class="value" id="sLinks">0</div>
+            <div class="note">Video links analyzed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top">
+              <div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <span class="pill" id="sConv"></span>
+            </div>
+            <div class="label">Downloads</div>
+            <div class="value" id="sDownloads">0</div>
+            <div class="note">Files saved by users</div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel">
+          <div class="toolbar">
+            <div>
+              <h3>Latest activity</h3>
+              <span class="count" id="rowCount"></span>
+            </div>
+            <div class="tools">
+              <div class="chips" id="chips">
+                <button type="button" class="chip on" data-f="all">All <span class="n" id="nAll">0</span></button>
+                <button type="button" class="chip" data-f="link">Links <span class="n" id="nLink">0</span></button>
+                <button type="button" class="chip" data-f="download">Downloads <span class="n" id="nDl">0</span></button>
+              </div>
+              <div class="search">
+                <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="search" placeholder="Search title, IP or device" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+          </div>
+
+          <div id="tableView">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th><th>Event</th><th>Video</th><th>Quality</th><th>Size</th><th>Device</th><th>IP</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div id="cardView"></div>
+          <div id="emptyBox"></div>
+        </section>
       </div>
-    </div>
-  </section>
+    </main>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function () {
-  var currentKey = '';
-  var loginEl = document.getElementById('login');
-  var dashEl = document.getElementById('dash');
-  var form = document.getElementById('loginForm');
-  var keyInput = document.getElementById('key');
-  var errorEl = document.getElementById('error');
-  var openBtn = document.getElementById('openBtn');
-  var refreshBtn = document.getElementById('refreshBtn');
-  var rowsEl = document.getElementById('rows');
-  var rowCountEl = document.getElementById('rowCount');
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { key: '', all: [], filter: 'all', q: '' };
+  var loginEl = $('login'), appEl = $('app'), form = $('loginForm'), keyInput = $('key');
+  var errorEl = $('error'), openBtn = $('openBtn'), refreshBtn = $('refreshBtn'), logoutBtn = $('logoutBtn');
+  var rowsEl = $('rows'), cardsEl = $('cardView'), emptyBox = $('emptyBox'), panel = $('panel');
+  var tableView = $('tableView');
+  var ICON_PHONE = '<svg class="i" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>';
+  var ICON_PC = '<svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+  var ICON_EMPTY = '<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 
   function esc(v) {
     return String(v == null ? '' : v)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function has(v) {
-    return v !== null && v !== undefined && v !== '';
+  function has(v) { return v !== null && v !== undefined && v !== ''; }
+  function dash() { return '<span class="dash">&mdash;</span>'; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function toDate(t) {
+    if (!has(t)) return null;
+    var d;
+    if (typeof t === 'number' || /^\d+$/.test(String(t))) {
+      var n = Number(t);
+      d = new Date(n < 1e11 ? n * 1000 : n);
+    } else {
+      d = new Date(t);
+    }
+    return isNaN(d.getTime()) ? null : d;
   }
-  function num(v) {
-    var n = Number(v);
-    return isFinite(n) ? n.toLocaleString() : '0';
+  function relTime(ms) {
+    var s = Math.round((Date.now() - ms) / 1000);
+    if (s < 45) return 'just now';
+    var m = Math.round(s / 60);
+    if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60);
+    if (h < 24) return h + (h === 1 ? ' hr ago' : ' hrs ago');
+    var d = Math.round(h / 24);
+    if (d < 7) return d + (d === 1 ? ' day ago' : ' days ago');
+    return new Date(ms).toLocaleDateString();
   }
-  function fmtTime(t) {
-    if (!has(t)) return '<span class="muted">—</span>';
-    var d = new Date(t);
-    if (isNaN(d.getTime())) return esc(t);
-    return esc(d.toLocaleString());
+  function evType(e) {
+    var v = String(e.event == null ? '' : e.event).toLowerCase();
+    if (v.indexOf('download') > -1) return 'download';
+    if (v.indexOf('link') > -1) return 'link';
+    return 'other';
   }
-  function fmtVideo(e) {
-    var title = has(e.title) ? esc(e.title) : '';
-    var url = has(e.url) ? String(e.url) : '';
+  function timeHtml(e) {
+    var d = toDate(e.time);
+    if (!d) return has(e.time) ? esc(e.time) : dash();
+    return '<time class="rel" data-ts="' + d.getTime() + '" title="' + esc(d.toLocaleString()) + '">' + esc(relTime(d.getTime())) + '</time>';
+  }
+  function eventHtml(e) {
+    if (!has(e.event)) return dash();
+    return '<span class="ev ' + evType(e) + '">' + esc(e.event) + '</span>';
+  }
+  function videoHtml(e) {
     var out = '';
-    if (title) out += '<div class="vtitle">' + title + '</div>';
-    if (url) {
-      if (/^https?:\/\//i.test(url)) {
-        out += '<a class="vurl" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url) + '</a>';
+    if (has(e.title)) out += '<div class="vtitle">' + esc(e.title) + '</div>';
+    if (has(e.url)) {
+      var u = String(e.url);
+      if (/^https?:\/\//i.test(u)) {
+        out += '<a class="vurl" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(u) + '">' + esc(u) + '</a>';
       } else {
-        out += '<span class="vurl">' + esc(url) + '</span>';
+        out += '<span class="vurl">' + esc(u) + '</span>';
       }
     }
-    return out || '<span class="muted">—</span>';
+    return out || dash();
   }
-  function fmtQuality(e) {
-    if (e.kind === 'a') {
-      return has(e.value) ? esc(String(e.value).toUpperCase()) : '<span class="muted">—</span>';
+  function qualityText(e) {
+    if (e.kind === 'a') return has(e.value) ? String(e.value).toUpperCase() : '';
+    return has(e.value) ? e.value + 'p' : '';
+  }
+  function qualityHtml(e) {
+    var q = qualityText(e);
+    return q ? '<span class="qual">' + esc(q) + '</span>' : dash();
+  }
+  function sizeText(e) { return has(e.size_mb) ? e.size_mb + ' MB' : ''; }
+  function sizeHtml(e) {
+    var s = sizeText(e);
+    return s ? '<span style="font-weight:600">' + esc(s) + '</span>' : dash();
+  }
+  function deviceHtml(e) {
+    if (!has(e.device)) return dash();
+    var mobile = /android|iphone|ipad|ipod|ios|mobile|phone|tablet/i.test(String(e.device));
+    return '<span class="dev"><span class="di">' + (mobile ? ICON_PHONE : ICON_PC) + '</span><span>' + esc(e.device) + '</span></span>';
+  }
+  function ipHtml(e) {
+    if (!has(e.ip)) return dash();
+    return '<button type="button" class="ip" data-ip="' + esc(e.ip) + '" title="Click to copy">' + esc(e.ip) + '</button>';
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? res() : rej(); } catch (x) { rej(x); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.ip') : null;
+    if (!b) return;
+    var ip = b.getAttribute('data-ip');
+    copyText(ip).then(function () { toast('Copied ' + ip); }, function () { toast('Copy failed'); });
+  });
+
+  function countUp(el, to) {
+    var from = Number(String(el.getAttribute('data-v') || 0));
+    el.setAttribute('data-v', to);
+    if (from === to) { el.textContent = to.toLocaleString(); return; }
+    var start = null, dur = 750;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * eased).toLocaleString();
+      if (p < 1) requestAnimationFrame(step); else el.textContent = to.toLocaleString();
     }
-    return has(e.value) ? esc(e.value + 'p') : '<span class="muted">—</span>';
+    requestAnimationFrame(step);
   }
-  function fmtSize(e) {
-    return has(e.size_mb) ? esc(e.size_mb + ' MB') : '<span class="muted">—</span>';
+
+  function renderStats(data) {
+    var v = num(data.visitors), l = num(data.links), d = num(data.downloads);
+    countUp($('sVisitors'), v);
+    countUp($('sLinks'), l);
+    countUp($('sDownloads'), d);
+    $('sConv').textContent = (l > 0 && d <= l) ? Math.round((d / l) * 100) + '% of links' : '';
   }
-  function render(data) {
-    document.getElementById('sVisitors').textContent = num(data.visitors);
-    document.getElementById('sLinks').textContent = num(data.links);
-    document.getElementById('sDownloads').textContent = num(data.downloads);
-    var latest = Array.isArray(data.latest) ? data.latest : [];
-    rowCountEl.textContent = latest.length + (latest.length === 1 ? ' event' : ' events');
-    if (!latest.length) {
-      rowsEl.innerHTML = '<tr><td colspan="7" class="empty">No activity yet.</td></tr>';
+  function renderList() {
+    var q = state.q.trim().toLowerCase();
+    var list = state.all.filter(function (e) {
+      if (state.filter !== 'all' && evType(e) !== state.filter) return false;
+      if (!q) return true;
+      var hay = [e.title, e.ip, e.device].map(function (s) { return String(s == null ? '' : s).toLowerCase(); }).join('\n');
+      return hay.indexOf(q) > -1;
+    });
+    var nLink = 0, nDl = 0;
+    state.all.forEach(function (e) {
+      var t = evType(e);
+      if (t === 'link') nLink++; else if (t === 'download') nDl++;
+    });
+    $('nAll').textContent = state.all.length;
+    $('nLink').textContent = nLink;
+    $('nDl').textContent = nDl;
+    $('rowCount').textContent = 'Showing ' + list.length + ' of ' + state.all.length + (state.all.length === 1 ? ' event' : ' events');
+    if (!list.length) {
+      rowsEl.innerHTML = '';
+      cardsEl.innerHTML = '';
+      tableView.style.display = 'none';
+      cardsEl.style.display = 'none';
+      var filtered = state.all.length > 0;
+      emptyBox.innerHTML = '<div class="empty"><div class="eico">' + ICON_EMPTY + '</div><b>' +
+        (filtered ? 'No matching activity' : 'No activity yet') + '</b>' +
+        (filtered ? 'Try a different search or filter.' : 'New events will show up here.') + '</div>';
       return;
     }
-    var html = '';
-    for (var i = 0; i < latest.length; i++) {
-      var e = latest[i] || {};
-      html += '<tr>' +
-        '<td class="nowrap">' + fmtTime(e.time) + '</td>' +
-        '<td>' + (has(e.event) ? '<span class="event">' + esc(e.event) + '</span>' : '<span class="muted">—</span>') + '</td>' +
-        '<td>' + fmtVideo(e) + '</td>' +
-        '<td class="nowrap">' + fmtQuality(e) + '</td>' +
-        '<td class="nowrap">' + fmtSize(e) + '</td>' +
-        '<td>' + (has(e.device) ? esc(e.device) : '<span class="muted">—</span>') + '</td>' +
-        '<td class="mono nowrap">' + (has(e.ip) ? esc(e.ip) : '<span class="muted">—</span>') + '</td>' +
+    emptyBox.innerHTML = '';
+    tableView.style.display = '';
+    cardsEl.style.display = '';
+    var rh = '', ch = '';
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i] || {};
+      rh += '<tr>' +
+        '<td class="nw">' + timeHtml(e) + '</td>' +
+        '<td>' + eventHtml(e) + '</td>' +
+        '<td>' + videoHtml(e) + '</td>' +
+        '<td class="nw">' + qualityHtml(e) + '</td>' +
+        '<td class="nw">' + sizeHtml(e) + '</td>' +
+        '<td>' + deviceHtml(e) + '</td>' +
+        '<td class="nw">' + ipHtml(e) + '</td>' +
         '</tr>';
+      var meta = '';
+      if (qualityText(e)) meta += qualityHtml(e);
+      if (sizeText(e)) meta += '<span class="qual">' + esc(sizeText(e)) + '</span>';
+      ch += '<article class="acard">' +
+        '<div class="ac-head">' + eventHtml(e) + timeHtml(e) + '</div>' +
+        videoHtml(e) +
+        (meta ? '<div class="ac-meta">' + meta + '</div>' : '') +
+        '<div class="ac-foot">' + deviceHtml(e) + ipHtml(e) + '</div>' +
+        '</article>';
     }
-    rowsEl.innerHTML = html;
+    rowsEl.innerHTML = rh;
+    cardsEl.innerHTML = ch;
   }
-  function load(key, isRefresh) {
+  function tickTimes() {
+    var els = document.querySelectorAll('time.rel[data-ts]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = relTime(Number(els[i].getAttribute('data-ts')));
+    }
+    if (state.updatedAt) $('updated').textContent = 'Updated ' + relTime(state.updatedAt);
+  }
+  setInterval(tickTimes, 30000);
+
+  function showApp() {
+    loginEl.style.display = 'none';
+    appEl.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function showLogin(msg) {
+    appEl.style.display = 'none';
+    loginEl.style.display = 'grid';
+    errorEl.textContent = msg || '';
+    if (msg) {
+      errorEl.classList.remove('shake');
+      void errorEl.offsetWidth;
+      errorEl.classList.add('shake');
+    }
+    keyInput.focus();
+  }
+
+  function load(key, mode) {
+    var isRefresh = mode === 'refresh';
     errorEl.textContent = '';
     openBtn.disabled = true;
     refreshBtn.disabled = true;
-    return fetch('/api/admin-log?key=' + encodeURIComponent(key))
+    if (isRefresh) {
+      refreshBtn.classList.add('spin');
+      panel.classList.add('busy');
+    } else {
+      openBtn.textContent = 'Opening …';
+    }
+    return fetch('/api/admin-log?key=' + encodeURIComponent(key), { cache: 'no-store' })
       .then(function (res) {
-        if (!res.ok) throw new Error('wrong');
+        if (!res.ok) { var er = new Error('wrong'); er.wrong = true; throw er; }
         return res.json();
       })
       .then(function (data) {
-        currentKey = key;
-        render(data);
-        loginEl.style.display = 'none';
-        dashEl.style.display = 'block';
+        state.key = key;
+        state.all = Array.isArray(data.latest) ? data.latest : [];
+        state.updatedAt = Date.now();
+        renderStats(data || {});
+        renderList();
+        $('updated').textContent = 'Updated just now';
+        showApp();
+        if (isRefresh) toast('Dashboard refreshed');
       })
-      .catch(function () {
-        if (isRefresh) {
-          dashEl.style.display = 'none';
-          loginEl.style.display = 'block';
+      .catch(function (err) {
+        if (err && err.wrong) {
+          state.key = '';
+          showLogin('Wrong key');
+        } else if (isRefresh) {
+          toast('Could not refresh. Try again.');
+        } else {
+          errorEl.textContent = 'Network error. Try again.';
         }
-        errorEl.textContent = 'Wrong key';
       })
       .then(function () {
         openBtn.disabled = false;
         refreshBtn.disabled = false;
+        openBtn.textContent = 'Open';
+        refreshBtn.classList.remove('spin');
+        panel.classList.remove('busy');
       });
   }
 
@@ -310,11 +561,35 @@
     ev.preventDefault();
     var k = keyInput.value.trim();
     if (!k) return;
-    load(k, false);
+    load(k, 'login');
   });
 
-  refreshBtn.addEventListener('click', function () {
-    if (currentKey) load(currentKey, true);
+  refreshBtn.addEventListener('click', function () { if (state.key) load(state.key, 'refresh'); });
+
+  logoutBtn.addEventListener('click', function () {
+    state.key = ''; state.all = []; state.q = ''; state.filter = 'all';
+    keyInput.value = '';
+    $('search').value = '';
+    var chips = document.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-f') === 'all');
+    rowsEl.innerHTML = ''; cardsEl.innerHTML = ''; emptyBox.innerHTML = '';
+    showLogin('');
+  });
+
+  $('eyeBtn').addEventListener('click', function () {
+    keyInput.type = keyInput.type === 'password' ? 'text' : 'password';
+    keyInput.focus();
+  });
+
+  $('search').addEventListener('input', function () { state.q = this.value; renderList(); });
+
+  $('chips').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!b) return;
+    state.filter = b.getAttribute('data-f');
+    var chips = document.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i] === b);
+    renderList();
   });
 })();
 </script>

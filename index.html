@@ -182,6 +182,30 @@ section{padding:80px 0}
 @media(max-width:900px){.shots{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.shots{grid-template-columns:repeat(2,1fr)}}
 </style>
+<script>(function(){try{var t=localStorage.getItem('yoink-theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+
+<style>
+/* dark mode */
+.theme-btn{width:38px;height:38px;margin-left:8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1;flex:none}
+html[data-theme="dark"]{--ink:#f5f2e9;--text:#d8d3c4;--mute:#a49d8c;--line:#2c2a24;--soft:#171612;--gold-d:#f2b134;--gold-l:#3a2f14;color-scheme:dark}
+html[data-theme="dark"] body{background:#0e0d0b}
+html[data-theme="dark"] header{background:rgba(14,13,11,.82)}
+html[data-theme="dark"] .theme-btn{background:#171612}
+html[data-theme="dark"] .btn-ghost{background:#171612;border-color:#3a372c}
+html[data-theme="dark"] .btn-ghost:hover{border-color:var(--ink)}
+html[data-theme="dark"] .hero{background:radial-gradient(700px 480px at 78% 40%,rgba(242,177,52,.16),transparent 70%),linear-gradient(#0e0d0b,var(--soft))}
+html[data-theme="dark"] h1 span:nth-child(2){color:#8a8474}
+html[data-theme="dark"] .tag{background:#171612}
+html[data-theme="dark"] .card,html[data-theme="dark"] .row,html[data-theme="dark"] .chip,html[data-theme="dark"] .ladder span,html[data-theme="dark"] .lic{background:#171612}
+html[data-theme="dark"] .card.hl{background:#1d1b15}
+html[data-theme="dark"] .screen{background:linear-gradient(180deg,#1d1b15 40%,var(--gold-l))}
+html[data-theme="dark"] code{background:#171612}
+html[data-theme="dark"] .band{background:#171612;border:1px solid var(--line)}
+html[data-theme="dark"] .band h2{color:#f5f2e9}
+html[data-theme="dark"] .webdl input{background:#171612}
+html[data-theme="dark"] .crow{background-color:#fff}
+html[data-theme="dark"] pre{background:#000}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -204,7 +228,8 @@ section{padding:80px 0}
 
 <header id="top"><div class="wrap nav">
 <a class="brand" href="#top"><span class="crow" role="img" aria-label="Yoink crow logo"></span>Yoink</a>
-<nav class="links" aria-label="Primary"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub</a>
+<nav class="links" aria-label="Primary"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub</a>
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Dark mode">🌙</button>
 <a class="btn btn-gold btn-sm" href="https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/Yoink-0.1.0-beta-arm64-v8a.apk" rel="noopener">Download <span class="pill">Beta</span></a></nav>
 </div></header>
 
@@ -366,7 +391,7 @@ btn.addEventListener("click",function(){
 <footer><div class="wrap">
 <div class="fg">
 <div><a class="brand" href="#top"><span class="crow" role="img" aria-label="Yoink crow logo"></span>Yoink</a><p class="fl">A free, open-source video and audio downloader for Android.</p></div>
-<div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="guide.html">Guide</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub repository</a></li><li><a href="https://github.com/saha-likhon/Yoink/releases" rel="noopener">Releases</a></li><li><a href="https://github.com/saha-likhon/Yoink/issues" rel="noopener">Report an issue</a></li><li><a href="support/">Support Yoink</a></li></ul></div>
 <div><h4>Credits</h4><ul><li><a href="https://github.com/yt-dlp/yt-dlp" rel="noopener">yt-dlp</a></li><li><a href="https://github.com/yausername/youtubedl-android" rel="noopener">youtubedl-android</a></li><li><a href="https://ffmpeg.org" rel="noopener">FFmpeg</a></li></ul></div>
 </div>
@@ -375,6 +400,19 @@ btn.addEventListener("click",function(){
 <script>
 (function(){var h=document.getElementById('top');function f(){h.classList.toggle('s',window.scrollY>8)}f();addEventListener('scroll',f,{passive:true});
 document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('details[open]').forEach(function(o){if(o!==d)o.open=false})})})})();
+</script>
+<script>
+(function(){
+var b=document.getElementById('themeToggle');if(!b)return;
+function icon(){b.textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';}
+icon();
+b.addEventListener('click',function(){
+  var t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('yoink-theme',t);}catch(e){}
+  icon();
+});
+})();
 </script>
 </body>
 </html>

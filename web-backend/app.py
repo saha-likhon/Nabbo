@@ -19,7 +19,7 @@ import hashlib
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from starlette.background import BackgroundTask
 
 app = FastAPI(title="Yoink Web Downloader")
@@ -192,3 +192,52 @@ def admin_log(key: str = Query("")):
             "links": len([e for e in events if e.get("event") == "link"]),
             "downloads": len(downloads),
             "latest": events[-50:][::-1]}
+
+
+ADMIN_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoink Admin</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f0f12;color:#f2f2f2;margin:0;padding:20px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#9a9aa5;font-size:13px;margin-bottom:18px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.card{background:#1a1a20;border:1px solid #2a2a33;border-radius:14px;padding:14px 18px;min-width:110px}
+.card b{font-size:26px;display:block}.card span{color:#9a9aa5;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #26262f;vertical-align:top}
+th{color:#f5c518}td a{color:#8ab4ff;word-break:break-all}
+input,button{padding:10px 14px;border-radius:10px;border:1px solid #333;background:#1a1a20;color:#fff}
+button{background:#f5c518;color:#111;font-weight:700;border:0}
+.wrap{overflow-x:auto}
+</style></head><body>
+<h1>Yoink Admin Dashboard</h1><div class="sub">Website downloads &middot; who, what, when, device, IP</div>
+<div id="login"><input id="key" type="password" placeholder="Admin key"> <button onclick="load()">Open</button></div>
+<div id="app" style="display:none">
+<div class="cards">
+<div class="card"><b id="visitors">0</b><span>Visitors</span></div>
+<div class="card"><b id="links">0</b><span>Links fetched</span></div>
+<div class="card"><b id="downloads">0</b><span>Downloads</span></div>
+</div>
+<div class="wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Video</th><th>Quality</th><th>Size</th><th>Device</th><th>IP</th></tr></thead>
+<tbody id="rows"></tbody></table></div></div>
+<script>
+async function load(){
+  const key=document.getElementById('key').value.trim();
+  const r=await fetch('/api/admin-log?key='+encodeURIComponent(key));
+  if(!r.ok){alert('Wrong key');return;}
+  const d=await r.json();
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+  visitors.textContent=d.visitors;links.textContent=d.links;downloads.textContent=d.downloads;
+  rows.innerHTML=d.latest.map(e=>'<tr><td>'+new Date(e.time).toLocaleString()+'</td><td>'+(e.event||'')+
+   '</td><td>'+(e.title?e.title+'<br>':'')+'<a href="'+(e.url||'')+'" target="_blank">'+(e.url||'')+'</a></td><td>'+
+   (e.kind==='a'?(e.value||'').toUpperCase():(e.value?e.value+'p':''))+'</td><td>'+(e.size_mb?e.size_mb+' MB':'')+
+   '</td><td>'+(e.device||'')+'</td><td>'+(e.ip||'')+'</td></tr>').join('');
+}
+document.getElementById('key').addEventListener('keydown',e=>{if(e.key==='Enter')load();});
+</script></body></html>"""
+
+
+@app.get("/admin", response_class=HTMLResponse)
+def admin_page():
+    return ADMIN_HTML

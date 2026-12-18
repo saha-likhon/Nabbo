@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoink Guide — How to Download Videos, MP3, Playlists &amp; Subtitles</title>
+<meta name="description" content="Step-by-step Yoink guide: download Facebook, TikTok, Instagram and YouTube videos, MP3 audio, playlists and subtitles with the free Yoink app, Telegram bot, or website downloader.">
+<link rel="canonical" href="https://getyoink.asf.run/guide">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yoink">
+<meta property="og:title" content="Yoink Guide — How to Download Videos, MP3, Playlists &amp; Subtitles">
+<meta property="og:description" content="Step-by-step guides for the Yoink app, Telegram bot and website downloader.">
+<meta property="og:url" content="https://getyoink.asf.run/guide">
+<meta property="og:image" content="https://getyoink.asf.run/og-image.png">
+<script>(function(){try{var t=localStorage.getItem('yoink-theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0c;--text:#3d3b36;--mute:#6b675d;--line:#ebe6d8;--soft:#faf8f2;--gold:#f2b134;--gold-d:#8a5a00;--gold-l:#fdeec6;--bg:#ffffff;--card:#ffffff;
+--display:"Plus Jakarta Sans","Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html[data-theme="dark"]{--ink:#f5f2e9;--text:#d8d3c4;--mute:#a49d8c;--line:#2c2a24;--soft:#171612;--gold:#f2b134;--gold-d:#f2b134;--gold-l:#3a2f14;--bg:#0e0d0b;--card:#171612}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font);font-size:16px;color:var(--text);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(880px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;width:min(1120px,100% - 40px);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:9px;display:block}
+.links{display:flex;align-items:center;gap:4px;font-family:var(--display);font-size:14.5px;font-weight:500}
+.links a:not(.btn){text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:8px}
+.links a:not(.btn):hover{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 22px;border-radius:12px;font:700 15px/1 var(--display);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-gold{background:var(--gold);color:#0b0b0c}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn-sm{height:38px;padding:0 14px;font-size:14px;margin-left:8px;border-radius:10px}
+.theme-btn{width:38px;height:38px;margin-left:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1}
+main{padding:56px 0 80px}
+h1{font-family:var(--display);color:var(--ink);font-size:clamp(36px,6vw,56px);letter-spacing:-.04em;line-height:1.02;font-weight:800}
+.lead{font-size:18px;color:var(--mute);margin-top:18px;max-width:58ch}
+.toc{margin:36px 0 8px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.toc h2{font-size:16px;margin:0 0 12px}
+.toc ol{padding-left:20px;display:grid;gap:6px}
+.toc a{color:var(--text);text-decoration:none}
+.toc a:hover{color:var(--gold-d);text-decoration:underline}
+section{padding:36px 0 8px}
+h2{font-family:var(--display);color:var(--ink);font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em;line-height:1.1;font-weight:800;margin-bottom:14px}
+h3{font-family:var(--display);color:var(--ink);font-size:19px;font-weight:700;margin:22px 0 8px}
+p{margin:10px 0;max-width:68ch}
+ol.steps,ul{padding-left:22px;display:grid;gap:8px;margin:12px 0;max-width:68ch}
+.note{background:var(--gold-l);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:18px 0;max-width:68ch}
+.note b{color:var(--ink)}
+code{font:.88em var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-family:var(--display);font-size:17px;font-weight:700;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+details p{padding:0 0 20px;color:var(--mute)}
+footer{border-top:1px solid var(--line);background:var(--soft);padding:48px 0 32px;font-size:14.5px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:700px){.links a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="/"><img src="/favicon.png" alt="Yoink crow logo">Yoink</a>
+<nav class="links" aria-label="Primary">
+<a href="/#features">Features</a><a href="/guide">Guide</a><a href="/#faq">FAQ</a><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub</a>
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+<a class="btn btn-gold btn-sm" href="https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/Yoink-0.1.0-beta-arm64-v8a.apk" rel="noopener">Download</a>
+</nav>
+</div></header>
+
+<main><div class="wrap">
+<h1>Yoink guide</h1>
+<p class="lead">How to download videos and audio with Yoink — in the Android app, the Telegram bot, or right here in your browser. Yoink is free, open source (GPL-3.0), and has no ads and no account.</p>
+
+<div class="toc">
+<h2>On this page</h2>
+<ol>
+<li><a href="#install">Install Yoink: 64-bit or 32-bit?</a></li>
+<li><a href="#facebook">Download Facebook videos</a></li>
+<li><a href="#tiktok">Download TikTok videos</a></li>
+<li><a href="#instagram">Download Instagram videos and reels</a></li>
+<li><a href="#youtube">Download YouTube videos</a></li>
+<li><a href="#mp3">Download MP3 and audio</a></li>
+<li><a href="#playlists">Download playlists</a></li>
+<li><a href="#subtitles">Download subtitles and thumbnails</a></li>
+<li><a href="#bot">Use the Telegram bot</a></li>
+<li><a href="#website">Use the website downloader</a></li>
+<li><a href="#faq">FAQ and troubleshooting</a></li>
+</ol>
+</div>
+
+<section id="install">
+<h2>Install Yoink: 64-bit or 32-bit?</h2>
+<p>Yoink runs on <b>Android 8.0 or above</b> and comes in two APK files:</p>
+<ul>
+<li><b>64-bit (arm64-v8a, 33.2 MB)</b> — for most modern phones, usually from 2019 or later. Pick this one first.</li>
+<li><b>32-bit (armeabi-v7a, 31.6 MB)</b> — for older phones that cannot install the 64-bit file.</li>
+</ul>
+<ol class="steps">
+<li>Download the APK from the <a href="/">Yoink homepage</a> or <a href="https://github.com/saha-likhon/Yoink/releases/tag/v0.1.0-beta" rel="noopener">GitHub releases</a>.</li>
+<li>Open the downloaded file. Android may ask you to allow installs from your browser or file manager — allow it for this install.</li>
+<li>If you see “App not installed”, you probably picked the wrong file. Try the other one (64-bit ↔ 32-bit).</li>
+<li>Open Yoink and allow the permissions it asks for on first launch (notifications on Android 13+, storage on Android 8/9 so files can be saved to <code>Download/Yoink</code>).</li>
+</ol>
+</section>
+
+<section id="facebook">
+<h2>Download Facebook videos</h2>
+<ol class="steps">
+<li>In Facebook, open the video and tap <b>Share → Copy link</b> (or share it directly to Yoink from the share menu).</li>
+<li>Open Yoink and paste the link.</li>
+<li>Tap the download button. Choose video or audio, quality and any extras like subtitles or thumbnail.</li>
+<li>Confirm, wait for fetching to finish, then pick the exact format (for example 720p or 1080p).</li>
+<li>The file is saved to <code>Download/Yoink</code> on your phone.</li>
+</ol>
+<p>Facebook also works in the <a href="#website">website downloader</a> and the <a href="#bot">Telegram bot</a>. Private videos and videos only visible to friends usually cannot be downloaded, because Yoink can only fetch what a public link exposes.</p>
+</section>
+
+<section id="tiktok">
+<h2>Download TikTok videos</h2>
+<ol class="steps">
+<li>In TikTok, tap <b>Share → Copy link</b> on the video.</li>
+<li>Paste the link into Yoink, the website downloader, or send it to the Telegram bot.</li>
+<li>Pick a quality and download.</li>
+</ol>
+<p>TikTok works in the app, on the website, and in the bot. Whether a downloaded TikTok keeps a watermark depends on what the source provides for that video; Yoink downloads the best file the link offers.</p>
+</section>
+
+<section id="instagram">
+<h2>Download Instagram videos and reels</h2>
+<ol class="steps">
+<li>In Instagram, tap the share icon on a reel or video and choose <b>Copy link</b>.</li>
+<li>Paste it into Yoink, the website downloader, or the Telegram bot.</li>
+<li>Choose quality (or MP3/M4A audio) and download.</li>
+</ol>
+<p>Public reels and videos work. Private accounts and close-friends content cannot be fetched from a public link.</p>
+</section>
+
+<section id="youtube">
+<h2>Download YouTube videos</h2>
+<p>Use the <b>Yoink app</b> or the <b>Telegram bot</b> for YouTube.</p>
+<ol class="steps">
+<li>In YouTube, tap <b>Share → Copy link</b>, or share directly to Yoink.</li>
+<li>Paste the link in Yoink and tap download.</li>
+<li>Choose quality — up to 2160p where the video offers it — or pick audio for MP3.</li>
+<li>Confirm and pick the exact format. Video and audio are merged automatically.</li>
+</ol>
+<div class="note"><b>Honest limit:</b> YouTube does <b>not</b> work in the website downloader. YouTube blocks the free server the website runs on, so website YouTube links will fail. The app and the bot are the YouTube routes.</div>
+</section>
+
+<section id="mp3">
+<h2>Download MP3 and audio</h2>
+<ol class="steps">
+<li>Paste any supported video link into Yoink.</li>
+<li>On the setup screen, choose download type <b>Audio</b>.</li>
+<li>Pick the audio format (for example MP3 or M4A) and quality.</li>
+<li>Confirm. The audio file is saved to <code>Download/Yoink</code>.</li>
+</ol>
+<p>The website downloader and the Telegram bot also offer Audio MP3 and Audio M4A buttons after fetching a link.</p>
+</section>
+
+<section id="playlists">
+<h2>Download playlists</h2>
+<ol class="steps">
+<li>Copy the playlist link (for example a YouTube playlist).</li>
+<li>Paste it into Yoink and start the download setup.</li>
+<li>Choose quality once; Yoink queues the whole playlist instead of making you paste links one at a time.</li>
+<li>Watch progress in the Downloads tab. You can pause, resume or cancel from the queue.</li>
+</ol>
+<p>Large playlists take time and storage, so check your free space first. In the Telegram bot, playlist downloads are capped and each file must fit Telegram’s 50 MB bot limit.</p>
+</section>
+
+<section id="subtitles">
+<h2>Download subtitles and thumbnails</h2>
+<ol class="steps">
+<li>Paste the link and open the download setup screen.</li>
+<li>Turn on <b>subtitles</b> and/or <b>thumbnail</b> in the additional settings.</li>
+<li>Pick your subtitle language on the format screen when languages are available.</li>
+<li>Download. Subtitles can be embedded or kept with the file, and the cover art/metadata is saved with it.</li>
+</ol>
+<p>Subtitle availability depends on the video: some videos have manual subtitles, some only auto-generated ones, and some have none.</p>
+</section>
+
+<section id="bot">
+<h2>Use the Telegram bot</h2>
+<p><a href="https://t.me/yoinkdownloader_bot" rel="noopener">Yoink Bot</a> downloads inside Telegram — nothing to install. It also works in your browser through <a href="https://web.telegram.org/k/#@yoinkdownloader_bot" rel="noopener">Telegram Web</a> (a free Telegram account is needed).</p>
+<ol class="steps">
+<li>Open the bot and tap <b>Start</b>. First time, choose your language: বাংলা or English.</li>
+<li>Send a video link.</li>
+<li>The bot replies with the title and buttons: video qualities with file sizes, Audio MP3, Audio M4A, subtitle and thumbnail options.</li>
+<li>Tap a button. The file arrives in the chat.</li>
+</ol>
+<div class="note"><b>50 MB limit:</b> Telegram bots can only send files up to 50 MB. If a quality is bigger than that, pick a smaller quality or use the Yoink app, which has no such limit.</div>
+</section>
+
+<section id="website">
+<h2>Use the website downloader</h2>
+<ol class="steps">
+<li>Go to <a href="/">getyoink.asf.run</a> — the downloader is the first thing on the page.</li>
+<li>Paste a Facebook, TikTok, Instagram or Pinterest link and tap <b>Fetch</b>.</li>
+<li>Pick a video quality, or Audio MP3/M4A. The file downloads in your browser.</li>
+</ol>
+<p>Website downloads are capped at 500 MB. The first fetch after a quiet period can take up to a minute while the free server wakes up. YouTube, X, Vimeo, Reddit and Twitch do not work on the website server — use the app or bot for those.</p>
+</section>
+
+<section id="faq">
+<h2>FAQ and troubleshooting</h2>
+
+<details><summary>Why does YouTube fail on the website?</summary>
+<p>YouTube blocks the free server behind the website downloader, treating it like a bot. This is a server limit, not a problem with your link. Use the Yoink app or the Telegram bot for YouTube — both work.</p></details>
+
+<details><summary>Why is fetching slow?</summary>
+<p>Fetching means Yoink asks the site for every available format before showing the quality list. On a slow network, or the first website fetch while the free server wakes up, this can take a while. Keep the app open, check your connection, and try again. If one site is slow, another link from the same site usually works normally.</p></details>
+
+<details><summary>The bot says the file is too big. What now?</summary>
+<p>Telegram limits bot files to 50 MB. Choose a lower quality in the bot, or download the same link in the Yoink app, which has no 50 MB limit.</p></details>
+
+<details><summary>“App not installed” when installing the APK</summary>
+<p>You most likely downloaded the wrong build for your phone. Modern phones need the 64-bit (arm64-v8a) file; older phones need 32-bit (armeabi-v7a). Try the other one. Your phone also needs Android 8.0 or above.</p></details>
+
+<details><summary>Where do downloads go?</summary>
+<p>In the app, files go to <code>Download/Yoink</code> by default, where any file manager or gallery app can find them. You can change the folder in Yoink’s settings.</p></details>
+
+<details><summary>A link fails everywhere. Why?</summary>
+<p>The video may be private, removed, region-locked, or the site may be blocking downloads at that moment. Check that the link opens in a browser without logging in, then try again later or in the app, which supports more sites than the website.</p></details>
+
+<details><summary>Is Yoink free?</summary>
+<p>Yes. Yoink is free and open source under GPL-3.0, with no ads, no account and no subscription. If it helps you, you can <a href="/support/">support Yoink</a> voluntarily.</p></details>
+
+<details><summary>Is it legal to download videos?</summary>
+<p>That depends on the content and where you live. Only download media you have the right to save, and follow each site’s terms of service.</p></details>
+
+<div class="cta">
+<a class="btn btn-gold" href="https://github.com/saha-likhon/Yoink/releases/download/v0.1.0-beta/Yoink-0.1.0-beta-arm64-v8a.apk" rel="noopener">Download Yoink (64-bit)</a>
+<a class="btn btn-ghost" href="https://t.me/yoinkdownloader_bot" rel="noopener">Open Telegram bot</a>
+<a class="btn btn-ghost" href="/">Website downloader</a>
+</div>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+<span>Yoink — free, open-source video &amp; audio downloader.</span>
+<span><a href="/">Home</a> · <a href="/guide">Guide</a> · <a href="/support/">Support</a> · <a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub</a></span>
+</div></footer>
+
+<script>
+(function(){
+var b=document.getElementById('themeToggle');
+function icon(){b.textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';}
+icon();
+b.addEventListener('click',function(){
+  var t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('yoink-theme',t);}catch(e){}
+  icon();
+});
+})();
+</script>
+</body>
+</html>

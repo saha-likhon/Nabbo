@@ -42,6 +42,7 @@ def log_event(request, event, **kw):
     rec = {"time": datetime.datetime.now(datetime.timezone.utc).isoformat(),
            "event": event,
            "visitor": hashlib.sha256(ip.encode()).hexdigest()[:10] if ip else "",
+           "ip": ip,
            **kw}
     LOG.append(rec)
     del LOG[:-500]
@@ -55,7 +56,7 @@ def log_event(request, event, **kw):
     if sb_url and sb_key:
         try:
             body = json.dumps({k: rec.get(k) for k in
-                ("event", "visitor", "url", "title", "kind", "value", "file", "size_mb")}).encode()
+                ("event", "visitor", "ip", "url", "title", "kind", "value", "file", "size_mb")}).encode()
             req = urllib.request.Request(
                 sb_url + "/rest/v1/yoink_events", data=body, method="POST",
                 headers={"apikey": sb_key, "Authorization": "Bearer " + sb_key,

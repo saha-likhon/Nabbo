@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yoink Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #0d0d0d;
+    --muted: #6b6b6b;
+    --line: #ececec;
+    --soft: #fafaf7;
+    --gold: #F2B134;
+    --gold-dark: #d99a1c;
+    --danger: #c62828;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: var(--text); color: var(--gold);
+    display: grid; place-items: center; flex: none;
+  }
+  .logo svg { width: 20px; height: 20px; display: block; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: #fff6df; color: #8a5d00; border: 1px solid #f6dfa6;
+  }
+  #login { max-width: 420px; margin: 12vh auto 0; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 8px 30px rgba(0,0,0,.04);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .card p.sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  input[type="password"] {
+    width: 100%; font: inherit; font-size: 15px; padding: 13px 14px;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    background: var(--soft); color: var(--text); outline: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  input[type="password"]:focus {
+    border-color: var(--gold); background: #fff;
+    box-shadow: 0 0 0 4px rgba(242,177,52,.2);
+  }
+  .btn {
+    font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+    background: var(--gold); color: #111; border: none; border-radius: 12px;
+    padding: 13px 20px; transition: background .15s, transform .05s;
+  }
+  .btn:hover { background: var(--gold-dark); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn.block { width: 100%; margin-top: 14px; }
+  .btn.ghost {
+    background: #fff; border: 1.5px solid var(--line); color: var(--text);
+    padding: 9px 16px; font-size: 14px;
+  }
+  .btn.ghost:hover { background: var(--soft); border-color: #ddd; }
+  #error { color: var(--danger); font-size: 14px; font-weight: 600; margin: 12px 0 0; min-height: 20px; }
+  #dash { display: none; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; position: relative; overflow: hidden;
+  }
+  .stat::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--gold);
+  }
+  .stat .label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .stat .value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 16px 20px; border-bottom: 1px solid var(--line);
+  }
+  .panel-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .count { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px; }
+  th {
+    text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--muted); background: var(--soft);
+    padding: 11px 16px; white-space: nowrap; border-bottom: 1px solid var(--line);
+  }
+  td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #fffdf6; }
+  td.nowrap { white-space: nowrap; }
+  .event {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; background: #fff6df; color: #8a5d00;
+    border: 1px solid #f6dfa6; white-space: nowrap;
+  }
+  .vtitle { font-weight: 600; word-break: break-word; max-width: 340px; }
+  .vurl {
+    display: block; font-size: 12px; color: var(--muted); text-decoration: none;
+    word-break: break-all; max-width: 340px; margin-top: 2px;
+  }
+  .vurl:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); }
+  .muted { color: var(--muted); }
+  .empty { padding: 36px 20px; text-align: center; color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    .stats { grid-template-columns: 1fr; gap: 10px; }
+    .stat { padding: 16px 18px; }
+    .stat .value { font-size: 30px; }
+    h1 { font-size: 19px; }
+    #login { margin-top: 6vh; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+      </div>
+      <h1>Yoink Admin</h1>
+    </div>
+    <span class="badge">Private</span>
+  </header>
+
+  <section id="login">
+    <form class="card" id="loginForm" autocomplete="off">
+      <h2>Admin access</h2>
+      <p class="sub">Enter your admin key to view activity.</p>
+      <label for="key">Admin key</label>
+      <input type="password" id="key" name="key" placeholder="Enter admin key" required autofocus>
+      <button type="submit" class="btn block" id="openBtn">Open</button>
+      <div id="error" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="dash">
+    <div class="stats">
+      <div class="stat"><div class="label">Visitors</div><div class="value" id="sVisitors">0</div></div>
+      <div class="stat"><div class="label">Links fetched</div><div class="value" id="sLinks">0</div></div>
+      <div class="stat"><div class="label">Downloads</div><div class="value" id="sDownloads">0</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Latest activity</h3>
+          <span class="count" id="rowCount"></span>
+        </div>
+        <button type="button" class="btn ghost" id="refreshBtn">Refresh</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Video</th>
+              <th>Quality</th>
+              <th>Size</th>
+              <th>Device</th>
+              <th>IP</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var currentKey = '';
+  var loginEl = document.getElementById('login');
+  var dashEl = document.getElementById('dash');
+  var form = document.getElementById('loginForm');
+  var keyInput = document.getElementById('key');
+  var errorEl = document.getElementById('error');
+  var openBtn = document.getElementById('openBtn');
+  var refreshBtn = document.getElementById('refreshBtn');
+  var rowsEl = document.getElementById('rows');
+  var rowCountEl = document.getElementById('rowCount');
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function has(v) {
+    return v !== null && v !== undefined && v !== '';
+  }
+  function num(v) {
+    var n = Number(v);
+    return isFinite(n) ? n.toLocaleString() : '0';
+  }
+  function fmtTime(t) {
+    if (!has(t)) return '<span class="muted">—</span>';
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return esc(t);
+    return esc(d.toLocaleString());
+  }
+  function fmtVideo(e) {
+    var title = has(e.title) ? esc(e.title) : '';
+    var url = has(e.url) ? String(e.url) : '';
+    var out = '';
+    if (title) out += '<div class="vtitle">' + title + '</div>';
+    if (url) {
+      if (/^https?:\/\//i.test(url)) {
+        out += '<a class="vurl" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url) + '</a>';
+      } else {
+        out += '<span class="vurl">' + esc(url) + '</span>';
+      }
+    }
+    return out || '<span class="muted">—</span>';
+  }
+  function fmtQuality(e) {
+    if (e.kind === 'a') {
+      return has(e.value) ? esc(String(e.value).toUpperCase()) : '<span class="muted">—</span>';
+    }
+    return has(e.value) ? esc(e.value + 'p') : '<span class="muted">—</span>';
+  }
+  function fmtSize(e) {
+    return has(e.size_mb) ? esc(e.size_mb + ' MB') : '<span class="muted">—</span>';
+  }
+  function render(data) {
+    document.getElementById('sVisitors').textContent = num(data.visitors);
+    document.getElementById('sLinks').textContent = num(data.links);
+    document.getElementById('sDownloads').textContent = num(data.downloads);
+    var latest = Array.isArray(data.latest) ? data.latest : [];
+    rowCountEl.textContent = latest.length + (latest.length === 1 ? ' event' : ' events');
+    if (!latest.length) {
+      rowsEl.innerHTML = '<tr><td colspan="7" class="empty">No activity yet.</td></tr>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < latest.length; i++) {
+      var e = latest[i] || {};
+      html += '<tr>' +
+        '<td class="nowrap">' + fmtTime(e.time) + '</td>' +
+        '<td>' + (has(e.event) ? '<span class="event">' + esc(e.event) + '</span>' : '<span class="muted">—</span>') + '</td>' +
+        '<td>' + fmtVideo(e) + '</td>' +
+        '<td class="nowrap">' + fmtQuality(e) + '</td>' +
+        '<td class="nowrap">' + fmtSize(e) + '</td>' +
+        '<td>' + (has(e.device) ? esc(e.device) : '<span class="muted">—</span>') + '</td>' +
+        '<td class="mono nowrap">' + (has(e.ip) ? esc(e.ip) : '<span class="muted">—</span>') + '</td>' +
+        '</tr>';
+    }
+    rowsEl.innerHTML = html;
+  }
+  function load(key, isRefresh) {
+    errorEl.textContent = '';
+    openBtn.disabled = true;
+    refreshBtn.disabled = true;
+    return fetch('/api/admin-log?key=' + encodeURIComponent(key))
+      .then(function (res) {
+        if (!res.ok) throw new Error('wrong');
+        return res.json();
+      })
+      .then(function (data) {
+        currentKey = key;
+        render(data);
+        loginEl.style.display = 'none';
+        dashEl.style.display = 'block';
+      })
+      .catch(function () {
+        if (isRefresh) {
+          dashEl.style.display = 'none';
+          loginEl.style.display = 'block';
+        }
+        errorEl.textContent = 'Wrong key';
+      })
+      .then(function () {
+        openBtn.disabled = false;
+        refreshBtn.disabled = false;
+      });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var k = keyInput.value.trim();
+    if (!k) return;
+    load(k, false);
+  });
+
+  refreshBtn.addEventListener('click', function () {
+    if (currentKey) load(currentKey, true);
+  });
+})();
+</script>
+</body>
+</html>

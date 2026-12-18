@@ -165,6 +165,30 @@ def api_download(request: Request, url: str = Query(...), kind: str = Query("v")
             lambda: subprocess.run(["rm", "-rf", job], check=False)))
 
 
+
+IP_CACHE = {}
+
+def ip_location(ip):
+    if not ip:
+        return ""
+    if ip in IP_CACHE:
+        return IP_CACHE[ip]
+    loc = ""
+    try:
+        req = urllib.request.Request("https://ipwho.is/" + ip,
+                                     headers={"User-Agent": "YoinkAdmin/1.0"})
+        d = json.loads(urllib.request.urlopen(req, timeout=8).read())
+        if d.get("success"):
+            parts = [d.get("city"), d.get("country")]
+            loc = ", ".join([x for x in parts if x])
+            isp = (d.get("connection") or {}).get("isp") or ""
+            if isp:
+                loc = (loc + " \u00b7 " + isp) if loc else isp
+    except Exception:
+        loc = ""
+    IP_CACHE[ip] = loc
+    return loc
+
 @app.get("/api/admin-log")
 def admin_log(key: str = Query("")):
     admin_key = os.environ.get("ADMIN_KEY", "")
@@ -187,11 +211,15 @@ def admin_log(key: str = Query("")):
     if not events and os.path.exists(LOG_FILE):
         with open(LOG_FILE) as f:
             events = [json.loads(x) for x in f if x.strip()][-500:]
+    latest = events[-50:][::-1]
+    for e in latest:
+        if e.get("ip") and not e.get("location"):
+            e["location"] = ip_location(e["ip"])
     downloads = [e for e in events if e.get("event") == "download"]
     return {"visitors": len({e.get("visitor") for e in events if e.get("visitor")}),
             "links": len([e for e in events if e.get("event") == "link"]),
             "downloads": len(downloads),
-            "latest": events[-50:][::-1]}
+            "latest": latest}
 
 
 ADMIN_HTML = open(os.path.join(os.path.dirname(__file__), "admin.html"), encoding="utf-8").read()

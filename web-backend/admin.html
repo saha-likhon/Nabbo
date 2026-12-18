@@ -380,7 +380,9 @@
   }
   function ipHtml(e) {
     if (!has(e.ip)) return dash();
-    return '<button type="button" class="ip" data-ip="' + esc(e.ip) + '" title="Click to copy">' + esc(e.ip) + '</button>';
+    var out = '<button type="button" class="ip" data-ip="' + esc(e.ip) + '" title="Click to copy">' + esc(e.ip) + '</button>';
+    if (has(e.location)) out += '<div style="margin-top:5px;font-size:12px;color:var(--muted);font-weight:500;white-space:normal">' + esc(e.location) + '</div>';
+    return out;
   }
 
   var toastTimer;

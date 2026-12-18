@@ -28,7 +28,7 @@ app = FastAPI(title="Yoink Web Downloader")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://getyoink.asf.run", "https://saha-likhon.github.io"],
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -191,6 +191,51 @@ def ip_location(ip):
     IP_CACHE[ip] = loc
     return loc
 
+
+@app.post("/api/bot-event")
+async def bot_event(request: Request):
+    admin_key = os.environ.get("ADMIN_KEY", "")
+    key = request.headers.get("x-admin-key", "")
+    if not admin_key or not hmac.compare_digest(key, admin_key):
+        raise HTTPException(404, "Not found.")
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "Bad JSON.")
+    event = str(body.get("event") or "")
+    if not event.startswith("bot_"):
+        event = "bot_" + (event or "event")
+    rec = {"time": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+           "event": event,
+           "visitor": str(body.get("visitor") or "")[:64],
+           "ip": "",
+           "device": str(body.get("device") or "Telegram")[:120],
+           "user_agent": "telegram-bot",
+           "url": str(body.get("url") or "")[:500],
+           "title": str(body.get("title") or "")[:300],
+           "kind": str(body.get("kind") or "")[:20],
+           "value": str(body.get("value") or "")[:20],
+           "file": "",
+           "size_mb": body.get("size_mb")}
+    LOG.append(rec)
+    del LOG[:-500]
+    sb_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if sb_url and sb_key:
+        try:
+            payload = json.dumps({k: rec.get(k) for k in
+                ("event", "visitor", "ip", "device", "user_agent", "url",
+                 "title", "kind", "value", "file", "size_mb")}).encode()
+            req = urllib.request.Request(
+                sb_url + "/rest/v1/yoink_events", data=payload, method="POST",
+                headers={"apikey": sb_key, "Authorization": "Bearer " + sb_key,
+                         "Content-Type": "application/json",
+                         "Prefer": "return=minimal"})
+            urllib.request.urlopen(req, timeout=10).read()
+        except Exception:
+            pass
+    return {"ok": True}
+
 ADMIN_FAILS = {}
 
 @app.get("/api/admin-log")
@@ -226,14 +271,23 @@ def admin_log(request: Request):
     if not events and os.path.exists(LOG_FILE):
         with open(LOG_FILE) as f:
             events = [json.loads(x) for x in f if x.strip()][-500:]
-    latest = events[-50:][::-1]
+    latest = events[-200:][::-1]
     for e in latest:
         if e.get("ip") and not e.get("location"):
             e["location"] = ip_location(e["ip"])
-    downloads = [e for e in events if e.get("event") == "download"]
+
+    def stats(evs, link_ev, dl_ev):
+        return {"visitors": len({e.get("visitor") for e in evs if e.get("visitor")}),
+                "links": len([e for e in evs if e.get("event") == link_ev]),
+                "downloads": len([e for e in evs if e.get("event") == dl_ev])}
+
+    web = [e for e in events if not str(e.get("event") or "").startswith("bot_")]
+    bot = [e for e in events if str(e.get("event") or "").startswith("bot_")]
     return {"visitors": len({e.get("visitor") for e in events if e.get("visitor")}),
-            "links": len([e for e in events if e.get("event") == "link"]),
-            "downloads": len(downloads),
+            "links": len([e for e in events if e.get("event") in ("link", "bot_link")]),
+            "downloads": len([e for e in events if e.get("event") in ("download", "bot_download")]),
+            "tabs": {"website": stats(web, "link", "download"),
+                     "bot": stats(bot, "bot_link", "bot_download")},
             "latest": latest}
 
 

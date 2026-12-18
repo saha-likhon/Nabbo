@@ -85,7 +85,7 @@
   .hero h2 span{background:linear-gradient(135deg,#e8a21c,#F2B134 60%,#f8cf6e);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{margin:0;color:var(--text-2);font-size:15px;max-width:520px}
   .hero .meta{margin-top:16px;font-size:13px;color:var(--muted);font-weight:500}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tabbtn{font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--text-2);border-radius:999px;padding:10px 20px;box-shadow:var(--shadow-sm);transition:all .15s}.tabbtn:hover{border-color:#dcd8cb;background:var(--soft)}.tabbtn.on{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#111;border-color:transparent;box-shadow:0 10px 22px -8px rgba(242,177,52,.7)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
   .stat{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow-md);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
   .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#efe3c4}
   .stat::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.16),transparent 70%);pointer-events:none}
@@ -229,6 +229,7 @@
           <div class="meta" id="updated">Updated just now</div>
         </section>
 
+        <div class="tabs" id="tabs"><button type="button" class="tabbtn on" data-tab="website">🌐 Website</button><button type="button" class="tabbtn" data-tab="bot">🤖 Telegram Bot</button></div>
         <section class="stats">
           <div class="stat">
             <div class="stat-top">
@@ -299,7 +300,7 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var state = { key: '', all: [], filter: 'all', q: '' };
+  var state = { key: '', all: [], filter: 'all', q: '', tab: 'website', data: null };
   var loginEl = $('login'), appEl = $('app'), form = $('loginForm'), keyInput = $('key');
   var errorEl = $('error'), openBtn = $('openBtn'), refreshBtn = $('refreshBtn'), logoutBtn = $('logoutBtn');
   var rowsEl = $('rows'), cardsEl = $('cardView'), emptyBox = $('emptyBox'), panel = $('panel');
@@ -432,35 +433,40 @@
   }
 
   function renderStats(data) {
-    var v = num(data.visitors), l = num(data.links), d = num(data.downloads);
+    state.data = data;
+    var tab = (data.tabs && data.tabs[state.tab]) || data;
+    var v = num(tab.visitors), l = num(tab.links), d = num(tab.downloads);
     countUp($('sVisitors'), v);
     countUp($('sLinks'), l);
     countUp($('sDownloads'), d);
     $('sConv').textContent = (l > 0 && d <= l) ? Math.round((d / l) * 100) + '% of links' : '';
   }
+  function isBot(e) { return String(e.event || '').indexOf('bot_') === 0; }
+  function tabEvents() { return state.all.filter(function (e) { return state.tab === 'bot' ? isBot(e) : !isBot(e); }); }
   function renderList() {
     var q = state.q.trim().toLowerCase();
-    var list = state.all.filter(function (e) {
+    var pool = tabEvents();
+    var list = pool.filter(function (e) {
       if (state.filter !== 'all' && evType(e) !== state.filter) return false;
       if (!q) return true;
       var hay = [e.title, e.ip, e.device].map(function (s) { return String(s == null ? '' : s).toLowerCase(); }).join('\n');
       return hay.indexOf(q) > -1;
     });
     var nLink = 0, nDl = 0;
-    state.all.forEach(function (e) {
+    pool.forEach(function (e) {
       var t = evType(e);
       if (t === 'link') nLink++; else if (t === 'download') nDl++;
     });
-    $('nAll').textContent = state.all.length;
+    $('nAll').textContent = pool.length;
     $('nLink').textContent = nLink;
     $('nDl').textContent = nDl;
-    $('rowCount').textContent = 'Showing ' + list.length + ' of ' + state.all.length + (state.all.length === 1 ? ' event' : ' events');
+    $('rowCount').textContent = 'Showing ' + list.length + ' of ' + pool.length + (pool.length === 1 ? ' event' : ' events');
     if (!list.length) {
       rowsEl.innerHTML = '';
       cardsEl.innerHTML = '';
       tableView.style.display = 'none';
       cardsEl.style.display = 'none';
-      var filtered = state.all.length > 0;
+      var filtered = pool.length > 0;
       emptyBox.innerHTML = '<div class="empty"><div class="eico">' + ICON_EMPTY + '</div><b>' +
         (filtered ? 'No matching activity' : 'No activity yet') + '</b>' +
         (filtered ? 'Try a different search or filter.' : 'New events will show up here.') + '</div>';
@@ -590,6 +596,16 @@
   });
 
   $('search').addEventListener('input', function () { state.q = this.value; renderList(); });
+
+  $('tabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.tabbtn') : null;
+    if (!b) return;
+    state.tab = b.getAttribute('data-tab');
+    var btns = document.querySelectorAll('.tabbtn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i] === b);
+    if (state.data) renderStats(state.data);
+    renderList();
+  });
 
   $('chips').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('.chip') : null;

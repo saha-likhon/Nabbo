@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#ffffff">
 <title>Yoink Admin</title>
 <link rel="icon" href="https://getyoink.asf.run/favicon.png">
+<link rel="manifest" href="/admin-manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Yoink Admin">
+<link rel="apple-touch-icon" href="https://getyoink.asf.run/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -525,7 +531,7 @@
     } else {
       openBtn.textContent = 'Opening …';
     }
-    return fetch('/api/admin-log?key=' + encodeURIComponent(key), { cache: 'no-store' })
+    return fetch('/api/admin-log', { cache: 'no-store', headers: { 'X-Admin-Key': key } })
       .then(function (res) {
         if (!res.ok) { var er = new Error('wrong'); er.wrong = true; throw er; }
         return res.json();
@@ -595,5 +601,6 @@
   });
 })();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/admin-sw.js').catch(function(){});}</script>
 </body>
 </html>

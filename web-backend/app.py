@@ -16,6 +16,8 @@ import urllib.parse
 import urllib.request
 import datetime
 import hashlib
+import hmac
+import time
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -189,11 +191,24 @@ def ip_location(ip):
     IP_CACHE[ip] = loc
     return loc
 
+ADMIN_FAILS = {}
+
 @app.get("/api/admin-log")
-def admin_log(key: str = Query("")):
+def admin_log(request: Request):
     admin_key = os.environ.get("ADMIN_KEY", "")
-    if not admin_key or key != admin_key:
+    key = request.headers.get("x-admin-key", "")
+    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+          or (request.client.host if request.client else "unknown"))
+    now = time.time()
+    fails = [t for t in ADMIN_FAILS.get(ip, []) if now - t < 900]
+    ADMIN_FAILS[ip] = fails
+    if len(fails) >= 5:
+        raise HTTPException(429, "Too many wrong attempts. Try again in 15 minutes.")
+    if not admin_key or not hmac.compare_digest(key, admin_key):
+        fails.append(now)
+        ADMIN_FAILS[ip] = fails
         raise HTTPException(404, "Not found.")
+    ADMIN_FAILS.pop(ip, None)
     events = []
     sb_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
     sb_key = os.environ.get("SUPABASE_SERVICE_KEY", "")
@@ -228,3 +243,33 @@ ADMIN_HTML = open(os.path.join(os.path.dirname(__file__), "admin.html"), encodin
 @app.get("/admin", response_class=HTMLResponse)
 def admin_page():
     return ADMIN_HTML
+
+
+@app.get("/admin-manifest.json")
+def admin_manifest():
+    return JSONResponse({
+        "name": "Yoink Admin",
+        "short_name": "Yoink Admin",
+        "start_url": "/admin",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#ffffff",
+        "theme_color": "#F2B134",
+        "icons": [
+            {"src": "https://getyoink.asf.run/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "https://getyoink.asf.run/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        ],
+    })
+
+
+@app.get("/admin-sw.js")
+def admin_sw():
+    from fastapi.responses import PlainTextResponse
+    js = ("const C='yoink-admin-v1';"
+          "self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add('/admin')));self.skipWaiting();});"
+          "self.addEventListener('activate',e=>{e.waitUntil(clients.claim());});"
+          "self.addEventListener('fetch',e=>{const u=new URL(e.request.url);"
+          "if(u.pathname.startsWith('/api/'))return;"
+          "e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r;})"
+          ".catch(()=>caches.match(e.request)));});")
+    return PlainTextResponse(js, media_type="application/javascript")

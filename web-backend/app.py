@@ -13,6 +13,7 @@ import re
 import subprocess
 import tempfile
 import urllib.parse
+import urllib.request
 import datetime
 import hashlib
 
@@ -49,6 +50,19 @@ def log_event(request, event, **kw):
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     except Exception:
         pass
+    sb_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if sb_url and sb_key:
+        try:
+            body = json.dumps({k: rec.get(k) for k in
+                ("event", "visitor", "url", "title", "kind", "value", "file", "size_mb")}).encode()
+            req = urllib.request.Request(
+                sb_url + "/rest/v1/yoink_events", data=body, method="POST",
+                headers={"apikey": sb_key, "Authorization": "Bearer " + sb_key,
+                         "Content-Type": "application/json", "Prefer": "return=minimal"})
+            urllib.request.urlopen(req, timeout=10).read()
+        except Exception:
+            pass
 
 
 def check_url(url):
@@ -146,7 +160,20 @@ def admin_log(key: str = Query("")):
     admin_key = os.environ.get("ADMIN_KEY", "")
     if not admin_key or key != admin_key:
         raise HTTPException(404, "Not found.")
-    events = list(LOG)
+    events = []
+    sb_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if sb_url and sb_key:
+        try:
+            req = urllib.request.Request(
+                sb_url + "/rest/v1/yoink_events?select=*&order=created_at.desc&limit=500",
+                headers={"apikey": sb_key, "Authorization": "Bearer " + sb_key})
+            rows = json.loads(urllib.request.urlopen(req, timeout=15).read())
+            events = [{"time": r.get("created_at"), **r} for r in reversed(rows)]
+        except Exception:
+            events = []
+    if not events:
+        events = list(LOG)
     if not events and os.path.exists(LOG_FILE):
         with open(LOG_FILE) as f:
             events = [json.loads(x) for x in f if x.strip()][-500:]

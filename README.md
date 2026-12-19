@@ -78,7 +78,7 @@ Both need **Android 8.0 or above**. If one says "App not installed", try the oth
 
 ## Telegram bot — no install needed
 
-Prefer not to install anything? [**Nabbo Bot**](https://t.me/yoinkdownloader_bot) on Telegram does the same job in chat: send a link, choose video quality or MP3/M4A audio, and the file arrives right there. It also works in a browser through [Telegram Web](https://web.telegram.org/k/#@yoinkdownloader_bot) (free Telegram account, one-time login). Files up to 50 MB in chat — for bigger files and full options, use the Nabbo app.
+Prefer not to install anything? [**Nabbo Bot**](https://t.me/nabdownloader_bot) on Telegram does the same job in chat: send a link, choose video quality or MP3/M4A audio, and the file arrives right there. It also works in a browser through [Telegram Web](https://web.telegram.org/k/#@nabdownloader_bot) (free Telegram account, one-time login). Files up to 50 MB in chat — for bigger files and full options, use the Nabbo app.
 
 ## How to use
 

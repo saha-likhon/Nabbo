@@ -350,6 +350,13 @@ def admin_log(request: Request):
     if not events and os.path.exists(LOG_FILE):
         with open(LOG_FILE) as f:
             events = [json.loads(x) for x in f if x.strip()][-500:]
+    # The owner's own phone (Redmi 10C, model 220333QAG) never shows in the
+    # panel — app, website and bot tabs alike. Filtering here (not at
+    # insert) also hides entries recorded before this rule existed. The
+    # model appears in the app device string and in website user-agents.
+    events = [e for e in events
+              if "220333QAG" not in str(e.get("device") or "")
+              and "220333QAG" not in str(e.get("user_agent") or "")]
     latest = events[-200:][::-1]
     for e in latest:
         if e.get("ip") and not e.get("location"):

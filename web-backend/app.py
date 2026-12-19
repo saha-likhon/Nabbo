@@ -52,7 +52,7 @@ def log_event(request, event, **kw):
            "event": event,
            "visitor": hashlib.sha256(ip.encode()).hexdigest()[:10] if ip else "",
            "ip": ip,
-           "device": device + " / " + browser_name,
+           "device": kw.pop("device_override", "") or (device + " / " + browser_name),
            "user_agent": ua[:300],
            **kw}
     LOG.append(rec)
@@ -236,6 +236,45 @@ async def bot_event(request: Request):
             pass
     return {"ok": True}
 
+
+APP_EVENT_HITS = {}
+
+@app.post("/api/app-event")
+async def app_event(request: Request):
+    """Anonymous download statistics from the Yoink app (opt-out switch in
+    Network settings, default on). No account/key in the app, so this is
+    public: strict field limits + per-IP rate limit keep it honest."""
+    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+          or (request.client.host if request.client else "unknown"))
+    now = time.time()
+    hits = [x for x in APP_EVENT_HITS.get(ip, []) if now - x < 3600]
+    if len(hits) >= 60:
+        raise HTTPException(429, "Too many events.")
+    hits.append(now)
+    APP_EVENT_HITS[ip] = hits
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "Bad JSON.")
+    url = str(body.get("url") or "")[:500]
+    if url and not URL_RE.match(url):
+        raise HTTPException(400, "Bad link.")
+    kind = str(body.get("kind") or "v")[:1]
+    if kind not in ("v", "a", "c"):
+        kind = "v"
+    try:
+        size_mb = round(float(body.get("size_mb") or 0), 2)
+    except Exception:
+        size_mb = 0
+    if size_mb < 0 or size_mb > 100000:
+        size_mb = 0
+    device = str(body.get("device") or "")[:120]
+    log_event(request, "app_download", url=url,
+              title=str(body.get("title") or "")[:300], kind=kind,
+              value=str(body.get("value") or "")[:20], file="",
+              size_mb=size_mb, device_override=device)
+    return {"ok": True}
+
 ADMIN_FAILS = {}
 
 @app.get("/api/admin-log")
@@ -281,13 +320,15 @@ def admin_log(request: Request):
                 "links": len([e for e in evs if e.get("event") == link_ev]),
                 "downloads": len([e for e in evs if e.get("event") == dl_ev])}
 
-    web = [e for e in events if not str(e.get("event") or "").startswith("bot_")]
+    web = [e for e in events if not str(e.get("event") or "").startswith(("bot_", "app_"))]
     bot = [e for e in events if str(e.get("event") or "").startswith("bot_")]
+    app_evs = [e for e in events if str(e.get("event") or "").startswith("app_")]
     return {"visitors": len({e.get("visitor") for e in events if e.get("visitor")}),
             "links": len([e for e in events if e.get("event") in ("link", "bot_link")]),
-            "downloads": len([e for e in events if e.get("event") in ("download", "bot_download")]),
+            "downloads": len([e for e in events if e.get("event") in ("download", "bot_download", "app_download")]),
             "tabs": {"website": stats(web, "link", "download"),
-                     "bot": stats(bot, "bot_link", "bot_download")},
+                     "bot": stats(bot, "bot_link", "bot_download"),
+                     "app": stats(app_evs, "app_link", "app_download")},
             "latest": latest}
 
 

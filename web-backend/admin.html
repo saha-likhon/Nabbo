@@ -229,7 +229,7 @@
           <div class="meta" id="updated">Updated just now</div>
         </section>
 
-        <div class="tabs" id="tabs"><button type="button" class="tabbtn on" data-tab="website">🌐 Website</button><button type="button" class="tabbtn" data-tab="bot">🤖 Telegram Bot</button><button type="button" class="tabbtn" data-tab="visitors">👀 Visitors</button></div>
+        <div class="tabs" id="tabs"><button type="button" class="tabbtn on" data-tab="website">🌐 Website</button><button type="button" class="tabbtn" data-tab="bot">🤖 Telegram Bot</button><button type="button" class="tabbtn" data-tab="app">📱 App</button><button type="button" class="tabbtn" data-tab="visitors">👀 Visitors</button></div>
         <section class="stats">
           <div class="stat">
             <div class="stat-top">
@@ -378,7 +378,8 @@
   }
   function qualityText(e) {
     if (e.kind === 'a') return has(e.value) ? String(e.value).toUpperCase() : '';
-    return has(e.value) ? e.value + 'p' : '';
+    if (!has(e.value)) return '';
+    return /^\d+$/.test(String(e.value)) ? e.value + 'p' : String(e.value).toUpperCase();
   }
   function qualityHtml(e) {
     var q = qualityText(e);
@@ -451,7 +452,12 @@
     $('sConv').textContent = (l > 0 && d <= l) ? Math.round((d / l) * 100) + '% of links' : '';
   }
   function isBot(e) { return String(e.event || '').indexOf('bot_') === 0; }
-  function tabEvents() { return state.all.filter(function (e) { return state.tab === 'bot' ? isBot(e) : !isBot(e); }); }
+  function isApp(e) { return String(e.event || '').indexOf('app_') === 0; }
+  function tabEvents() { return state.all.filter(function (e) {
+    if (state.tab === 'bot') return isBot(e);
+    if (state.tab === 'app') return isApp(e);
+    return !isBot(e) && !isApp(e);
+  }); }
   function renderList() {
     var q = state.q.trim().toLowerCase();
     var pool = tabEvents();

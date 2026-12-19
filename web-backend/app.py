@@ -27,7 +27,7 @@ from starlette.background import BackgroundTask
 app = FastAPI(title="Nabbo Web Downloader")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://getnabbo.asf.run", "https://getyoink.asf.run", "https://saha-likhon.github.io"],
+    allow_origins=["https://getnabbo.asf.run", "https://saha-likhon.github.io"],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

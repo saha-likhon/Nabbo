@@ -10,17 +10,21 @@
 <link rel="canonical" href="https://getnabbo.asf.run/">
 <meta name="theme-color" content="#ffffff">
 
-<link rel="icon" type="image/png" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nabbo">
 <meta property="og:title" content="Nabbo – Free Open-Source Video &amp; Audio Downloader for Android">
 <meta property="og:description" content="Grab any video. Keep it forever. Free and open-source (GPL-3.0) for Android.">
 <meta property="og:url" content="https://getnabbo.asf.run/">
-<meta property="og:image" content="https://getnabbo.asf.run/og-image.png">
+<meta property="og:image" content="https://getnabbo.asf.run/og-nabbo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nabbo logo — Grab any video. Keep it forever.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nabbo – Free Open-Source Video &amp; Audio Downloader for Android">
 <meta name="twitter:description" content="Grab any video. Keep it forever. Free and open-source (GPL-3.0) for Android.">
-<meta name="twitter:image" content="https://getnabbo.asf.run/og-image.png">
+<meta name="twitter:image" content="https://getnabbo.asf.run/og-nabbo.png">
+<meta name="twitter:image:alt" content="Nabbo logo — Grab any video. Keep it forever.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,8 +34,8 @@
   "applicationCategory": "MultimediaApplication",
   "description": "Free, open-source Android video and audio downloader. Paste a link, pick quality, download.",
   "url": "https://getnabbo.asf.run/",
-  "downloadUrl": "https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk",
-  "softwareVersion": "0.2.1-beta",
+  "downloadUrl": "https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-arm64-v8a.apk",
+  "softwareVersion": "0.2.2-beta",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Rakesh Saha Likhon" }
@@ -59,13 +63,13 @@ h2{font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.042em;line-
 h3{font-size:18.5px;letter-spacing:-.022em;line-height:1.28;font-weight:700}
 .lead{font-size:clamp(17.5px,1.7vw,19.5px);line-height:1.6;color:var(--mute);max-width:52ch;margin-top:20px;letter-spacing:-.011em}
 .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.crow{background:#fff var(--icon) center/contain no-repeat;aspect-ratio:1;flex:none;display:block}
+.logo{background:#fff var(--icon) center/contain no-repeat;aspect-ratio:1;flex:none;display:block}
 /* nav */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s}
 header.s{border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
-.brand .crow{width:48px;height:48px;border-radius:12px}
+.brand .logo{width:48px;height:48px;border-radius:12px}
 .links{display:flex;align-items:center;gap:4px;font-family:var(--display);font-size:14.5px;font-weight:500;letter-spacing:-.01em}
 .links a:not(.btn){text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
 .links a:not(.btn):hover{color:var(--ink);background:var(--soft)}
@@ -93,7 +97,7 @@ h1 span:nth-child(2){color:#9a958a}h1 span:nth-child(3){color:var(--ink)}
 .phone{position:relative;width:min(100%,292px);aspect-ratio:9/18.6;background:var(--ink);border-radius:44px;padding:10px;box-shadow:0 60px 80px -40px rgba(60,40,0,.45),0 0 0 1px #2b2b2b inset;animation:rise 1s var(--ease) both}
 .phone::before{content:"";position:absolute;top:20px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#222;z-index:2}
 .screen{height:100%;border-radius:35px;background:linear-gradient(180deg,#fff 40%,var(--gold-l));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:22px}
-.screen .crow{width:76%;border-radius:22%;box-shadow:0 24px 40px -22px rgba(0,0,0,.35);border:1px solid var(--line)}
+.screen .logo{width:76%;border-radius:22%;box-shadow:0 24px 40px -22px rgba(0,0,0,.35);border:1px solid var(--line)}
 .screen b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.045em;color:var(--ink);line-height:1}
 .screen small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
 .chip{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-family:var(--display);font-weight:600;letter-spacing:-.01em;font-size:13.5px;color:var(--ink);box-shadow:0 14px 28px -16px rgba(0,0,0,.3);animation:rise 1s var(--ease) both}
@@ -137,7 +141,7 @@ code{font:.86em var(--mono);background:#fff;border:1px solid var(--line);border-
 .band{background:var(--ink);color:#fff;border-radius:28px;padding:64px 40px;text-align:center;position:relative;overflow:hidden}
 .band::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:100%;background:radial-gradient(closest-side,rgba(242,177,52,.35),transparent)}
 .band>*{position:relative}
-.band .crow{width:84px;border-radius:22px;margin:0 auto 24px}
+.band .logo{width:84px;border-radius:22px;margin:0 auto 24px}
 .band h2{color:#fff;margin-inline:auto;max-width:14ch}
 .band p{color:#b9b4a4;max-width:50ch;margin:16px auto 0}
 .band .cta{justify-content:center}
@@ -201,7 +205,7 @@ html[data-theme="dark"] code{background:#171612}
 html[data-theme="dark"] .band{background:#171612;border:1px solid var(--line)}
 html[data-theme="dark"] .band h2{color:#f5f2e9}
 html[data-theme="dark"] .webdl input{background:#171612}
-html[data-theme="dark"] .crow{background-color:#fff}
+html[data-theme="dark"] .logo{background-color:#fff}
 html[data-theme="dark"] pre{background:#000}
 </style>
 <style>
@@ -258,10 +262,10 @@ html[data-theme="dark"] .theme-btn .tb-moon{opacity:1;transform:rotate(0deg) sca
 </defs></svg>
 
 <header id="top"><div class="wrap nav">
-<a class="brand" href="#top"><span class="crow" role="img" aria-label="Nabbo logo"></span>Nabbo</a>
-<nav class="links" aria-label="Primary"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub</a>
+<a class="brand" href="#top"><span class="logo" role="img" aria-label="Nabbo logo"></span>Nabbo</a>
+<nav class="links" aria-label="Primary"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="https://github.com/saha-likhon/Nabbo" rel="noopener">GitHub</a>
 <button class="theme-btn" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Dark mode"><span class="tb-stars" aria-hidden="true"><i></i><i></i><i></i></span><svg class="tb-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span class="tb-knob" aria-hidden="true"><svg class="tb-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="#fff3cf"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg><svg class="tb-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.8 8.8 0 1 1 9.5 3.5a7.2 7.2 0 1 0 11 11z"/></svg></span></button>
-<a class="btn btn-gold btn-sm" href="https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk" rel="noopener">Download <span class="pill">Beta</span></a></nav>
+<a class="btn btn-gold btn-sm" href="https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-arm64-v8a.apk" rel="noopener">Download <span class="pill">Beta</span></a></nav>
 </div></header>
 
 <main>
@@ -324,14 +328,14 @@ btn.addEventListener("click",function(){
 <h1><span>Grab any video.</span><span>Keep it forever.</span></h1>
 <p class="lead">Nabbo is a free Android app for saving video and audio to your phone in a few taps. It brings the power of yt-dlp into a clean, modern interface.</p>
 <div class="cta">
-<a class="btn btn-gold" href="https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>Download 64-bit <span class="pill">v0.2.1 Beta</span></a>
-<a class="btn btn-ghost" href="https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-armeabi-v7a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>Download 32-bit</a>
+<a class="btn btn-gold" href="https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-arm64-v8a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>Download 64-bit <span class="pill">v0.2.2 Beta</span></a>
+<a class="btn btn-ghost" href="https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-armeabi-v7a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>Download 32-bit</a>
 </div>
-<p class="fine"><b>Which one?</b> 64-bit (arm64-v8a, 33.3 MB) suits most modern phones, usually from 2019 or later. 32-bit (armeabi-v7a, 31.7 MB) is for older phones. Both need Android 8.0 or above; if one says “App not installed”, try the other. <a href="https://github.com/saha-likhon/Yoink/releases/tag/v0.2.1-beta" rel="noopener">Release notes on GitHub</a>. Known issue: fetching a link can take a little time.</p>
+<p class="fine"><b>Which one?</b> 64-bit (arm64-v8a, 33.4 MB) suits most modern phones, usually from 2019 or later. 32-bit (armeabi-v7a, 31.8 MB) is for older phones. Both need Android 8.0 or above; if one says “App not installed”, try the other. <a href="https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.2-beta" rel="noopener">Release notes on GitHub</a>. Known issue: fetching a link can take a little time.</p>
 </div>
 <div class="stage">
 <div class="glow"></div>
-<div class="phone"><div class="screen"><span class="crow" role="img" aria-label="Nabbo app icon"></span><div><b>Nabbo</b><small>Grab any video.<br>Keep it forever.</small></div></div></div>
+<div class="phone"><div class="screen"><span class="logo" role="img" aria-label="Nabbo app icon"></span><div><b>Nabbo</b><small>Grab any video.<br>Keep it forever.</small></div></div></div>
 <span class="chip c1"><svg class="i"><use href="#film"/></svg>Video</span>
 <span class="chip c2"><svg class="i"><use href="#mus"/></svg>Audio</span>
 <span class="chip c3"><svg class="i"><use href="#tag"/></svg>Up to 2160p</span>
@@ -406,11 +410,11 @@ btn.addEventListener("click",function(){
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="band">
-<span class="crow" role="img" aria-label="Nabbo logo"></span>
+<span class="logo" role="img" aria-label="Nabbo logo"></span>
 <h2>Get Nabbo for Android.</h2>
 <p>Nabbo isn’t on the Play Store. Download the APK from GitHub Releases — 64-bit for most modern phones, 32-bit for older phones. Both need Android 8.0 or above.</p>
-<div class="cta"><a class="btn btn-gold" href="https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>64-bit APK <span class="pill">Beta</span></a>
-<a class="btn btn-ghost" href="https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-armeabi-v7a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>32-bit APK</a></div>
+<div class="cta"><a class="btn btn-gold" href="https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-arm64-v8a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>64-bit APK <span class="pill">Beta</span></a>
+<a class="btn btn-ghost" href="https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-armeabi-v7a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>32-bit APK</a></div>
 </div></div></section>
 
 <section id="faq" style="padding-top:40px"><div class="wrap">
@@ -434,9 +438,9 @@ btn.addEventListener("click",function(){
 
 <footer><div class="wrap">
 <div class="fg">
-<div><a class="brand" href="#top"><span class="crow" role="img" aria-label="Nabbo logo"></span>Nabbo</a><p class="fl">A free, open-source video and audio downloader for Android.</p></div>
+<div><a class="brand" href="#top"><span class="logo" role="img" aria-label="Nabbo logo"></span>Nabbo</a><p class="fl">A free, open-source video and audio downloader for Android.</p></div>
 <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="guide.html">Guide</a></li></ul></div>
-<div><h4>Project</h4><ul><li><a href="https://github.com/saha-likhon/Yoink" rel="noopener">GitHub repository</a></li><li><a href="https://github.com/saha-likhon/Yoink/releases" rel="noopener">Releases</a></li><li><a href="https://github.com/saha-likhon/Yoink/issues" rel="noopener">Report an issue</a></li><li><a href="support/">Support Nabbo</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="https://github.com/saha-likhon/Nabbo" rel="noopener">GitHub repository</a></li><li><a href="https://github.com/saha-likhon/Nabbo/releases" rel="noopener">Releases</a></li><li><a href="https://github.com/saha-likhon/Nabbo/issues" rel="noopener">Report an issue</a></li><li><a href="support/">Support Nabbo</a></li></ul></div>
 <div><h4>Credits</h4><ul><li><a href="https://github.com/yt-dlp/yt-dlp" rel="noopener">yt-dlp</a></li><li><a href="https://github.com/yausername/youtubedl-android" rel="noopener">youtubedl-android</a></li><li><a href="https://ffmpeg.org" rel="noopener">FFmpeg</a></li></ul></div>
 </div>
 <p class="legal">Nabbo is an independent project, released under GPL-3.0, and is not affiliated with or endorsed by any video platform. Download only content you have permission to save. All trademarks belong to their respective owners.</p>

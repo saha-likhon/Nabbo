@@ -38,9 +38,19 @@ LOG = []
 LOG_FILE = "/tmp/yoink-web-log.jsonl"
 
 
+def client_ip(request):
+    # Railway's edge proxy appends the real client IP as the LAST
+    # x-forwarded-for entry; earlier entries are client-supplied and
+    # spoofable, so never trust the first one.
+    parts = [p.strip() for p in
+             request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    if parts:
+        return parts[-1]
+    return request.client.host if request.client else ""
+
+
 def log_event(request, event, **kw):
-    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-          or (request.client.host if request.client else ""))
+    ip = client_ip(request)
     ua = request.headers.get("user-agent", "")
     device = ("Android" if "Android" in ua else "iPhone" if "iPhone" in ua
               else "iPad" if "iPad" in ua else "Windows" if "Windows" in ua
@@ -238,27 +248,55 @@ async def bot_event(request: Request):
 
 
 APP_EVENT_HITS = {}
+APP_EVENT_GLOBAL = []  # timestamps, for the global hourly + daily caps
+
+def _clean_text(v, limit):
+    return re.sub(r"[\x00-\x1f\x7f]", " ", str(v or ""))[:limit].strip()
+
+def _clean_url(url):
+    """Keep scheme/host/path plus the public `v` video-id parameter only;
+    drop every other query parameter and the fragment (tokens/tracking)."""
+    try:
+        p = urllib.parse.urlparse(url)
+    except Exception:
+        return ""
+    if p.scheme not in ("http", "https") or not p.netloc:
+        return ""
+    qs = urllib.parse.parse_qs(p.query)
+    keep = urllib.parse.urlencode({"v": qs["v"][0]}) if qs.get("v") else ""
+    return urllib.parse.urlunparse(
+        (p.scheme, p.netloc, p.path, "", keep, ""))[:500]
 
 @app.post("/api/app-event")
 async def app_event(request: Request):
     """Anonymous download statistics from the Yoink app (opt-out switch in
     Network settings, default on). No account/key in the app, so this is
-    public: strict field limits + per-IP rate limit keep it honest."""
-    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-          or (request.client.host if request.client else "unknown"))
+    public: strict field limits + per-IP/global rate limits keep it honest."""
+    ip = client_ip(request) or "unknown"
     now = time.time()
+    # Global caps first: a botnet rotating IPs still cannot flood the log.
+    APP_EVENT_GLOBAL[:] = [x for x in APP_EVENT_GLOBAL if now - x < 86400]
+    if len(APP_EVENT_GLOBAL) >= 10000:
+        raise HTTPException(429, "Too many events.")
+    if len([x for x in APP_EVENT_GLOBAL if now - x < 3600]) >= 600:
+        raise HTTPException(429, "Too many events.")
     hits = [x for x in APP_EVENT_HITS.get(ip, []) if now - x < 3600]
     if len(hits) >= 60:
         raise HTTPException(429, "Too many events.")
     hits.append(now)
     APP_EVENT_HITS[ip] = hits
+    APP_EVENT_GLOBAL.append(now)
+    if len(APP_EVENT_HITS) > 5000:  # bound memory under IP-rotation spam
+        for stale in [k for k, v in APP_EVENT_HITS.items()
+                      if not v or now - v[-1] >= 3600]:
+            APP_EVENT_HITS.pop(stale, None)
     try:
         body = await request.json()
     except Exception:
         raise HTTPException(400, "Bad JSON.")
-    url = str(body.get("url") or "")[:500]
-    if url and not URL_RE.match(url):
-        raise HTTPException(400, "Bad link.")
+    if not isinstance(body, dict):
+        raise HTTPException(400, "Bad JSON.")
+    url = _clean_url(str(body.get("url") or "")[:500])
     kind = str(body.get("kind") or "v")[:1]
     if kind not in ("v", "a", "c"):
         kind = "v"
@@ -268,11 +306,14 @@ async def app_event(request: Request):
         size_mb = 0
     if size_mb < 0 or size_mb > 100000:
         size_mb = 0
-    device = str(body.get("device") or "")[:120]
+    value = str(body.get("value") or "")[:20]
+    if not re.fullmatch(r"[A-Za-z0-9._-]*", value):
+        value = ""
     log_event(request, "app_download", url=url,
-              title=str(body.get("title") or "")[:300], kind=kind,
-              value=str(body.get("value") or "")[:20], file="",
-              size_mb=size_mb, device_override=device)
+              title=_clean_text(body.get("title"), 300), kind=kind,
+              value=value, file="",
+              size_mb=size_mb,
+              device_override=_clean_text(body.get("device"), 120))
     return {"ok": True}
 
 ADMIN_FAILS = {}
@@ -281,8 +322,7 @@ ADMIN_FAILS = {}
 def admin_log(request: Request):
     admin_key = os.environ.get("ADMIN_KEY", "")
     key = request.headers.get("x-admin-key", "")
-    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-          or (request.client.host if request.client else "unknown"))
+    ip = client_ip(request) or "unknown"
     now = time.time()
     fails = [t for t in ADMIN_FAILS.get(ip, []) if now - t < 900]
     ADMIN_FAILS[ip] = fails

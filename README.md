@@ -16,8 +16,8 @@ A free, open-source video and audio downloader for Android — built in Banglade
 
 [**Download 64-bit APK**](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk)
 · [**Download 32-bit APK**](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-armeabi-v7a.apk)
-· [**Website**](https://getyoink.asf.run/)
-· [**Support**](https://getyoink.asf.run/support)
+· [**Website**](https://getnabbo.asf.run/)
+· [**Support**](https://getnabbo.asf.run/support)
 
 </div>
 
@@ -73,7 +73,7 @@ Real captures from Nabbo on Android — no mockups.
 | [Yoink-0.2.1-beta-arm64-v8a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 33.3 MB |
 | [Yoink-0.2.1-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-armeabi-v7a.apk) | 32-bit / older phones | 31.7 MB |
 
-Both need **Android 8.0 or above**. If one says "App not installed", try the other. SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/SHA256SUMS.txt) on the [release page](https://github.com/saha-likhon/Yoink/releases/tag/v0.2.1-beta). Nabbo is not on the Google Play Store — GitHub Releases and the [official website](https://getyoink.asf.run/) are the only official download sources.
+Both need **Android 8.0 or above**. If one says "App not installed", try the other. SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/SHA256SUMS.txt) on the [release page](https://github.com/saha-likhon/Yoink/releases/tag/v0.2.1-beta). Nabbo is not on the Google Play Store — GitHub Releases and the [official website](https://getnabbo.asf.run/) are the only official download sources.
 
 
 ## Telegram bot — no install needed
@@ -120,7 +120,7 @@ That depends on the content and your local law. Only download content you have t
 
 ## Support
 
-Nabbo is free and open source. If it helps you, you can support development via **Send Money** with bKash or any bank app (Bangla QR) on the [support page](https://getyoink.asf.run/support) — in English and বাংলা. Support is voluntary and goes directly toward development. Thank you for keeping free software alive.
+Nabbo is free and open source. If it helps you, you can support development via **Send Money** with bKash or any bank app (Bangla QR) on the [support page](https://getnabbo.asf.run/support) — in English and বাংলা. Support is voluntary and goes directly toward development. Thank you for keeping free software alive.
 
 ## Credits
 
@@ -142,6 +142,6 @@ Nabbo is a tool for downloading media you have the right to access. The develope
 
 Made in Bangladesh · বাংলাদেশে তৈরি — by [Rakesh Saha Likhon](https://github.com/saha-likhon)
 
-[Website](https://getyoink.asf.run/) · [Releases](https://github.com/saha-likhon/Yoink/releases) · [Issues](https://github.com/saha-likhon/Yoink/issues) · [Support](https://getyoink.asf.run/support)
+[Website](https://getnabbo.asf.run/) · [Releases](https://github.com/saha-likhon/Yoink/releases) · [Issues](https://github.com/saha-likhon/Yoink/issues) · [Support](https://getnabbo.asf.run/support)
 
 </div>

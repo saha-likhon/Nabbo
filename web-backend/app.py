@@ -27,7 +27,7 @@ from starlette.background import BackgroundTask
 app = FastAPI(title="Nabbo Web Downloader")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://getyoink.asf.run", "https://saha-likhon.github.io"],
+    allow_origins=["https://getnabbo.asf.run", "https://getyoink.asf.run", "https://saha-likhon.github.io"],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
@@ -115,7 +115,7 @@ def probe(url):
 @app.get("/")
 def root():
     return {"service": "Nabbo Web Downloader", "ok": True,
-            "app": "https://getyoink.asf.run/"}
+            "app": "https://getnabbo.asf.run/"}
 
 
 @app.get("/api/probe")
@@ -464,8 +464,8 @@ def admin_manifest():
         "background_color": "#ffffff",
         "theme_color": "#F2B134",
         "icons": [
-            {"src": "https://getyoink.asf.run/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-            {"src": "https://getyoink.asf.run/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "https://getnabbo.asf.run/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "https://getnabbo.asf.run/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
         ],
     })
 

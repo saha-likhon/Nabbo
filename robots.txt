@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://getyoink.asf.run/sitemap.xml
+Sitemap: https://getnabbo.asf.run/sitemap.xml

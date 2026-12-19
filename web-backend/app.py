@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Yoink web downloader backend.
+"""Nabbo web downloader backend.
 
 Endpoints:
   GET /api/probe?url=...        -> title, uploader, duration, heights
@@ -24,7 +24,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from starlette.background import BackgroundTask
 
-app = FastAPI(title="Yoink Web Downloader")
+app = FastAPI(title="Nabbo Web Downloader")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://getyoink.asf.run", "https://saha-likhon.github.io"],
@@ -35,7 +35,7 @@ app.add_middleware(
 URL_RE = re.compile(r"^https?://\S+$")
 MAX_BYTES = 500 * 1024 * 1024
 LOG = []
-LOG_FILE = "/tmp/yoink-web-log.jsonl"
+LOG_FILE = "/tmp/nabbo-web-log.jsonl"
 
 
 def client_ip(request):
@@ -105,7 +105,7 @@ def probe(url):
             return json.loads(out.stdout)
         last = out.stderr.strip()[-300:]
     msg = ("YouTube is blocking this free server right now. "
-           "Use the Yoink app or Telegram bot for YouTube links."
+           "Use the Nabbo app or Telegram bot for YouTube links."
            if "youtube" in url or "youtu.be" in url else
            "Could not fetch this link. It may be private, "
            "removed, or the site is slow right now.")
@@ -114,7 +114,7 @@ def probe(url):
 
 @app.get("/")
 def root():
-    return {"service": "Yoink Web Downloader", "ok": True,
+    return {"service": "Nabbo Web Downloader", "ok": True,
             "app": "https://getyoink.asf.run/"}
 
 
@@ -139,7 +139,7 @@ def api_probe(request: Request, url: str = Query(...)):
 def api_download(request: Request, url: str = Query(...), kind: str = Query("v"),
                  value: str = Query("720")):
     check_url(url)
-    job = tempfile.mkdtemp(prefix="yoink-")
+    job = tempfile.mkdtemp(prefix="nabbo-")
     if kind == "v":
         if not value.isdigit():
             raise HTTPException(400, "Bad quality.")
@@ -188,7 +188,7 @@ def ip_location(ip):
     loc = ""
     try:
         req = urllib.request.Request("https://ipwho.is/" + ip,
-                                     headers={"User-Agent": "YoinkAdmin/1.0"})
+                                     headers={"User-Agent": "NabboAdmin/1.0"})
         d = json.loads(urllib.request.urlopen(req, timeout=8).read())
         if d.get("success"):
             parts = [d.get("city"), d.get("country")]
@@ -269,7 +269,7 @@ def _clean_url(url):
 
 @app.post("/api/app-event")
 async def app_event(request: Request):
-    """Anonymous download statistics from the Yoink app (opt-out switch in
+    """Anonymous download statistics from the Nabbo app (opt-out switch in
     Network settings, default on). No account/key in the app, so this is
     public: strict field limits + per-IP/global rate limits keep it honest."""
     ip = client_ip(request) or "unknown"
@@ -456,8 +456,8 @@ def admin_page():
 @app.get("/admin-manifest.json")
 def admin_manifest():
     return JSONResponse({
-        "name": "Yoink Admin",
-        "short_name": "Yoink Admin",
+        "name": "Nabbo Admin",
+        "short_name": "Nabbo Admin",
         "start_url": "/admin",
         "scope": "/",
         "display": "standalone",
@@ -473,7 +473,7 @@ def admin_manifest():
 @app.get("/admin-sw.js")
 def admin_sw():
     from fastapi.responses import PlainTextResponse
-    js = ("const C='yoink-admin-v1';"
+    js = ("const C='nabbo-admin-v1';"
           "self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add('/admin')));self.skipWaiting();});"
           "self.addEventListener('activate',e=>{e.waitUntil(clients.claim());});"
           "self.addEventListener('fetch',e=>{const u=new URL(e.request.url);"

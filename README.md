@@ -9,19 +9,19 @@
 A free, open-source video and audio downloader for Android — built in Bangladesh, for everyone.
 
 [![Release](https://img.shields.io/github/v/release/saha-likhon/Yoink?include_prereleases&label=release)](https://github.com/saha-likhon/Yoink/releases)
-[![Version](https://img.shields.io/badge/version-v0.2%20Beta-f5b53f.svg)](https://github.com/saha-likhon/Yoink/releases/tag/v0.2.0-beta)
+[![Version](https://img.shields.io/badge/version-v0.2.1%20Beta-f5b53f.svg)](https://github.com/saha-likhon/Yoink/releases/tag/v0.2.1-beta)
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](#download)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Engine](https://img.shields.io/badge/engine-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
 
-[**Download 64-bit APK**](https://github.com/saha-likhon/Yoink/releases/download/v0.2.0-beta/Yoink-0.2.0-beta-arm64-v8a.apk)
-· [**Download 32-bit APK**](https://github.com/saha-likhon/Yoink/releases/download/v0.2.0-beta/Yoink-0.2.0-beta-armeabi-v7a.apk)
+[**Download 64-bit APK**](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk)
+· [**Download 32-bit APK**](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-armeabi-v7a.apk)
 · [**Website**](https://getyoink.asf.run/)
 · [**Support**](https://getyoink.asf.run/support)
 
 </div>
 
-> **Beta notice:** Yoink v0.2 Beta is a public beta for Android 8.0 and above. Fetching a link can take a little time, and rough edges are expected. Bug reports are welcome on the [Issues page](https://github.com/saha-likhon/Yoink/issues).
+> **Beta notice:** Yoink v0.2.1 Beta is a public beta for Android 8.0 and above. Fetching a link can take a little time, and rough edges are expected. Bug reports are welcome on the [Issues page](https://github.com/saha-likhon/Yoink/issues).
 
 ## Screenshots
 
@@ -70,10 +70,10 @@ Real captures from Yoink on Android — no mockups.
 
 | File | For | Size |
 | --- | --- | --- |
-| [Yoink-0.1.0-beta-arm64-v8a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.2.0-beta/Yoink-0.2.0-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 33.3 MB |
-| [Yoink-0.1.0-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.2.0-beta/Yoink-0.2.0-beta-armeabi-v7a.apk) | 32-bit / older phones | 31.7 MB |
+| [Yoink-0.2.1-beta-arm64-v8a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 33.3 MB |
+| [Yoink-0.2.1-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/Yoink-0.2.1-beta-armeabi-v7a.apk) | 32-bit / older phones | 31.7 MB |
 
-Both need **Android 8.0 or above**. If one says "App not installed", try the other. SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Yoink/releases/download/v0.2.0-beta/SHA256SUMS.txt) on the [release page](https://github.com/saha-likhon/Yoink/releases/tag/v0.2.0-beta). Yoink is not on the Google Play Store — GitHub Releases and the [official website](https://getyoink.asf.run/) are the only official download sources.
+Both need **Android 8.0 or above**. If one says "App not installed", try the other. SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Yoink/releases/download/v0.2.1-beta/SHA256SUMS.txt) on the [release page](https://github.com/saha-likhon/Yoink/releases/tag/v0.2.1-beta). Yoink is not on the Google Play Store — GitHub Releases and the [official website](https://getyoink.asf.run/) are the only official download sources.
 
 
 ## Telegram bot — no install needed

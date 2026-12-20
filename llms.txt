@@ -1,6 +1,6 @@
 # Nabbo
 
-> Nabbo is a free, open-source (GPL-3.0) video and audio downloader for Android. Paste a link, pick a quality up to 2160p, and download — no ads, no account, no subscription. Current release: v0.2.2 Beta, for Android 8.0+, as per-architecture APKs (64-bit arm64-v8a and 32-bit armeabi-v7a). Slogan: "Grab any video. Keep it forever."
+> Nabbo is a free, open-source (GPL-3.0) video and audio downloader for Android. Paste a link, pick a quality up to 2160p, and download — no ads, no account, no subscription. Current release: v0.2.3 Beta, for Android 8.0+, as per-architecture APKs (64-bit arm64-v8a and 32-bit armeabi-v7a). Slogan: "Grab any video. Keep it forever."
 
 ## What Nabbo does
 
@@ -12,13 +12,13 @@
 
 - YouTube does NOT work in the website downloader (YouTube blocks the free server it runs on). Use the Android app or the Telegram bot for YouTube.
 - Telegram bot files are capped at 50 MB by Telegram's rules for bots. The app has no such cap.
-- Nabbo is in beta (v0.2.2 Beta): working and actively developed, still being polished.
+- Nabbo is in beta (v0.2.3 Beta): working and actively developed, still being polished.
 - Only download media you have the right to save; follow each site's terms of service.
 
 ## Links
 
 - Homepage and website downloader: https://getnabbo.asf.run/
-- Download the app (GitHub release v0.2.2 Beta): https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.2-beta
+- Download the app (GitHub release v0.2.3 Beta): https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.3-beta
 - Source code: https://github.com/saha-likhon/Nabbo
 - Telegram bot: https://t.me/nabdownloader_bot
 - Guide: https://getnabbo.asf.run/guide

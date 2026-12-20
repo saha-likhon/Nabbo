@@ -9,19 +9,19 @@
 A free, open-source video and audio downloader for Android — built in Bangladesh, for everyone.
 
 [![Release](https://img.shields.io/github/v/release/saha-likhon/Nabbo?include_prereleases&label=release)](https://github.com/saha-likhon/Nabbo/releases)
-[![Version](https://img.shields.io/badge/version-v0.2.2%20Beta-f5b53f.svg)](https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.2-beta)
+[![Version](https://img.shields.io/badge/version-v0.2.3%20Beta-f5b53f.svg)](https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.3-beta)
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](#download)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Engine](https://img.shields.io/badge/engine-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
 
-[**Download 64-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-arm64-v8a.apk)
-· [**Download 32-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-armeabi-v7a.apk)
+[**Download 64-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.3-beta/Nabbo-0.2.3-beta-arm64-v8a.apk)
+· [**Download 32-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.3-beta/Nabbo-0.2.3-beta-armeabi-v7a.apk)
 · [**Website**](https://getnabbo.asf.run/)
 · [**Support**](https://getnabbo.asf.run/support)
 
 </div>
 
-> **Beta notice:** Nabbo v0.2.2 Beta is a public beta for Android 8.0 and above. Fetching a link can take a little time, and rough edges are expected. Bug reports are welcome on the [Issues page](https://github.com/saha-likhon/Nabbo/issues).
+> **Beta notice:** Nabbo v0.2.3 Beta is a public beta for Android 8.0 and above. Fetching a link can take a little time, and rough edges are expected. Bug reports are welcome on the [Issues page](https://github.com/saha-likhon/Nabbo/issues).
 
 ## Screenshots
 
@@ -65,10 +65,10 @@ Real captures from Nabbo on Android — no mockups.
 
 | File | For | Size |
 | --- | --- | --- |
-| [Nabbo-0.2.2-beta-arm64-v8a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 33.4 MB |
-| [Nabbo-0.2.2-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/Nabbo-0.2.2-beta-armeabi-v7a.apk) | 32-bit / older phones | 31.8 MB |
+| [Nabbo-0.2.3-beta-arm64-v8a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.3-beta/Nabbo-0.2.3-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 33.4 MB |
+| [Nabbo-0.2.3-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.3-beta/Nabbo-0.2.3-beta-armeabi-v7a.apk) | 32-bit / older phones | 31.8 MB |
 
-Both need **Android 8.0 or above**. If one says "App not installed", try the other. SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.2-beta/SHA256SUMS.txt) on the [release page](https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.2-beta). Nabbo is not on the Google Play Store — GitHub Releases and the [official website](https://getnabbo.asf.run/) are the only official download sources.
+Both need **Android 8.0 or above**. If one says "App not installed", try the other. SHA-256 checksums are in [SHA256SUMS.txt](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.3-beta/SHA256SUMS.txt) on the [release page](https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.3-beta). Nabbo is not on the Google Play Store — GitHub Releases and the [official website](https://getnabbo.asf.run/) are the only official download sources.
 
 
 ## Telegram bot — no install needed

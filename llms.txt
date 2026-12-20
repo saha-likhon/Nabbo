@@ -1,0 +1,29 @@
+# Nabbo
+
+> Nabbo is a free, open-source (GPL-3.0) video and audio downloader for Android. Paste a link, pick a quality up to 2160p, and download — no ads, no account, no subscription. Current release: v0.2.2 Beta, for Android 8.0+, as per-architecture APKs (64-bit arm64-v8a and 32-bit armeabi-v7a). Slogan: "Grab any video. Keep it forever."
+
+## What Nabbo does
+
+- Android app: download video up to 2160p, MP3/M4A audio, playlists, subtitles and thumbnails; in-app browser, built-in player and vault.
+- Website downloader: download in the browser with no install (Facebook, TikTok, Instagram, Pinterest and similar sites).
+- Telegram bot: send a link to @nabdownloader_bot and receive the file in Telegram, with quality choices and file sizes shown first.
+
+## Honest limits
+
+- YouTube does NOT work in the website downloader (YouTube blocks the free server it runs on). Use the Android app or the Telegram bot for YouTube.
+- Telegram bot files are capped at 50 MB by Telegram's rules for bots. The app has no such cap.
+- Nabbo is in beta (v0.2.2 Beta): working and actively developed, still being polished.
+- Only download media you have the right to save; follow each site's terms of service.
+
+## Links
+
+- Homepage and website downloader: https://getnabbo.asf.run/
+- Download the app (GitHub release v0.2.2 Beta): https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.2-beta
+- Source code: https://github.com/saha-likhon/Nabbo
+- Telegram bot: https://t.me/nabdownloader_bot
+- Guide: https://getnabbo.asf.run/guide
+- Support: https://getnabbo.asf.run/support
+- Blog: https://getnabbo.asf.run/blog/
+- Best free video downloader for Android: https://getnabbo.asf.run/blog/best-free-video-downloader-for-android
+- Seal alternative (Nabbo vs Seal): https://getnabbo.asf.run/blog/seal-alternative
+- TikTok video downloader: https://getnabbo.asf.run/blog/tiktok-video-downloader

@@ -130,7 +130,8 @@ def _format_size(fmt, duration):
     size = fmt.get("filesize") or fmt.get("filesize_approx")
     if size:
         return size
-    tbr = fmt.get("tbr")  # total bitrate, kbit/s
+    # tbr is total bitrate; some extractors only fill vbr/abr.
+    tbr = fmt.get("tbr") or ((fmt.get("vbr") or 0) + (fmt.get("abr") or 0)) or None
     if tbr and duration:
         return tbr * 1000 / 8 * duration
     return None
@@ -139,35 +140,54 @@ def _format_size(fmt, duration):
 def qualities(info):
     """Familiar quality labels with approximate merged file sizes.
 
-    The label comes from the short side, so a vertical 720x1280 video
-    reads 720p; `height` stays the real height the download uses.
+    The size must match what the download actually fetches
+    (bestvideo[height<=H]+bestaudio), so per label we pick the format
+    yt-dlp would pick — tallest, then highest bitrate, watermarked
+    variants last — and add the best audio track's size. Picking any
+    other same-height variant (e.g. a low-bitrate or watermarked one)
+    showed sizes far below the real file. The label comes from the
+    short side, so a vertical 720x1280 video reads 720p; `height`
+    stays the real height the download uses. Sizes are approximate;
+    the frontend already prefixes them with "~".
     """
     duration = info.get("duration")
-    formats = info.get("formats", [])
-    audio_sizes = [_format_size(f, duration) for f in formats
-                   if f.get("acodec") not in (None, "none")
-                   and f.get("vcodec") in (None, "none")]
-    best_audio = max([s for s in audio_sizes if s], default=None)
+    formats = [f for f in info.get("formats", [])
+               if f.get("protocol") != "mhtml" and f.get("ext") != "mhtml"]
+    audio = [f for f in formats
+             if f.get("acodec") not in (None, "none")
+             and f.get("vcodec") in (None, "none")]
+    best_audio_fmt = max(audio, key=lambda f: f.get("abr") or f.get("tbr") or 0,
+                         default=None)
+    best_audio = _format_size(best_audio_fmt, duration) if best_audio_fmt else None
+
+    def rank(f):
+        note = (f.get("format_note") or "").lower()
+        return (f.get("height") or 0,
+                f.get("fps") or 0,
+                f.get("tbr") or f.get("vbr") or 0,
+                "watermark" not in note)
+
     by_label = {}
     for f in formats:
         height = f.get("height")
         if not height or f.get("vcodec") in (None, "none"):
             continue
-        short_side = min(height, f.get("width") or height)
-        label = _label_for(short_side)
+        label = _label_for(min(height, f.get("width") or height))
+        current = by_label.get(label)
+        if current is None or rank(f) > rank(current):
+            by_label[label] = f
+    out = []
+    for label in sorted(by_label, reverse=True)[:8]:
+        f = by_label[label]
         size = _format_size(f, duration)
         if size and f.get("acodec") in (None, "none") and best_audio:
             size += best_audio
-        current = by_label.get(label)
-        # Keep the tallest format per label; prefer one with a known size.
-        if current is None or (height, bool(size)) > (current["height"],
-                                                       bool(current["size_mb"])):
-            by_label[label] = {
-                "height": height,
-                "label": f"{label}p",
-                "size_mb": round(size / 1048576, 1) if size else None,
-            }
-    return [by_label[label] for label in sorted(by_label, reverse=True)][:8]
+        out.append({
+            "height": f["height"],
+            "label": f"{label}p",
+            "size_mb": round(size / 1048576, 1) if size else None,
+        })
+    return out
 
 
 @app.get("/api/probe")

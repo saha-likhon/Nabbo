@@ -118,20 +118,71 @@ def root():
             "app": "https://getnabbo.asf.run/"}
 
 
+STANDARD_LABELS = [2160, 1440, 1080, 720, 480, 360, 240, 144]
+
+
+def _label_for(short_side):
+    """Map a raw size (e.g. 2042) to the nearest familiar label (2160p)."""
+    return min(STANDARD_LABELS, key=lambda s: abs(s - short_side))
+
+
+def _format_size(fmt, duration):
+    size = fmt.get("filesize") or fmt.get("filesize_approx")
+    if size:
+        return size
+    tbr = fmt.get("tbr")  # total bitrate, kbit/s
+    if tbr and duration:
+        return tbr * 1000 / 8 * duration
+    return None
+
+
+def qualities(info):
+    """Familiar quality labels with approximate merged file sizes.
+
+    The label comes from the short side, so a vertical 720x1280 video
+    reads 720p; `height` stays the real height the download uses.
+    """
+    duration = info.get("duration")
+    formats = info.get("formats", [])
+    audio_sizes = [_format_size(f, duration) for f in formats
+                   if f.get("acodec") not in (None, "none")
+                   and f.get("vcodec") in (None, "none")]
+    best_audio = max([s for s in audio_sizes if s], default=None)
+    by_label = {}
+    for f in formats:
+        height = f.get("height")
+        if not height or f.get("vcodec") in (None, "none"):
+            continue
+        short_side = min(height, f.get("width") or height)
+        label = _label_for(short_side)
+        size = _format_size(f, duration)
+        if size and f.get("acodec") in (None, "none") and best_audio:
+            size += best_audio
+        current = by_label.get(label)
+        # Keep the tallest format per label; prefer one with a known size.
+        if current is None or (height, bool(size)) > (current["height"],
+                                                       bool(current["size_mb"])):
+            by_label[label] = {
+                "height": height,
+                "label": f"{label}p",
+                "size_mb": round(size / 1048576, 1) if size else None,
+            }
+    return [by_label[label] for label in sorted(by_label, reverse=True)][:8]
+
+
 @app.get("/api/probe")
 def api_probe(request: Request, url: str = Query(...)):
     check_url(url)
     info = probe(url)
     log_event(request, "link", url=url, title=info.get("title"))
-    heights = sorted({f.get("height") for f in info.get("formats", [])
-                      if f.get("height") and f.get("vcodec") not in (None, "none")},
-                     reverse=True)
+    qs = qualities(info)
     return JSONResponse({
         "title": info.get("title"),
         "uploader": info.get("uploader") or info.get("channel"),
         "duration": info.get("duration"),
         "thumbnail": info.get("thumbnail"),
-        "heights": heights[:8],
+        "qualities": qs,
+        "heights": [q["height"] for q in qs],
     })
 
 

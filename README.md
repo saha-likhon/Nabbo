@@ -9,7 +9,7 @@
 A free, open-source video and audio downloader for Android — built in Bangladesh, for everyone.
 
 [![Release](https://img.shields.io/github/v/release/saha-likhon/Nabbo?include_prereleases&label=release)](https://github.com/saha-likhon/Nabbo/releases)
-[![Version](https://img.shields.io/badge/version-v0.2.1%20Beta-f5b53f.svg)](https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.2-beta)
+[![Version](https://img.shields.io/badge/version-v0.2.2%20Beta-f5b53f.svg)](https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.2-beta)
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](#download)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Engine](https://img.shields.io/badge/engine-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
@@ -29,20 +29,15 @@ Real captures from Nabbo on Android — no mockups.
 
 <div align="center">
 
-<img src="assets/screenshots/home.svg" width="170" alt="Nabbo home screen — paste a video or audio link">
-<img src="assets/screenshots/setup-download.svg" width="170" alt="Set up this download — type, format and quality options">
-<img src="assets/screenshots/choose-format.svg" width="170" alt="Choose format — suggested, audio and video formats with sizes">
-<img src="assets/screenshots/downloads.svg" width="170" alt="Downloads running with progress">
-<img src="assets/screenshots/history.svg" width="170" alt="Download history with search and filters">
-<img src="assets/screenshots/settings.svg" width="170" alt="Nabbo settings">
-<img src="assets/screenshots/format.svg" width="170" alt="Format settings — video, audio, subtitles and thumbnails">
-<img src="assets/screenshots/custom-command.svg" width="170" alt="Custom yt-dlp command templates and shortcuts">
-<img src="assets/screenshots/network.svg" width="170" alt="Network settings — fragments, retries and proxy">
-<img src="assets/screenshots/about.svg" width="170" alt="About Nabbo — version, support and credits">
+<img src="assets/screenshots/home.jpg" width="170" alt="Nabbo home screen — paste a video or audio link">
+<img src="assets/screenshots/browser.jpg" width="170" alt="Nabbo in-app browser">
+<img src="assets/screenshots/downloads.jpg" width="170" alt="Downloads running with progress">
+<img src="assets/screenshots/history.jpg" width="170" alt="Download history with search and filters">
+<img src="assets/screenshots/settings.jpg" width="170" alt="Nabbo settings">
 
 </div>
 
-<p align="center">Home · Set up download · Choose format · Downloads · History · Settings · Format · Custom command · Network · About</p>
+<p align="center">Home · Browser · Downloads · History · Settings</p>
 
 ## Features
 

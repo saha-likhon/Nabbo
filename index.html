@@ -321,6 +321,7 @@ html[data-theme="dark"] .theme-btn .tb-moon{opacity:1;transform:rotate(0deg) sca
 <input id="webdl-url" type="url" placeholder="Paste Facebook, TikTok, Instagram link" aria-label="Paste a Facebook, TikTok or Instagram video link" autocomplete="off">
 <button id="webdl-fetch" class="btn btn-gold" type="button">Fetch</button>
 </div>
+<div class="webdl-sites" aria-label="Supported sites"><span>Facebook</span><span>TikTok</span><span>Instagram</span><span>Pinterest</span></div>
 <p id="webdl-status" class="fine" role="status"></p>
 <div id="webdl-result" hidden>
 <div class="webdl-head">
@@ -332,6 +333,8 @@ html[data-theme="dark"] .theme-btn .tb-moon{opacity:1;transform:rotate(0deg) sca
 </div></section>
 <style>
 .webdl{display:flex;gap:10px;flex-wrap:wrap}
+.webdl-sites{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.webdl-sites span{border:1px solid var(--line);background:var(--soft);color:var(--mute);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;line-height:1.4}
 .webdl input{flex:1;min-width:240px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--soft);color:var(--ink)}
 .webdl-head{display:flex;gap:16px;align-items:flex-start;margin:18px 0 4px}
 .webdl-head p{margin:0}

@@ -18,12 +18,14 @@ Built in Bangladesh, for everyone.
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](#download)
 [![Licence](https://img.shields.io/github/license/saha-likhon/Nabbo?label=licence)](LICENSE)
 [![Engine](https://img.shields.io/badge/engine-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
+[![Get it on Obtainium](https://img.shields.io/badge/Get%20it%20on-Obtainium-2ea44f.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D)
 
 [**Download 64-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-arm64-v8a.apk)
 · [**Download 32-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-armeabi-v7a.apk)
 · [**Website**](https://getnabbo.asf.run/)
 · [**Telegram Bot**](https://t.me/nabdownloader_bot)
 · [**Support**](https://getnabbo.asf.run/support)
+· [**Get it on Obtainium**](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D)
 
 </div>
 
@@ -140,6 +142,9 @@ Play Store policy. Official places to get it:
 - [Official website](https://getnabbo.asf.run/)
 - [BengalLaunch](https://bengallaunch.com/p/nabbo)
 - [itch.io](https://rakeshsahalikhon.itch.io/nabbo)
+- [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D) — add Nabbo in Obtainium for automatic update
+  notifications from GitHub Releases (pre-releases included, and the APK
+  matching your phone's architecture is picked automatically)
 - F-Droid submission is in review — not listed yet
 
 ## No install? Bot & website

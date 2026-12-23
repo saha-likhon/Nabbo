@@ -137,18 +137,26 @@ def _format_size(fmt, duration):
     return None
 
 
+def _is_h264(fmt):
+    return str(fmt.get("vcodec") or "").lower().startswith(("avc1", "avc", "h264"))
+
+
+def _is_aac(fmt):
+    return str(fmt.get("acodec") or "").lower().startswith(("mp4a", "aac"))
+
+
 def qualities(info):
     """Familiar quality labels with approximate merged file sizes.
 
-    The size must match what the download actually fetches
-    (bestvideo[height<=H]+bestaudio), so per label we pick the format
-    yt-dlp would pick — tallest, then highest bitrate, watermarked
-    variants last — and add the best audio track's size. Picking any
-    other same-height variant (e.g. a low-bitrate or watermarked one)
-    showed sizes far below the real file. The label comes from the
-    short side, so a vertical 720x1280 video reads 720p; `height`
-    stays the real height the download uses. Sizes are approximate;
-    the frontend already prefixes them with "~".
+    The size must match what the download actually fetches, so per
+    label we rank formats the way the download selector does:
+    original-language audio first (language_preference: original 10,
+    default 5, dubs -1), H.264 video and AAC audio first for
+    phone-playable MP4, then tallest/highest bitrate, watermarked
+    variants last. The label comes from the short side, so a vertical
+    720x1280 video reads 720p; `height` stays the real height the
+    download uses. Sizes are approximate; the frontend already
+    prefixes them with "~".
     """
     duration = info.get("duration")
     formats = [f for f in info.get("formats", [])
@@ -156,13 +164,18 @@ def qualities(info):
     audio = [f for f in formats
              if f.get("acodec") not in (None, "none")
              and f.get("vcodec") in (None, "none")]
-    best_audio_fmt = max(audio, key=lambda f: f.get("abr") or f.get("tbr") or 0,
-                         default=None)
+    best_audio_fmt = max(
+        audio,
+        key=lambda f: (f.get("language_preference") or -1, _is_aac(f),
+                       f.get("abr") or f.get("tbr") or 0),
+        default=None)
     best_audio = _format_size(best_audio_fmt, duration) if best_audio_fmt else None
 
     def rank(f):
         note = (f.get("format_note") or "").lower()
-        return (f.get("height") or 0,
+        return (_is_h264(f),
+                _is_aac(f) or f.get("acodec") in (None, "none"),
+                f.get("height") or 0,
                 f.get("fps") or 0,
                 f.get("tbr") or f.get("vbr") or 0,
                 "watermark" not in note)
@@ -214,17 +227,31 @@ def api_download(request: Request, url: str = Query(...), kind: str = Query("v")
     if kind == "v":
         if not value.isdigit():
             raise HTTPException(400, "Bad quality.")
-        fmt = (f"bestvideo[height<={value}]+bestaudio/"
+        # Same preference as the app/bot: -S lang makes the
+        # original-language audio win over dubbed/translated tracks,
+        # and H.264 (avc1) + AAC (mp4a) first so the merged MP4 plays
+        # on phones, with step-by-step fallbacks.
+        fmt = (f"bestvideo[height<={value}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/"
+               f"bestvideo[height<={value}][vcodec^=avc1]+bestaudio/"
+               f"bestvideo[height<={value}]+bestaudio[acodec^=mp4a]/"
+               f"best[height<={value}][vcodec^=avc1][acodec^=mp4a]/"
+               f"bestvideo[height<={value}]+bestaudio/"
                f"best[height<={value}]/best")
         args = ["yt-dlp", "--extractor-args",
-                "youtube:player_client=android,ios,tv,web", "-f", fmt, "--merge-output-format", "mp4",
+                "youtube:player_client=android,ios,tv,web", "-S", "lang",
+                "-f", fmt, "--merge-output-format", "mp4",
                 "--no-playlist", "--no-warnings", "--socket-timeout", "30",
                 "--retries", "5", "--fragment-retries", "5",
                 "--max-filesize", str(MAX_BYTES),
                 "-o", os.path.join(job, "%(title).80s.%(ext)s"), url]
     elif kind == "a" and value in ("mp3", "m4a"):
+        # -S lang: original-language audio, not a dub. M4A prefers an
+        # AAC source so it needs no re-encode.
+        audio_fmt = ("bestaudio[acodec^=mp4a]/bestaudio"
+                     if value == "m4a" else "bestaudio/best")
         args = ["yt-dlp", "--extractor-args",
-                "youtube:player_client=android,ios,tv,web", "-x", "--audio-format", value, "--no-playlist",
+                "youtube:player_client=android,ios,tv,web", "-S", "lang",
+                "-f", audio_fmt, "-x", "--audio-format", value, "--no-playlist",
                 "--no-warnings", "--socket-timeout", "30", "--retries", "5",
                 "--max-filesize", str(MAX_BYTES),
                 "-o", os.path.join(job, "%(title).80s.%(ext)s"), url]

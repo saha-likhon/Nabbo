@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Items approved 22 Dec 2026: playlist download-all, retry-all, schedule. -->
+<resources>
+    <string name="nabbo_download_all_playlist">Download all %1$d videos</string>
+    <string name="nabbo_download_all_playlist_no_count">Download all videos</string>
+    <string name="nabbo_playlist_select_all">Select all</string>
+    <string name="nabbo_retry_all_failed">Retry all failed</string>
+    <string name="nabbo_retry_all_queued">%1$d failed downloads added back to the queue</string>
+    <string name="nabbo_schedule_label">Start download</string>
+    <string name="nabbo_schedule_now">Now</string>
+    <string name="nabbo_schedule_1h">In 1 hour</string>
+    <string name="nabbo_schedule_3h">In 3 hours</string>
+    <string name="nabbo_schedule_tonight">Tonight 2:00 AM</string>
+    <string name="nabbo_scheduled_for">Scheduled for %1$s. Keep Nabbo installed; Android battery settings may delay the start.</string>
+    <string name="nabbo_queue_scheduled">Scheduled · %1$s</string>
+    <string name="nabbo_start_now">Start now</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoink Variant 1: dark counterpart (warm near-black + soft gold). -->
+<resources>
+    <color name="yoink_gold">#E6C35C</color>
+    <color name="yoink_gold_deep">#C9A227</color>
+
+    <color name="yoink_primary">#E9C349</color>
+    <color name="yoink_on_primary">#3C2F00</color>
+    <color name="yoink_primary_container">#574500</color>
+    <color name="yoink_on_primary_container">#FFE08B</color>
+
+    <color name="yoink_secondary">#D7C6A0</color>
+    <color name="yoink_on_secondary">#3A2F15</color>
+    <color name="yoink_secondary_container">#51452A</color>
+    <color name="yoink_on_secondary_container">#F4E7C2</color>
+
+    <color name="yoink_tertiary">#BDCC9B</color>
+    <color name="yoink_on_tertiary">#293410</color>
+    <color name="yoink_tertiary_container">#3F4B25</color>
+    <color name="yoink_on_tertiary_container">#D9E8B5</color>
+
+    <color name="yoink_background">#141310</color>
+    <color name="yoink_on_background">#E8E2D5</color>
+    <color name="yoink_surface">#141310</color>
+    <color name="yoink_on_surface">#E8E2D5</color>
+    <color name="yoink_surface_variant">#4D4636</color>
+    <color name="yoink_on_surface_variant">#D0C5AF</color>
+    <color name="yoink_surface_container_low">#1D1B16</color>
+    <color name="yoink_surface_container">#211F1A</color>
+    <color name="yoink_surface_container_high">#2C2A24</color>
+
+    <color name="yoink_outline">#999080</color>
+    <color name="yoink_outline_variant">#4D4636</color>
+
+    <color name="yoink_error">#FFB4AB</color>
+    <color name="yoink_on_error">#690005</color>
+    <color name="yoink_error_container">#93000A</color>
+    <color name="yoink_on_error_container">#FFDAD6</color>
+
+    <color name="yoink_inverse_surface">#E8E2D5</color>
+    <color name="yoink_inverse_on_surface">#33302A</color>
+    <color name="yoink_inverse_primary">#8F6B00</color>
+
+    <color name="yoink_success">#8FD18F</color>
+    <color name="yoink_scrim">#000000</color>
+    <color name="yoink_amoled_background">#000000</color>
+</resources>

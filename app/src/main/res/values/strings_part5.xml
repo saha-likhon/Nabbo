@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part 5: Settings + Share. Only keys that Part 1 / Part 2 do not already provide. -->
+<resources>
+    <!-- Settings: shared -->
+    <string name="p5_reset_section">Reset this section</string>
+    <string name="p5_reset_section_title">Reset this section?</string>
+    <string name="p5_reset_section_body">These options go back to their defaults.</string>
+    <string name="p5_reset_all">Reset all settings</string>
+    <string name="p5_reset_all_summary">Your download folder is kept</string>
+    <string name="p5_reset_all_title">Reset all settings?</string>
+    <string name="p5_reset_all_body">Every option returns to its default. Your download folder and history are kept.</string>
+
+    <!-- Settings: General -->
+    <string name="p5_general_section_downloads">Downloads</string>
+    <string name="p5_general_ytdlp_checking_version">Reading version…</string>
+    <string name="p5_general_ytdlp_version_unknown">Version unavailable</string>
+    <string name="p5_general_ytdlp_channel_master">Master</string>
+    <string name="p5_general_ytdlp_last_check">Last checked %1$s</string>
+    <string name="p5_general_ytdlp_never_checked">Never checked</string>
+    <string name="p5_general_notification_permission_denied">Tap to allow notifications</string>
+
+    <!-- Settings: Directory -->
+    <string name="p5_dir_download_folder">Download folder</string>
+    <string name="p5_dir_choose_summary">Audio and video are saved here</string>
+    <string name="p5_template_presets">Presets</string>
+    <string name="p5_template_preview">Preview: %1$s</string>
+    <string name="p5_template_error_empty">Enter a template</string>
+    <string name="p5_template_error_separator">Folder separators are not allowed</string>
+    <string name="p5_template_error_extension">The template must contain %1$s</string>
+    <string name="p5_template_error_too_long">The template is too long</string>
+
+    <!-- Settings: Format -->
+    <string name="p5_format_default_type">Default download type</string>
+    <string name="p5_format_section_audio">Audio</string>
+    <string name="p5_format_section_video">Video</string>
+    <string name="p5_format_section_playlist">Playlists</string>
+    <string name="p5_audio_best">Original (no conversion)</string>
+    <string name="p5_container_auto">Automatic</string>
+    <string name="p5_quality_up_to_height">Up to %1$dp</string>
+    <string name="p5_quality_up_to_bitrate">Up to %1$d kbps</string>
+    <string name="p5_quality_custom_format">Custom format</string>
+    <string name="p5_subtitle_languages_hint">Language codes separated by commas, for example en,bn</string>
+    <string name="p5_subtitle_languages_error">Enter at least one language code</string>
+
+    <!-- Settings: Network -->
+    <string name="p5_network_rate_limit_dialog_hint">Speed in KB/s. Use 0 for unlimited.</string>
+    <string name="p5_network_rate_limit_error">Enter a whole number from 0 to %1$d</string>
+    <string name="p5_network_rate_limit_value">%1$d KB/s</string>
+    <string name="p5_network_proxy_none">No proxy</string>
+    <string name="p5_network_proxy_error">Use a full address such as socks5://host:port</string>
+    <string name="p5_network_proxy_dialog_hint">Leave empty to turn the proxy off.</string>
+    <string name="p5_network_timeout">Connection timeout</string>
+    <string name="p5_network_seconds">%1$d s</string>
+
+    <!-- Settings: Interface -->
+    <string name="p5_ui_confirm_delete">Confirm before deleting</string>
+    <string name="p5_ui_confirm_delete_summary">Ask before deleting, cancelling, or clearing all items</string>
+    <string name="p5_ui_quick_download_note">When on, shared links are added to your downloads without asking.</string>
+
+    <!-- About -->
+    <string name="p5_about_developer">Made by Rakesh Saha Likhon</string>
+    <string name="p5_license_label">License: %1$s</string>
+    <string name="p5_license_ytdlp">The Unlicense</string>
+    <string name="p5_license_youtubedl_android">GPL-3.0</string>
+    <string name="p5_license_ffmpeg">LGPL-2.1+ or GPL-2.0+ (depends on the bundled build)</string>
+    <string name="p5_license_apache">Apache-2.0</string>
+    <string name="p5_license_gpl2">GPL-2.0-or-later</string>
+    <string name="p5_credit_material_icons">Material Icons: symbols used in the interface</string>
+    <string name="p5_credit_kotlin">Kotlin and kotlinx.coroutines: language and async runtime</string>
+    <string name="p5_licenses_dialog_body">Full license texts</string>
+    <string name="p5_open_link_failed">Couldn\'t open the link</string>
+
+    <!-- Share / quick download -->
+    <string name="p5_share_link_label">Link</string>
+    <string name="p5_share_audio">Audio</string>
+    <string name="p5_share_video">Video</string>
+    <string name="p5_share_duplicate">This link is already in your downloads. Tap again to add it anyway.</string>
+    <string name="p5_share_adding">Adding…</string>
+    <string name="p5_share_dismiss">Dismiss</string>
+</resources>

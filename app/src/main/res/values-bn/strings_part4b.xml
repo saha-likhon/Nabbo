@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Part 4B স্ট্রিং (কিউ + ইতিহাস স্ক্রিন)। কী শুধু p4_queue_* / p4_history_*;
+  Part 1/3/4A-তে আগে থেকে থাকা স্ট্রিং (queue_status_*, history_*, common_*, p3_action_*)
+  পুনঃব্যবহার করা হয়, নতুন করে সংজ্ঞায়িত নয়। ইংরেজি মূল: values/strings_part4b.xml।
+-->
+<resources>
+
+    <!-- কিউ -->
+    <string name="p4_queue_resume_all">সব চালু করুন</string>
+    <string name="p4_queue_summary">%1$d টি চলছে · %2$d টি অপেক্ষমাণ · %3$d টি থামানো</string>
+    <string name="p4_queue_position">সারিতে %1$d নম্বর অবস্থানে</string>
+    <string name="p4_queue_progress_cd">ডাউনলোডের অগ্রগতি, শতকরা %1$d ভাগ</string>
+    <string name="p4_queue_size_of">%2$s এর মধ্যে %1$s</string>
+    <string name="p4_queue_load_error">আপনার ডাউনলোডগুলো লোড করা যায়নি।</string>
+    <string name="p4_queue_completed_msg">ডাউনলোড হয়েছে: %1$s</string>
+    <string name="p4_queue_completed_no_title">ডাউনলোড সম্পন্ন হয়েছে</string>
+    <string name="p4_queue_failed_msg">ব্যর্থ হয়েছে: %1$s — %2$s</string>
+    <string name="p4_queue_failed_no_title">ডাউনলোড ব্যর্থ হয়েছে — %1$s</string>
+    <string name="p4_queue_cancel_all_body">চলমান, অপেক্ষমাণ ও থামানো সব ডাউনলোড বন্ধ হয়ে যাবে এবং অসম্পূর্ণ ফাইলগুলো মুছে ফেলা হবে।</string>
+    <string name="p4_queue_phase_starting">শুরু হচ্ছে</string>
+    <string name="p4_queue_phase_saving">ফাইল সংরক্ষণ হচ্ছে</string>
+
+    <!-- ইতিহাস -->
+    <string name="p4_history_type_filter">ধরন</string>
+    <string name="p4_history_status_filter">অবস্থা</string>
+    <string name="p4_history_clear_search_cd">খোঁজা মুছুন</string>
+    <string name="p4_history_clear_failed">ব্যর্থগুলো মুছুন</string>
+    <string name="p4_history_clear_canceled">বাতিলগুলো মুছুন</string>
+    <string name="p4_history_clear_failed_title">ব্যর্থ ডাউনলোডগুলো মুছবেন?</string>
+    <string name="p4_history_clear_canceled_title">বাতিল ডাউনলোডগুলো মুছবেন?</string>
+    <string name="p4_history_cleared">ইতিহাস থেকে %1$d টি এন্ট্রি সরানো হয়েছে</string>
+    <string name="p4_history_delete_title">ইতিহাস থেকে সরাবেন?</string>
+    <string name="p4_history_delete_body">এতে এন্ট্রিটি আপনার ইতিহাস থেকে সরে যাবে। নিচে ফাইলটিও মুছতে না চাইলে ডাউনলোড করা ফাইলটি আপনার ডিভাইসেই থেকে যাবে।</string>
+    <string name="p4_history_file_delete_failed">ইতিহাস থেকে সরানো হয়েছে, কিন্তু ফাইলটি মোছা যায়নি।</string>
+    <string name="p4_history_retry_queued">আবার সারিতে যোগ করা হয়েছে</string>
+    <string name="p4_history_open_failed">এই ডিভাইসের কোনো অ্যাপ এই ফাইলটি খুলতে পারছে না।</string>
+    <string name="p4_history_share_failed">এই ডিভাইসের কোনো অ্যাপ এই ফাইলটি শেয়ার করতে পারছে না।</string>
+    <string name="p4_history_error_details">ত্রুটির বিবরণ</string>
+    <string name="p4_history_no_results_title">কোনো ফলাফল নেই</string>
+    <string name="p4_history_no_results_body">আপনার খোঁজা বা ফিল্টারের সাথে কিছুই মেলেনি। বদলে আবার চেষ্টা করুন।</string>
+    <string name="p4_history_load_error">আপনার ইতিহাস লোড করা যায়নি।</string>
+
+</resources>

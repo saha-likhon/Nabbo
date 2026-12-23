@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yoink Variant 1: minimal white + gold (light). Dark overrides are in values-night/colors.xml.
+     Names map 1:1 to Material 3 color roles used by ui/theme/Color.kt. -->
+<resources>
+    <color name="yoink_gold">#C9A227</color>
+    <color name="yoink_gold_deep">#8F6B00</color>
+
+    <color name="yoink_primary">#8F6B00</color>
+    <color name="yoink_on_primary">#FFFFFF</color>
+    <color name="yoink_primary_container">#FFE9A6</color>
+    <color name="yoink_on_primary_container">#2E2200</color>
+
+    <color name="yoink_secondary">#6B5D3A</color>
+    <color name="yoink_on_secondary">#FFFFFF</color>
+    <color name="yoink_secondary_container">#F4E7C2</color>
+    <color name="yoink_on_secondary_container">#231A00</color>
+
+    <color name="yoink_tertiary">#56633A</color>
+    <color name="yoink_on_tertiary">#FFFFFF</color>
+    <color name="yoink_tertiary_container">#D9E8B5</color>
+    <color name="yoink_on_tertiary_container">#141F00</color>
+
+    <color name="yoink_background">#FFFFFF</color>
+    <color name="yoink_on_background">#1D1B16</color>
+    <color name="yoink_surface">#FFFFFF</color>
+    <color name="yoink_on_surface">#1D1B16</color>
+    <color name="yoink_surface_variant">#F3EEDD</color>
+    <color name="yoink_on_surface_variant">#4D4636</color>
+    <color name="yoink_surface_container_low">#FBF8EF</color>
+    <color name="yoink_surface_container">#F7F3E6</color>
+    <color name="yoink_surface_container_high">#F1ECDC</color>
+
+    <color name="yoink_outline">#7F7662</color>
+    <color name="yoink_outline_variant">#E0D8C2</color>
+
+    <color name="yoink_error">#BA1A1A</color>
+    <color name="yoink_on_error">#FFFFFF</color>
+    <color name="yoink_error_container">#FFDAD6</color>
+    <color name="yoink_on_error_container">#410002</color>
+
+    <color name="yoink_inverse_surface">#33302A</color>
+    <color name="yoink_inverse_on_surface">#F7F0E6</color>
+    <color name="yoink_inverse_primary">#E9C349</color>
+
+    <color name="yoink_success">#3B7A3B</color>
+    <color name="yoink_scrim">#000000</color>
+    <color name="yoink_amoled_background">#000000</color>
+</resources>

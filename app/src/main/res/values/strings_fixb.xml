@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FIX agent B (QA audit 15 Dec 2026) -->
+    <string name="fixb_app_update_title">Nabbo %1$s is available</string>
+    <string name="fixb_app_update_body">You are using %1$s. Download the new version from GitHub?</string>
+    <string name="fixb_app_update_download">Download</string>
+    <string name="fixb_app_update_later">Later</string>
+    <string name="fixb_no_command_template">No command template is selected. Choose one in Settings &gt; Custom command, or pick Video or Audio.</string>
+    <string name="fixb_cookies_import_failed">That file is not a valid Netscape cookies.txt, so your previous cookies file was kept unchanged.</string>
+    <string name="fixb_cookies_imported">Cookies file imported.</string>
+    <string name="fixb_mp3_overrides_format">MP3 conversion is on, so audio is always saved as MP3 and this format choice is ignored.</string>
+    <string name="fixb_mkv_overrides_container">MKV remux is on, so downloaded video will be MKV whatever container is chosen here.</string>
+    <string name="fixb_crop_needs_embed">Turn on “Embed thumbnail” first — the cropped artwork is embedded into the audio file.</string>
+    <string name="fixb_save_audio_command_note">Your default type is Command. Change the default type above to use this switch.</string>
+    <string name="fixb_clip_range_error">Clip end must be after clip start.</string>
+    <string name="fixb_clip_one_only">Only one end of the clip is set, so no clip will be cut. Set both start and end, or clear both for the whole file.</string>
+    <string name="fixb_command_blocked">That command uses %1$s, which Nabbo blocks for safety. Remove it and save again.</string>
+    <string name="fixb_temp_cleared_remaining">Temporary files cleared. %1$s of partial downloads kept so they can resume.</string>
+</resources>

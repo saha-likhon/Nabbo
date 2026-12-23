@@ -1,0 +1,38 @@
+# Gradle / Android
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+local.properties
+/.idea/
+.DS_Store
+/build/
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Build outputs / packages — never commit APKs or bundles
+*.apk
+*.aab
+*.ap_
+app/release/
+
+# Signing secrets — keystores and credential files must NEVER be committed.
+# Yoink's release keystore + properties live outside the repo in
+# ~/workspace/tools/ (yoink-release.keystore, yoink-keystore.properties).
+*.keystore
+*.jks
+keystore.properties
+yoink-keystore.properties
+*keystore*.properties
+*signing*.properties
+
+# Internal working notes (not part of the public source release)
+PROJECT_MAP.md
+PROJECT_MAP_*.md
+PROJECT_MAP_part*.md
+PART4A_INTEGRATION_PATCHES.md
+
+# Room schemas are tracked on purpose
+!app/schemas/

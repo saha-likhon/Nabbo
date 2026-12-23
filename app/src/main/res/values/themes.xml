@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Window-level theme (light). Compose draws the real UI with Material 3. -->
+    <style name="Theme.Yoink" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/yoink_primary</item>
+        <item name="colorPrimaryDark">@color/yoink_primary</item>
+        <item name="colorAccent">@color/yoink_gold</item>
+        <item name="android:windowBackground">@color/yoink_background</item>
+        <item name="android:colorBackground">@color/yoink_background</item>
+        <item name="android:textColorPrimary">@color/yoink_on_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+    </style>
+
+    <!-- Transparent dialog-style theme for ShareActivity (quick download) -->
+    <style name="Theme.Yoink.Share" parent="Theme.Yoink">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+</resources>

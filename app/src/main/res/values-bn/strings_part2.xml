@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part 2 additions (Bengali). Keys mirror values/strings_part2.xml exactly. -->
+<resources>
+    <!-- Errors (AppErrorType) -->
+    <string name="p2_err_no_url">No link was found. Paste a video link and try again.</string>
+    <string name="p2_err_invalid_url">This link is not valid. Copy the full link from the app or browser and paste it again.</string>
+    <string name="p2_err_unsupported_url">This site or link type is not supported. Try the original video page link instead of a shortened or profile link.</string>
+    <string name="p2_err_network">No internet connection reached the site. Check Wi-Fi or mobile data, then tap Retry.</string>
+    <string name="p2_err_timeout">The site took too long to respond. Check your connection and tap Retry; a different network may help.</string>
+    <string name="p2_err_rate_limited">The site is blocking too many requests from this connection. Wait 10 to 30 minutes, then tap Retry. Repeated retries can make the block longer.</string>
+    <string name="p2_err_login_required">This post needs a signed-in account. Add cookies in Settings, then Network, and tap Retry. Nabbo never asks for your password.</string>
+    <string name="fix_cookies_settings_button">Settings-এ cookies যোগ করো</string>
+    <string name="p2_err_private_media">This media is private, so Nabbo cannot access it. Only the owner or approved followers can download it; if that is you, add cookies in Settings, then Network.</string>
+    <string name="p2_err_age_restricted">This media is age-restricted and needs a signed-in adult account. Add cookies in Settings, then Network, and tap Retry.</string>
+    <string name="p2_err_geo_blocked">This media is blocked in your country or region. It cannot be downloaded from this connection; try a link that is available in your region.</string>
+    <string name="p2_err_unavailable">This media was removed, made private, or the link is wrong. Open the link to check it still plays, then try again.</string>
+    <string name="p2_err_format_unavailable">The quality or format you picked is not offered for this media. Choose Auto or a lower quality and try again.</string>
+    <string name="p2_err_extraction_failed">Nabbo could not read this link; the site may have changed. Update yt-dlp in Settings, then tap Retry. If it still fails, try again later.</string>
+    <string name="p2_err_ffmpeg_failed">The file downloaded but converting or merging it failed. Try Auto quality or a different format, and make sure enough storage is free.</string>
+    <string name="p2_err_engine_not_ready">The download engine could not start. Close and reopen Nabbo, then tap Retry.</string>
+    <string name="p2_err_storage_full">There is not enough free storage. Delete or move some files, then tap Retry.</string>
+    <string name="p2_err_permission_denied">Nabbo cannot write to the chosen download folder. Choose the folder again in Settings, then Directory, and tap Retry.</string>
+    <string name="p2_err_directory_not_set">No download folder is chosen yet. Choose one in Settings, then Directory, and try again.</string>
+    <string name="p2_err_canceled">This download was canceled. Tap Retry if you want to start it again.</string>
+    <string name="p2_err_unknown">Something went wrong and the cause is not clear. Tap Retry; if it keeps failing, update yt-dlp in Settings and try a different link.</string>
+
+    <!-- History date sections (DateUtils.Bucket) -->
+    <string name="p2_date_today">আজ</string>
+    <string name="p2_date_yesterday">গতকাল</string>
+    <string name="p2_date_this_week">এই সপ্তাহ</string>
+    <string name="p2_date_earlier">আগে</string>
+
+    <!-- Notification channels -->
+    <string name="p2_channel_progress_name">ডাউনলোডের অগ্রগতি</string>
+    <string name="p2_channel_progress_desc">চলমান ডাউনলোড দেখায়।</string>
+    <string name="p2_channel_completed_name">সম্পন্ন ডাউনলোড</string>
+    <string name="p2_channel_completed_desc">ডাউনলোড শেষ হলে জানায়।</string>
+    <string name="p2_channel_failed_name">ব্যর্থ ডাউনলোড</string>
+    <string name="p2_channel_failed_desc">ডাউনলোড ব্যর্থ হলে জানায়।</string>
+</resources>

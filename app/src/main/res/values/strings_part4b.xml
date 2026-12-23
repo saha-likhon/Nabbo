@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Part 4B strings (queue + history screens). Keys are p4_queue_* / p4_history_* only;
+  anything Part 1/3/4A already says (queue_status_*, history_*, common_*, p3_action_*)
+  is referenced, never redefined. Bengali mirror: values-bn/strings_part4b.xml.
+-->
+<resources>
+
+    <!-- Queue -->
+    <string name="p4_queue_resume_all">Resume all</string>
+    <string name="p4_queue_summary">%1$d running · %2$d waiting · %3$d paused</string>
+    <string name="p4_queue_position">Position %1$d in queue</string>
+    <string name="p4_queue_progress_cd">Download progress, %1$d percent</string>
+    <string name="p4_queue_size_of">%1$s of %2$s</string>
+    <string name="p4_queue_load_error">Couldn’t load your downloads.</string>
+    <string name="p4_queue_completed_msg">Downloaded: %1$s</string>
+    <string name="p4_queue_completed_no_title">Download complete</string>
+    <string name="p4_queue_failed_msg">Failed: %1$s — %2$s</string>
+    <string name="p4_queue_failed_no_title">Download failed — %1$s</string>
+    <string name="p4_queue_cancel_all_body">Every running, waiting and paused download will stop, and partial files will be removed.</string>
+    <string name="p4_queue_phase_starting">Starting</string>
+    <string name="p4_queue_phase_saving">Saving file</string>
+
+    <!-- History -->
+    <string name="p4_history_type_filter">Type</string>
+    <string name="p4_history_status_filter">Status</string>
+    <string name="p4_history_clear_search_cd">Clear search</string>
+    <string name="p4_history_clear_failed">Clear failed</string>
+    <string name="p4_history_clear_canceled">Clear canceled</string>
+    <string name="p4_history_clear_failed_title">Clear failed downloads?</string>
+    <string name="p4_history_clear_canceled_title">Clear canceled downloads?</string>
+    <string name="p4_history_cleared">%1$d entries removed from history</string>
+    <string name="p4_history_delete_title">Remove from history?</string>
+    <string name="p4_history_delete_body">This removes the entry from your history. The downloaded file stays on your device unless you also choose to delete it below.</string>
+    <string name="p4_history_file_delete_failed">Removed from history, but the file could not be deleted.</string>
+    <string name="p4_history_retry_queued">Added back to the queue</string>
+    <string name="p4_history_open_failed">No app on this device can open this file.</string>
+    <string name="p4_history_share_failed">No app on this device can share this file.</string>
+    <string name="p4_history_error_details">Error details</string>
+    <string name="p4_history_no_results_title">No matches</string>
+    <string name="p4_history_no_results_body">Nothing matches your search or filters. Try changing them.</string>
+    <string name="p4_history_load_error">Couldn’t load your history.</string>
+
+</resources>

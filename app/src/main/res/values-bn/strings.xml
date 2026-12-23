@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- App / common -->
+    <string name="app_name">Nabbo</string>
+    <string name="app_tagline">Grab any video. Keep it forever.</string>
+    <string name="common_ok">ঠিক আছে</string>
+    <string name="common_cancel">বাতিল</string>
+    <string name="common_save">সংরক্ষণ করুন</string>
+    <string name="common_close">বন্ধ করুন</string>
+    <string name="common_back">পেছনে</string>
+    <string name="common_done">সম্পন্ন</string>
+    <string name="common_retry">আবার চেষ্টা করুন</string>
+    <string name="common_delete">মুছুন</string>
+    <string name="common_clear">মুছে ফেলুন</string>
+    <string name="common_copy">কপি করুন</string>
+    <string name="common_share">শেয়ার করুন</string>
+    <string name="common_open">খুলুন</string>
+    <string name="common_edit">সম্পাদনা করুন</string>
+    <string name="common_search">খুঁজুন</string>
+    <string name="common_loading">লোড হচ্ছে…</string>
+    <string name="common_enabled">চালু</string>
+    <string name="common_disabled">বন্ধ</string>
+    <string name="common_default">ডিফল্ট</string>
+    <string name="common_none">কিছু নয়</string>
+    <string name="common_unknown">অজানা</string>
+    <string name="common_yes">হ্যাঁ</string>
+    <string name="common_no">না</string>
+    <string name="common_confirm">নিশ্চিত করুন</string>
+    <string name="common_allow">অনুমতি দিন</string>
+    <string name="common_settings">সেটিংস</string>
+    <string name="common_more_options">আরও বিকল্প</string>
+    <string name="common_select_all">সব নির্বাচন করুন</string>
+    <string name="common_deselect_all">নির্বাচন বাতিল করুন</string>
+    <string name="common_reset">রিসেট করুন</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_queue">ডাউনলোড</string>
+    <string name="nav_history">ইতিহাস</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_app_logo">Nabbo লোগো</string>
+    <string name="cd_navigate_up">উপরে যান</string>
+    <string name="cd_paste_link">ক্লিপবোর্ড থেকে লিংক পেস্ট করুন</string>
+    <string name="cd_clear_link">লিংক মুছুন</string>
+    <string name="cd_thumbnail">মিডিয়ার থাম্বনেইল</string>
+    <string name="cd_cancel_download">ডাউনলোড বাতিল করুন</string>
+    <string name="cd_expand">প্রসারিত করুন</string>
+    <string name="cd_collapse">সংকুচিত করুন</string>
+    <string name="cd_audio">অডিও</string>
+    <string name="cd_video">ভিডিও</string>
+    <string name="cd_search_history">ইতিহাসে খুঁজুন</string>
+    <string name="cd_close_search">খোঁজা বন্ধ করুন</string>
+
+    <!-- Home -->
+    <string name="home_headline">শুরু করতে একটি লিংক পেস্ট করুন</string>
+    <string name="home_subtitle">হাজারো সাইটে কাজ করে</string>
+    <string name="home_hint_url">ভিডিও বা অডিওর লিংক</string>
+    <string name="home_paste">পেস্ট করুন</string>
+    <string name="home_download">ডাউনলোড</string>
+    <string name="home_clipboard_detected">ক্লিপবোর্ডে লিংক পাওয়া গেছে</string>
+    <string name="home_clipboard_use">লিংক ব্যবহার করুন</string>
+    <string name="home_clipboard_dismiss">বাদ দিন</string>
+    <string name="home_error_invalid_url">এটি সঠিক লিংক বলে মনে হচ্ছে না।</string>
+    <string name="home_empty_title">এখানে এখনো কিছু নেই</string>
+    <string name="home_empty_body">আপনার প্রথম ভিডিও বা অডিও নামাতে উপরে একটি লিংক পেস্ট করুন।</string>
+    <string name="home_recent_title">সাম্প্রতিক ডাউনলোড</string>
+    <string name="home_view_all">সব দেখুন</string>
+    <string name="home_active_banner">এখন %1$d টি ডাউনলোড হচ্ছে</string>
+
+    <!-- Download sheet -->
+    <string name="sheet_title">ডাউনলোডের বিকল্প</string>
+    <string name="sheet_fetching_info">তথ্য আনা হচ্ছে…</string>
+    <string name="sheet_fetch_failed">তথ্য আনা যায়নি</string>
+    <string name="sheet_mode_audio">অডিও</string>
+    <string name="sheet_mode_video">ভিডিও</string>
+    <string name="sheet_mode_command">কমান্ড</string>
+    <string name="sheet_quality">মান</string>
+    <string name="sheet_quality_auto">স্বয়ংক্রিয়</string>
+    <string name="sheet_quality_custom">কাস্টম</string>
+    <string name="sheet_format">ফরম্যাট</string>
+    <string name="sheet_format_fetch">ফরম্যাট আনুন</string>
+    <string name="sheet_format_fetching">ফরম্যাট আনা হচ্ছে…</string>
+    <string name="sheet_format_none">কোনো ফরম্যাট পাওয়া যায়নি</string>
+    <string name="sheet_format_best_video">সেরা ভিডিও</string>
+    <string name="sheet_format_best_audio">সেরা অডিও</string>
+    <string name="sheet_format_selected">%1$s নির্বাচিত</string>
+    <string name="sheet_format_video_only">শুধু ভিডিও</string>
+    <string name="sheet_format_audio_only">শুধু অডিও</string>
+    <string name="sheet_format_video_audio">ভিডিও + অডিও</string>
+    <string name="sheet_audio_format">অডিও ফরম্যাট</string>
+    <string name="sheet_audio_bitrate">অডিওর মান</string>
+    <string name="sheet_video_resolution">রেজোলিউশন</string>
+    <string name="sheet_video_container">কন্টেইনার</string>
+    <string name="sheet_option_playlist">প্লেলিস্ট ডাউনলোড করুন</string>
+    <string name="sheet_option_playlist_summary">%1$d টি আইটেম পাওয়া গেছে</string>
+    <string name="sheet_option_playlist_select">আইটেম বেছে নিন</string>
+    <string name="sheet_option_subtitles">সাবটাইটেল ডাউনলোড করুন</string>
+    <string name="sheet_option_subtitle_languages">সাবটাইটেলের ভাষা</string>
+    <string name="sheet_option_thumbnail">থাম্বনেইল সংরক্ষণ করুন</string>
+    <string name="sheet_option_embed_thumbnail">থাম্বনেইল এম্বেড করুন</string>
+    <string name="sheet_option_embed_metadata">মেটাডেটা এম্বেড করুন</string>
+    <string name="sheet_command_label">yt-dlp আর্গুমেন্ট</string>
+    <string name="sheet_command_hint">yt-dlp আর্গুমেন্ট লিখুন</string>
+    <string name="sheet_command_template">টেমপ্লেট</string>
+    <string name="sheet_command_template_pick">একটি টেমপ্লেট বেছে নিন</string>
+    <string name="sheet_command_warning">কাস্টম কমান্ড যেমন লেখা হয় ঠিক তেমনই চলে। শুরুর আগে ভালো করে দেখে নিন।</string>
+    <string name="sheet_start">ডাউনলোড শুরু করুন</string>
+    <string name="sheet_add_to_queue">সারিতে যোগ করুন</string>
+    <string name="sheet_duration">সময়কাল: %1$s</string>
+    <string name="sheet_uploader">%1$s এর পক্ষ থেকে</string>
+    <string name="sheet_filesize_approx">প্রায় %1$s</string>
+    <string name="sheet_filesize_unknown">আকার অজানা</string>
+
+    <!-- Queue -->
+    <string name="queue_title">ডাউনলোড</string>
+    <string name="queue_section_active">চলমান</string>
+    <string name="queue_section_waiting">অপেক্ষমাণ</string>
+    <string name="queue_section_finished">সম্পন্ন</string>
+    <string name="queue_empty_title">কোনো ডাউনলোড চলছে না</string>
+    <string name="queue_empty_body">আপনি যে ডাউনলোড শুরু করবেন তা এখানে দেখা যাবে।</string>
+    <string name="queue_status_queued">সারিতে আছে</string>
+    <string name="queue_status_preparing">প্রস্তুত হচ্ছে</string>
+    <string name="queue_status_downloading">ডাউনলোড হচ্ছে</string>
+    <string name="queue_status_processing">প্রক্রিয়া চলছে</string>
+    <string name="queue_status_completed">সম্পন্ন হয়েছে</string>
+    <string name="queue_status_failed">ব্যর্থ হয়েছে</string>
+    <string name="queue_status_canceled">বাতিল হয়েছে</string>
+    <string name="queue_progress_percent">%1$d%%</string>
+    <string name="queue_speed">%1$s/সে.</string>
+    <string name="queue_eta">আর %1$s বাকি</string>
+    <string name="queue_item_of">%2$d এর মধ্যে %1$d নম্বর আইটেম</string>
+    <string name="queue_cancel">বাতিল করুন</string>
+    <string name="queue_cancel_all">সব বাতিল করুন</string>
+    <string name="queue_retry">আবার চেষ্টা করুন</string>
+    <string name="queue_remove">তালিকা থেকে সরান</string>
+    <string name="queue_clear_finished">সম্পন্নগুলো মুছুন</string>
+    <string name="queue_view_log">লগ দেখুন</string>
+    <string name="queue_log_title">ডাউনলোড লগ</string>
+    <string name="queue_log_copy">লগ কপি করুন</string>
+    <string name="queue_cancel_confirm_title">এই ডাউনলোড বাতিল করবেন?</string>
+    <string name="queue_cancel_confirm_body">অসম্পূর্ণ ফাইলটি মুছে ফেলা হবে।</string>
+    <string name="queue_cancel_all_confirm_title">সব ডাউনলোড বাতিল করবেন?</string>
+    <string name="queue_cancel_all_confirm_body">সব চলমান ও অপেক্ষমাণ ডাউনলোড থেমে যাবে।</string>
+
+    <!-- History -->
+    <string name="history_title">ইতিহাস</string>
+    <string name="history_search_hint">ইতিহাসে খুঁজুন</string>
+    <string name="history_empty_title">এখনো কোনো ইতিহাস নেই</string>
+    <string name="history_empty_body">সম্পন্ন ডাউনলোডগুলো এখানে তালিকাভুক্ত হবে।</string>
+    <string name="history_no_results">\"%1$s\" এর কোনো ফলাফল নেই</string>
+    <string name="history_filter_all">সব</string>
+    <string name="history_filter_audio">অডিও</string>
+    <string name="history_filter_video">ভিডিও</string>
+    <string name="history_open_file">ফাইল খুলুন</string>
+    <string name="history_share_file">ফাইল শেয়ার করুন</string>
+    <string name="history_open_source">মূল লিংক খুলুন</string>
+    <string name="history_copy_link">লিংক কপি করুন</string>
+    <string name="history_download_again">আবার ডাউনলোড করুন</string>
+    <string name="history_remove_entry">ইতিহাস থেকে সরান</string>
+    <string name="history_delete_file">ফাইলটিও মুছে ফেলুন</string>
+    <string name="history_clear_all">ইতিহাস মুছুন</string>
+    <string name="history_clear_confirm_title">সব ইতিহাস মুছবেন?</string>
+    <string name="history_clear_confirm_body">এটি শুধু তালিকা মুছবে। ডাউনলোড করা ফাইলগুলো আপনার ডিভাইসেই থাকবে।</string>
+    <string name="history_file_missing">ফাইল পাওয়া যায়নি। এটি সরানো বা মুছে ফেলা হয়ে থাকতে পারে।</string>
+    <string name="history_entry_removed">ইতিহাস থেকে সরানো হয়েছে</string>
+    <string name="history_undo">পূর্বাবস্থায় ফিরুন</string>
+    <string name="history_downloaded_on">%1$s তারিখে ডাউনলোড হয়েছে</string>
+    <string name="history_private_note">প্রাইভেট মোড চালু আছে। নতুন ডাউনলোড এখানে সংরক্ষিত হবে না।</string>
+
+    <!-- Settings: top level -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_section_general">সাধারণ</string>
+    <string name="settings_section_directory">ডিরেক্টরি</string>
+    <string name="settings_section_format">ফরম্যাট</string>
+    <string name="settings_section_network">নেটওয়ার্ক</string>
+    <string name="settings_section_look">রূপ ও অনুভূতি</string>
+    <string name="settings_section_interface">ইন্টারফেস</string>
+    <string name="settings_section_about">সম্পর্কে</string>
+    <string name="settings_section_general_summary">বিজ্ঞপ্তি, ক্লিপবোর্ড, আপডেট</string>
+    <string name="settings_section_directory_summary">ফাইল কোথায় সংরক্ষিত হবে</string>
+    <string name="settings_section_format_summary">ডিফল্ট ফরম্যাট, সাবটাইটেল, থাম্বনেইল</string>
+    <string name="settings_section_network_summary">মোবাইল ডেটা, গতির সীমা, প্রক্সি</string>
+    <string name="settings_section_look_summary">থিম, রং, ভাষা</string>
+    <string name="settings_section_interface_summary">শুরুর স্ক্রিন, হ্যাপটিক, তালিকা</string>
+    <string name="settings_section_about_summary">সংস্করণ, ক্রেডিট, লাইসেন্স</string>
+
+    <!-- Settings: General -->
+    <string name="settings_general_notifications">বিজ্ঞপ্তি</string>
+    <string name="settings_general_notifications_summary">সম্পন্ন ও ব্যর্থ হওয়ার বিজ্ঞপ্তি দেখান। ডাউনলোড চলাকালে অগ্রগতির বিজ্ঞপ্তি সবসময় দেখায়।</string>
+    <string name="settings_general_notification_permission">বিজ্ঞপ্তির অনুমতি</string>
+    <string name="settings_general_notification_permission_summary">ডাউনলোডের অগ্রগতি দেখাতে অ্যান্ড্রয়েড ১৩+ এ প্রয়োজন</string>
+    <string name="settings_general_clipboard">ক্লিপবোর্ড শনাক্তকরণ</string>
+    <string name="settings_general_clipboard_summary">কপি করা লিংক ব্যবহারের প্রস্তাব দিন</string>
+    <string name="settings_general_private_mode">প্রাইভেট মোড</string>
+    <string name="settings_general_private_mode_summary">নতুন ডাউনলোড ইতিহাসে সংরক্ষণ করবেন না</string>
+    <string name="settings_general_max_concurrent">একসাথে ডাউনলোড</string>
+    <string name="settings_general_max_concurrent_summary">একসাথে সর্বোচ্চ %1$d টি</string>
+    <string name="settings_general_ytdlp_title">yt-dlp ইঞ্জিন</string>
+    <string name="settings_general_ytdlp_version">সংস্করণ %1$s</string>
+    <string name="settings_general_ytdlp_channel">আপডেট চ্যানেল</string>
+    <string name="settings_general_ytdlp_channel_stable">স্থিতিশীল</string>
+    <string name="settings_general_ytdlp_channel_nightly">নাইটলি</string>
+    <string name="settings_general_ytdlp_auto_update">স্বয়ংক্রিয়ভাবে আপডেট করুন</string>
+    <string name="settings_general_ytdlp_auto_update_summary">Nabbo চালু হলে yt-dlp আপডেট খুঁজুন</string>
+    <string name="settings_general_ytdlp_update_now">এখনই আপডেট করুন</string>
+    <string name="settings_general_ytdlp_updating">আপডেট হচ্ছে…</string>
+    <string name="settings_general_ytdlp_updated">%1$s সংস্করণে আপডেট হয়েছে</string>
+    <string name="settings_general_ytdlp_up_to_date">ইতিমধ্যে সর্বশেষ সংস্করণে আছে</string>
+    <string name="settings_general_ytdlp_update_failed">আপডেট ব্যর্থ হয়েছে</string>
+
+    <!-- Settings: Directory -->
+    <string name="settings_dir_video">ভিডিও ফোল্ডার</string>
+    <string name="settings_dir_audio">অডিও ফোল্ডার</string>
+    <string name="settings_dir_default_location">Downloads/Nabbo</string>
+    <string name="settings_dir_choose">ফোল্ডার বেছে নিন</string>
+    <string name="settings_dir_reset">ডিফল্টে ফিরুন</string>
+    <string name="settings_dir_subfolders">সাবফোল্ডার তৈরি করুন</string>
+    <string name="settings_dir_subfolders_summary">সাইট অনুযায়ী ফাইল ফোল্ডারে সাজান</string>
+    <string name="settings_dir_filename_template">ফাইলের নামের টেমপ্লেট</string>
+    <string name="settings_dir_filename_template_summary">yt-dlp আউটপুট টেমপ্লেট</string>
+    <string name="settings_dir_access_lost">ফোল্ডারের অ্যাক্সেস হারিয়ে গেছে। অনুগ্রহ করে ফোল্ডারটি আবার বেছে নিন।</string>
+
+    <!-- Settings: Format -->
+    <string name="settings_format_video_container">ডিফল্ট ভিডিও ফরম্যাট</string>
+    <string name="settings_format_video_resolution">পছন্দের রেজোলিউশন</string>
+    <string name="settings_format_video_resolution_best">সেরা যেটি পাওয়া যায়</string>
+    <string name="settings_format_audio_format">ডিফল্ট অডিও ফরম্যাট</string>
+    <string name="settings_format_audio_bitrate">অডিওর মান</string>
+    <string name="settings_format_prefer_best">সেরা মান পছন্দ করুন</string>
+    <string name="settings_format_subtitles">সাবটাইটেল</string>
+    <string name="settings_format_subtitle_languages">সাবটাইটেলের ভাষা</string>
+    <string name="settings_format_subtitle_embed">সাবটাইটেল এম্বেড করুন</string>
+    <string name="settings_format_subtitle_auto">স্বয়ংক্রিয় সাবটাইটেল অন্তর্ভুক্ত করুন</string>
+    <string name="settings_format_thumbnails">থাম্বনেইল</string>
+    <string name="settings_format_thumbnail_embed">থাম্বনেইল এম্বেড করুন</string>
+    <string name="settings_format_thumbnail_save">থাম্বনেইল আলাদা ফাইল হিসেবে সংরক্ষণ করুন</string>
+    <string name="settings_format_metadata_embed">মেটাডেটা এম্বেড করুন</string>
+    <string name="settings_format_playlist_default">ডিফল্টভাবে প্লেলিস্ট ডাউনলোড করুন</string>
+    <string name="settings_format_templates">কমান্ড টেমপ্লেট</string>
+    <string name="settings_format_templates_summary">সংরক্ষিত yt-dlp কমান্ড পরিচালনা করুন</string>
+    <string name="settings_format_template_new">নতুন টেমপ্লেট</string>
+    <string name="settings_format_template_name">টেমপ্লেটের নাম</string>
+    <string name="settings_format_template_body">কমান্ডের আর্গুমেন্ট</string>
+    <string name="settings_format_template_empty">এখনো কোনো টেমপ্লেট নেই</string>
+
+    <!-- Settings: Network -->
+    <string name="settings_network_wifi_only">শুধু ওয়াই-ফাই</string>
+    <string name="settings_network_wifi_only_summary">মোবাইল ডেটায় ডাউনলোড করবেন না</string>
+    <string name="settings_network_rate_limit">গতির সীমা</string>
+    <string name="settings_network_rate_limit_summary">সর্বোচ্চ ডাউনলোড গতি</string>
+    <string name="settings_network_rate_limit_none">সীমাহীন</string>
+    <string name="settings_network_proxy">প্রক্সি</string>
+    <string name="settings_network_proxy_summary">প্রক্সি সার্ভারের মাধ্যমে ডাউনলোড করুন</string>
+    <string name="settings_network_proxy_url">প্রক্সি URL</string>
+    <string name="settings_network_proxy_hint">socks5://127.0.0.1:1080</string>
+    <string name="settings_network_fragments">একসাথে ফ্র্যাগমেন্ট</string>
+    <string name="settings_network_fragments_summary">একসাথে একাধিক ফ্র্যাগমেন্ট ডাউনলোড করুন</string>
+    <string name="settings_network_retries">পুনরায় চেষ্টা</string>
+    <string name="settings_network_cookies">কুকিজ</string>
+    <string name="settings_network_cookies_summary">সাইন-ইন প্রয়োজন এমন সাইটের জন্য কুকিজ ফাইল ব্যবহার করুন</string>
+    <string name="settings_network_cookies_choose">কুকিজ ফাইল বেছে নিন</string>
+    <string name="settings_network_cookies_remove">কুকিজ ফাইল সরান</string>
+    <string name="settings_network_force_ipv4">IPv4 বাধ্যতামূলক করুন</string>
+    <string name="settings_network_force_ipv4_summary">যেসব নেটওয়ার্কে IPv6 ঠিকমতো চলে না সেখানে সাহায্য করে</string>
+    <string name="settings_network_share_statistics">Help improve Nabbo by sharing anonymous download statistics</string>
+
+    <!-- Settings: Look & feel -->
+    <string name="settings_look_theme">থিম</string>
+    <string name="settings_look_theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="settings_look_theme_light">হালকা</string>
+    <string name="settings_look_theme_dark">গাঢ়</string>
+    <string name="settings_look_dynamic_color">ডাইনামিক রং</string>
+    <string name="settings_look_dynamic_color_summary">সোনালির বদলে ওয়ালপেপারের রং ব্যবহার করুন (অ্যান্ড্রয়েড ১২+)</string>
+    <string name="settings_look_amoled">খাঁটি কালো গাঢ় থিম</string>
+    <string name="settings_look_amoled_summary">OLED স্ক্রিনে ব্যাটারি বাঁচায়</string>
+    <string name="settings_look_language">ভাষা</string>
+    <string name="settings_look_language_summary">অ্যাপের ভাষা বেছে নিন</string>
+    <string name="settings_look_language_system">সিস্টেম ডিফল্ট</string>
+    <string name="settings_look_language_en">English</string>
+    <string name="settings_look_language_bn">বাংলা (Bengali)</string>
+
+    <!-- Settings: Interface -->
+    <string name="settings_ui_start_screen">শুরুর স্ক্রিন</string>
+    <string name="settings_ui_haptics">হ্যাপটিক ফিডব্যাক</string>
+    <string name="settings_ui_confirm_cancel">বাতিলের আগে নিশ্চিত করুন</string>
+    <string name="settings_ui_show_thumbnails">থাম্বনেইল দেখান</string>
+    <string name="settings_ui_compact_lists">সংক্ষিপ্ত তালিকা</string>
+    <string name="settings_ui_compact_lists_summary">স্ক্রিনে আরও আইটেম দেখান</string>
+    <string name="settings_ui_quick_download">শেয়ার থেকে দ্রুত ডাউনলোড</string>
+    <string name="settings_ui_quick_download_summary">ডিফল্ট বিকল্প দিয়ে সঙ্গে সঙ্গে শুরু করুন</string>
+
+    <!-- About / credits -->
+    <string name="about_title">সম্পর্কে</string>
+    <string name="about_version">সংস্করণ %1$s</string>
+    <string name="about_build">বিল্ড %1$d</string>
+    <string name="about_description">Nabbo একটি সহজ ভিডিও ও অডিও ডাউনলোডার, যা yt-dlp ও FFmpeg এর উপর তৈরি।</string>
+    <string name="about_credits">ক্রেডিট</string>
+    <string name="about_credits_summary">যেসব ওপেন-সোর্স প্রকল্প Nabbo-কে সম্ভব করেছে</string>
+    <string name="about_credit_ytdlp">yt-dlp: মিডিয়া খুঁজে বের করে ও ডাউনলোড করে</string>
+    <string name="about_credit_youtubedl_android">youtubedl-android: অ্যান্ড্রয়েডে yt-dlp চালায়</string>
+    <string name="about_credit_ffmpeg">FFmpeg: অডিও ও ভিডিও যুক্ত ও রূপান্তর করে</string>
+    <string name="about_credit_compose">Jetpack Compose ও Material 3: ইউজার ইন্টারফেস</string>
+    <string name="about_credit_androidx">AndroidX Room, DataStore ও Navigation</string>
+    <string name="about_credit_coil">Coil: ছবি লোড করা</string>
+    <string name="about_credit_aria2">aria2: দ্রুত ডাউনলোড (প্যাক প্রয়োজনে ডাউনলোড হয়)</string>
+    <string name="about_licenses">ওপেন-সোর্স লাইসেন্স</string>
+    <string name="about_supported_sites">সমর্থিত সাইট</string>
+    <string name="about_supported_sites_summary">yt-dlp যেসব সাইট সমর্থন করে তার তালিকা দেখুন</string>
+    <string name="about_disclaimer">শুধু সেই কনটেন্টই ডাউনলোড করুন যা সংরক্ষণের অধিকার আপনার আছে। কপিরাইট আইন ও প্রতিটি সাইটের শর্ত মেনে চলার দায়িত্ব আপনার।</string>
+    <string name="about_independent">Nabbo একটি স্বাধীন অ্যাপ এবং yt-dlp, FFmpeg বা কোনো ভিডিও প্ল্যাটফর্মের সঙ্গে যুক্ত নয়।</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Something went wrong and the cause is not clear. Try again; if it keeps failing, update yt-dlp in Settings.</string>
+    <string name="error_with_detail">ত্রুটি: %1$s</string>
+    <string name="error_see_log">বিস্তারিত জানতে লগ দেখুন।</string>
+    <string name="error_no_network">No internet connection. Check Wi-Fi or mobile data, then try again.</string>
+    <string name="error_wifi_required">Downloads are set to Wi-Fi only, and this connection is not Wi-Fi. Connect to Wi-Fi or turn off Wi-Fi only in Settings, then Network.</string>
+    <string name="error_invalid_url">This link is not valid. Copy the full link and paste it again.</string>
+    <string name="error_unsupported_url">This link type is not supported. Try the original video page link.</string>
+    <string name="error_extractor_failed">Nabbo could not read this link; the site may have changed. Update yt-dlp in Settings, then try again.</string>
+    <string name="error_video_unavailable">This video was removed, made private, or the link is wrong. Open the link to check it still plays.</string>
+    <string name="error_private_video">This video is private. Only the owner or approved followers can download it.</string>
+    <string name="error_sign_in_required">This video needs a signed-in account. Add cookies in Settings, then Network, and try again.</string>
+    <string name="error_geo_blocked">This video is blocked in your country or region and cannot be downloaded from this connection.</string>
+    <string name="error_format_unavailable">The selected format is not offered for this media. Choose Auto or a lower quality.</string>
+    <string name="error_storage_permission">Nabbo needs permission to save files. Allow storage access or choose a download folder in Settings, then Directory.</string>
+    <string name="error_storage_full">There is not enough free storage. Delete or move some files, then try again.</string>
+    <string name="error_folder_unwritable">Nabbo cannot write to the chosen folder. Choose the folder again in Settings, then Directory.</string>
+    <string name="error_ffmpeg_failed">Converting or merging the file failed. Try Auto quality or a different format.</string>
+    <string name="error_command_empty">আগে একটি কমান্ড লিখুন</string>
+    <string name="error_command_invalid">এই কমান্ডটি ব্যবহার করা যাবে না</string>
+    <string name="error_download_canceled">ডাউনলোড বাতিল করা হয়েছে</string>
+    <string name="error_engine_init">The download engine could not start. Close and reopen Nabbo, then try again.</string>
+    <string name="error_timeout">The site took too long to respond. Check your connection and try again.</string>
+
+    <!-- Permissions -->
+    <string name="permission_notifications_title">বিজ্ঞপ্তির অনুমতি দিন</string>
+    <string name="permission_notifications_body">ডাউনলোডের অগ্রগতি দেখাতে এবং ফাইল প্রস্তুত হলে জানাতে Nabbo বিজ্ঞপ্তি ব্যবহার করে।</string>
+    <string name="permission_storage_title">স্টোরেজ অ্যাক্সেস</string>
+    <string name="permission_storage_body">আপনার Downloads ফোল্ডারে ফাইল সংরক্ষণ করতে Nabbo-এর অনুমতি দরকার।</string>
+    <string name="permission_open_settings">অ্যাপ সেটিংস খুলুন</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress_name">চলমান ডাউনলোড</string>
+    <string name="notif_channel_progress_desc">চলমান ডাউনলোডের অগ্রগতি দেখায়</string>
+    <string name="notif_channel_result_name">সম্পন্ন ডাউনলোড</string>
+    <string name="notif_channel_result_desc">ডাউনলোড সম্পন্ন বা ব্যর্থ হলে জানায়</string>
+    <string name="notif_service_title">Nabbo ডাউনলোড করছে</string>
+    <string name="notif_service_summary">%1$d টি চলমান, %2$d টি অপেক্ষমাণ</string>
+    <string name="notif_downloading">%1$s ডাউনলোড হচ্ছে</string>
+    <string name="notif_progress_line">%1$d%% · %2$s</string>
+    <string name="notif_processing">%1$s প্রক্রিয়া হচ্ছে</string>
+    <string name="notif_complete_title">ডাউনলোড সম্পন্ন</string>
+    <string name="notif_complete_text">%1$s প্রস্তুত</string>
+    <string name="notif_failed_title">ডাউনলোড ব্যর্থ</string>
+    <string name="notif_failed_text">%1$s ডাউনলোড করা যায়নি</string>
+    <string name="notif_action_cancel">বাতিল</string>
+    <string name="notif_action_cancel_all">সব বাতিল</string>
+    <string name="notif_action_open">খুলুন</string>
+    <string name="notif_action_share">শেয়ার</string>
+    <string name="notif_action_retry">আবার চেষ্টা</string>
+
+    <!-- Share / quick download -->
+    <string name="share_title">Nabbo দিয়ে ডাউনলোড করুন</string>
+    <string name="share_link_received">লিংক পাওয়া গেছে</string>
+    <string name="share_starting">ডাউনলোড শুরু হচ্ছে…</string>
+    <string name="share_added">ডাউনলোডে যোগ হয়েছে</string>
+    <string name="share_choose_options">বিকল্প বেছে নিন</string>
+    <string name="share_no_link">শেয়ার করা কনটেন্টে কোনো লিংক পাওয়া যায়নি।</string>
+
+    <!-- Toasts / snackbars -->
+    <string name="toast_link_copied">লিংক কপি হয়েছে</string>
+    <string name="toast_download_started">ডাউনলোড শুরু হয়েছে</string>
+    <string name="toast_added_to_queue">সারিতে যোগ হয়েছে</string>
+    <string name="toast_clipboard_empty">ক্লিপবোর্ড খালি</string>
+    <string name="toast_file_deleted">ফাইল মুছে ফেলা হয়েছে</string>
+    <string name="toast_saved">সংরক্ষিত হয়েছে</string>
+
+    <!-- Plurals -->
+    <plurals name="plural_items">
+        <item quantity="one">%d টি আইটেম</item>
+        <item quantity="other">%d টি আইটেম</item>
+    </plurals>
+    <plurals name="plural_downloads">
+        <item quantity="one">%d টি ডাউনলোড</item>
+        <item quantity="other">%d টি ডাউনলোড</item>
+    </plurals>
+    <plurals name="plural_selected_count">
+        <item quantity="one">%d টি নির্বাচিত</item>
+        <item quantity="other">%d টি নির্বাচিত</item>
+    </plurals>
+
+    <string name="sheet_configure_title">এই ডাউনলোডটি সাজান</string>
+    <string name="sheet_configure_subtitle">আগে ধরন ও মান বেছে নিন</string>
+    <string name="sheet_download_type">ডাউনলোডের ধরন</string>
+    <string name="sheet_format_selection">ফরম্যাট বাছাই</string>
+    <string name="sheet_format_preference">পছন্দের ফরম্যাট</string>
+    <string name="sheet_additional_options">আরও বিকল্প</string>
+    <string name="sheet_fetching_stage">পাওয়া ফরম্যাটগুলো পড়া হচ্ছে…</string>
+    <string name="sheet_format_page_title">ফরম্যাট বেছে নিন</string>
+    <string name="sheet_suggested">প্রস্তাবিত</string>
+    <string name="sheet_subtitle_languages_available">সাবটাইটেলের ভাষা</string>
+    <string name="sheet_audio_formats">অডিও</string>
+    <string name="sheet_video_no_audio">ভিডিও (অডিও ছাড়া)</string>
+    <string name="sheet_video_with_audio">অডিওসহ ভিডিও</string>
+    <string name="sheet_show_all_formats">সব %1$dটি দেখান</string>
+    <string name="sheet_show_fewer_formats">কম দেখান</string>
+    <string name="sheet_back_to_options">বিকল্পে ফিরুন</string>
+    <string name="sheet_best_quality">সেরা</string>
+    <string name="sheet_merge_note">বাছাই করা অডিওটি ভিডিওর সঙ্গে মেশানো হবে।</string>
+    <string name="sheet_live_warning">এখন LIVE চলছে — ডাউনলোড থামানো পর্যন্ত রেকর্ড হবে</string>
+</resources>

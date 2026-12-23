@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Direct share target: puts "Download with Nabbo" in the share sheet's
+         top row (Sharing Shortcuts API) instead of only in the app list. -->
+    <share-target android:targetClass="com.sahalikhon.yoink.ui.share.ShareActivity">
+        <data android:mimeType="text/plain" />
+        <category android:name="com.sahalikhon.yoink.category.SHARE_DOWNLOAD" />
+    </share-target>
+
+    <shortcut
+        android:shortcutId="share_download"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/share_title"
+        android:shortcutLongLabel="@string/share_title">
+        <intent
+            android:action="android.intent.action.SEND"
+            android:mimeType="text/plain"
+            android:targetPackage="com.sahalikhon.yoink"
+            android:targetClass="com.sahalikhon.yoink.ui.share.ShareActivity">
+            <categories android:name="com.sahalikhon.yoink.category.SHARE_DOWNLOAD" />
+        </intent>
+        <categories android:name="com.sahalikhon.yoink.category.SHARE_DOWNLOAD" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_browser"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/b11_shortcut_browser"
+        android:shortcutLongLabel="@string/b11_shortcut_browser_long">
+        <intent
+            android:action="com.sahalikhon.yoink.action.OPEN_BROWSER"
+            android:targetPackage="com.sahalikhon.yoink"
+            android:targetClass="com.sahalikhon.yoink.MainActivity" />
+    </shortcut>
+</shortcuts>

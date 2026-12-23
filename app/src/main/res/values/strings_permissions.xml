@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="perm_intro_title">Permissions Nabbo needs</string>
+    <string name="perm_intro_body">Nabbo only asks for what downloading needs. You can say no — the app still opens, and you can allow later in Settings.</string>
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_body">Shows download progress and tells you when a download finishes. Without it, downloads still work but you will not see progress outside the app.</string>
+    <string name="perm_storage_title">Storage (Android 8–9)</string>
+    <string name="perm_storage_body">Lets Nabbo save finished files into the public Download/Nabbo folder. Without it, files are saved inside Nabbo\'s own folder instead.</string>
+    <string name="perm_folder_title">Download folder</string>
+    <string name="perm_folder_body">On this Android version no storage permission is needed: downloads save to Download/Nabbo, and you can pick a custom folder any time in Settings.</string>
+    <string name="perm_battery_title">Background downloads</string>
+    <string name="perm_battery_body">Optional: allow Nabbo to keep downloading when the screen is off. Without it, Android may pause long downloads.</string>
+    <string name="perm_allow_button">Allow permissions</string>
+    <string name="perm_battery_button">Allow background downloads</string>
+    <string name="perm_continue_button">Continue</string>
+    <string name="perm_skip_button">Not now</string>
+    <string name="perm_denied_body">Some permissions were not allowed. Nabbo will still work; the features above stay limited until you allow them in Settings.</string>
+    <string name="perm_open_settings_button">Open app settings</string>
+    <string name="perm_granted_label">Allowed</string>
+    <string name="settings_general_storage_permission">Storage permission (Android 8–9)</string>
+    <string name="settings_general_storage_permission_summary">Needed to save into the public Download/Nabbo folder. Tap to allow.</string>
+</resources>

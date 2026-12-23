@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FIX agent B (QA audit 15 Dec 2026) -->
+    <string name="fixb_app_update_title">Nabbo %1$s পাওয়া যাচ্ছে</string>
+    <string name="fixb_app_update_body">আপনি %1$s ব্যবহার করছেন। GitHub থেকে নতুন সংস্করণ ডাউনলোড করবেন?</string>
+    <string name="fixb_app_update_download">ডাউনলোড</string>
+    <string name="fixb_app_update_later">পরে</string>
+    <string name="fixb_no_command_template">কোনো কমান্ড টেমপ্লেট বাছাই করা নেই। সেটিংস &gt; কাস্টম কমান্ড থেকে একটি বাছাই করুন, অথবা ভিডিও বা অডিও বেছে নিন।</string>
+    <string name="fixb_cookies_import_failed">ওই ফাইলটি সঠিক Netscape cookies.txt নয়, তাই আপনার আগের কুকিজ ফাইল অপরিবর্তিত রাখা হয়েছে।</string>
+    <string name="fixb_cookies_imported">কুকিজ ফাইল যোগ করা হয়েছে।</string>
+    <string name="fixb_mp3_overrides_format">MP3 রূপান্তর চালু আছে, তাই অডিও সবসময় MP3 হিসেবে সেভ হবে এবং এই ফরম্যাট বাছাই উপেক্ষা করা হবে।</string>
+    <string name="fixb_mkv_overrides_container">MKV রিমাক্স চালু আছে, তাই এখানে যে কন্টেইনারই বাছাই করুন, ডাউনলোড করা ভিডিও MKV হবে।</string>
+    <string name="fixb_crop_needs_embed">আগে “থাম্বনেইল এম্বেড করুন” চালু করুন — কাটা কভার ছবি অডিও ফাইলের ভেতরে বসানো হয়।</string>
+    <string name="fixb_save_audio_command_note">আপনার ডিফল্ট ধরন কমান্ড। এই সুইচ ব্যবহার করতে উপরে ডিফল্ট ধরন বদলান।</string>
+    <string name="fixb_clip_range_error">ক্লিপের শেষ অবশ্যই শুরুর পরে হতে হবে।</string>
+    <string name="fixb_clip_one_only">ক্লিপের শুধু এক প্রান্ত সেট করা আছে, তাই কোনো অংশ কাটা হবে না। শুরু ও শেষ দুটোই সেট করুন, অথবা পুরো ফাইলের জন্য দুটোই খালি রাখুন।</string>
+    <string name="fixb_command_blocked">ওই কমান্ডে %1$s আছে, যা নিরাপত্তার জন্য Nabbo ব্লক করে। এটি সরিয়ে আবার সেভ করুন।</string>
+    <string name="fixb_temp_cleared_remaining">অস্থায়ী ফাইল মোছা হয়েছে। আবার শুরু করা যায় বলে %1$s আংশিক ডাউনলোড রাখা হয়েছে।</string>
+</resources>

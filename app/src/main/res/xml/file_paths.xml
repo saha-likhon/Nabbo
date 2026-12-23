@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Temporary copies created for sharing -->
+    <cache-path name="shared_cache" path="shared/" />
+    <!-- App-private downloads (fallback when no folder is chosen) -->
+    <files-path name="app_files" path="downloads/" />
+    <!-- Nabbo (current default folder) -->
+    <external-files-path name="external_app_files" path="Download/Nabbo/" />
+    <external-path name="external_downloads" path="Download/Nabbo/" />
+    <!-- Legacy Yoink folder (pre-rename downloads): kept so files downloaded
+         before the rename can still be opened/shared from History. -->
+    <external-files-path name="external_app_files_legacy" path="Download/Yoink/" />
+    <external-path name="external_downloads_legacy" path="Download/Yoink/" />
+</paths>

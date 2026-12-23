@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="yoink_space_xs">4dp</dimen>
+    <dimen name="yoink_space_sm">8dp</dimen>
+    <dimen name="yoink_space_md">16dp</dimen>
+    <dimen name="yoink_space_lg">24dp</dimen>
+    <dimen name="yoink_space_xl">32dp</dimen>
+
+    <dimen name="yoink_corner_sm">8dp</dimen>
+    <dimen name="yoink_corner_md">16dp</dimen>
+    <dimen name="yoink_corner_lg">28dp</dimen>
+
+    <dimen name="yoink_screen_padding">20dp</dimen>
+    <dimen name="yoink_thumbnail_width">96dp</dimen>
+    <dimen name="yoink_thumbnail_height">54dp</dimen>
+    <dimen name="yoink_logo_size">72dp</dimen>
+    <dimen name="yoink_notification_icon">24dp</dimen>
+</resources>

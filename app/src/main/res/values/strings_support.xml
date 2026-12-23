@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_title">Support Nabbo</string>
+    <string name="support_summary">Nabbo is free. If it helps you, you can support development via Send Money with bKash or any bank app.</string>
+    <string name="support_open">Open support page</string>
+</resources>

@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- App / common -->
+    <string name="app_name">Nabbo</string>
+    <string name="app_tagline">Grab any video. Keep it forever.</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_done">Done</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_clear">Clear</string>
+    <string name="common_copy">Copy</string>
+    <string name="common_share">Share</string>
+    <string name="common_open">Open</string>
+    <string name="common_edit">Edit</string>
+    <string name="common_search">Search</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_enabled">On</string>
+    <string name="common_disabled">Off</string>
+    <string name="common_default">Default</string>
+    <string name="common_none">None</string>
+    <string name="common_unknown">Unknown</string>
+    <string name="common_yes">Yes</string>
+    <string name="common_no">No</string>
+    <string name="common_confirm">Confirm</string>
+    <string name="common_allow">Allow</string>
+    <string name="common_settings">Settings</string>
+    <string name="common_more_options">More options</string>
+    <string name="common_select_all">Select all</string>
+    <string name="common_deselect_all">Deselect all</string>
+    <string name="common_reset">Reset</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_queue">Downloads</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_app_logo">Nabbo logo</string>
+    <string name="cd_navigate_up">Navigate up</string>
+    <string name="cd_paste_link">Paste link from clipboard</string>
+    <string name="cd_clear_link">Clear link</string>
+    <string name="cd_thumbnail">Media thumbnail</string>
+    <string name="cd_cancel_download">Cancel download</string>
+    <string name="cd_expand">Expand</string>
+    <string name="cd_collapse">Collapse</string>
+    <string name="cd_audio">Audio</string>
+    <string name="cd_video">Video</string>
+    <string name="cd_search_history">Search history</string>
+    <string name="cd_close_search">Close search</string>
+
+    <!-- Home -->
+    <string name="home_headline">Paste a link to get started</string>
+    <string name="home_subtitle">Works with thousands of sites</string>
+    <string name="home_hint_url">Video or audio link</string>
+    <string name="home_paste">Paste</string>
+    <string name="home_download">Download</string>
+    <string name="home_clipboard_detected">Link found in clipboard</string>
+    <string name="home_clipboard_use">Use link</string>
+    <string name="home_clipboard_dismiss">Dismiss</string>
+    <string name="home_error_invalid_url">That doesn\'t look like a valid link.</string>
+    <string name="home_empty_title">Nothing here yet</string>
+    <string name="home_empty_body">Paste a link above to grab your first video or audio.</string>
+    <string name="home_recent_title">Recent downloads</string>
+    <string name="home_view_all">View all</string>
+    <string name="home_active_banner">%1$d downloading now</string>
+
+    <!-- Download sheet -->
+    <string name="sheet_title">Download options</string>
+    <string name="sheet_fetching_info">Fetching info…</string>
+    <string name="sheet_fetch_failed">Couldn\'t fetch info</string>
+    <string name="sheet_mode_audio">Audio</string>
+    <string name="sheet_mode_video">Video</string>
+    <string name="sheet_mode_command">Command</string>
+    <string name="sheet_quality">Quality</string>
+    <string name="sheet_quality_auto">Auto</string>
+    <string name="sheet_quality_custom">Custom</string>
+    <string name="sheet_format">Format</string>
+    <string name="sheet_format_fetch">Fetch formats</string>
+    <string name="sheet_format_fetching">Fetching formats…</string>
+    <string name="sheet_format_none">No formats available</string>
+    <string name="sheet_format_best_video">Best video</string>
+    <string name="sheet_format_best_audio">Best audio</string>
+    <string name="sheet_format_selected">%1$s selected</string>
+    <string name="sheet_format_video_only">Video only</string>
+    <string name="sheet_format_audio_only">Audio only</string>
+    <string name="sheet_format_video_audio">Video + audio</string>
+    <string name="sheet_audio_format">Audio format</string>
+    <string name="sheet_audio_bitrate">Audio quality</string>
+    <string name="sheet_video_resolution">Resolution</string>
+    <string name="sheet_video_container">Container</string>
+    <string name="sheet_option_playlist">Download playlist</string>
+    <string name="sheet_option_playlist_summary">%1$d items found</string>
+    <string name="sheet_option_playlist_select">Select items</string>
+    <string name="sheet_option_subtitles">Download subtitles</string>
+    <string name="sheet_option_subtitle_languages">Subtitle languages</string>
+    <string name="sheet_option_thumbnail">Save thumbnail</string>
+    <string name="sheet_option_embed_thumbnail">Embed thumbnail</string>
+    <string name="sheet_option_embed_metadata">Embed metadata</string>
+    <string name="sheet_command_label">yt-dlp arguments</string>
+    <string name="sheet_command_hint">Enter yt-dlp arguments</string>
+    <string name="sheet_command_template">Template</string>
+    <string name="sheet_command_template_pick">Choose a template</string>
+    <string name="sheet_command_warning">Custom commands run exactly as written. Check them before you start.</string>
+    <string name="sheet_start">Start download</string>
+    <string name="sheet_add_to_queue">Add to queue</string>
+    <string name="sheet_duration">Duration: %1$s</string>
+    <string name="sheet_uploader">By %1$s</string>
+    <string name="sheet_filesize_approx">About %1$s</string>
+    <string name="sheet_filesize_unknown">Size unknown</string>
+
+    <!-- Queue -->
+    <string name="queue_title">Downloads</string>
+    <string name="queue_section_active">Active</string>
+    <string name="queue_section_waiting">Waiting</string>
+    <string name="queue_section_finished">Finished</string>
+    <string name="queue_empty_title">No downloads running</string>
+    <string name="queue_empty_body">Downloads you start will appear here.</string>
+    <string name="queue_status_queued">Queued</string>
+    <string name="queue_status_preparing">Preparing</string>
+    <string name="queue_status_downloading">Downloading</string>
+    <string name="queue_status_processing">Processing</string>
+    <string name="queue_status_completed">Completed</string>
+    <string name="queue_status_failed">Failed</string>
+    <string name="queue_status_canceled">Canceled</string>
+    <string name="queue_progress_percent">%1$d%%</string>
+    <string name="queue_speed">%1$s/s</string>
+    <string name="queue_eta">%1$s left</string>
+    <string name="queue_item_of">Item %1$d of %2$d</string>
+    <string name="queue_cancel">Cancel</string>
+    <string name="queue_cancel_all">Cancel all</string>
+    <string name="queue_retry">Retry</string>
+    <string name="queue_remove">Remove from list</string>
+    <string name="queue_clear_finished">Clear finished</string>
+    <string name="queue_view_log">View log</string>
+    <string name="queue_log_title">Download log</string>
+    <string name="queue_log_copy">Copy log</string>
+    <string name="queue_cancel_confirm_title">Cancel this download?</string>
+    <string name="queue_cancel_confirm_body">The partial file will be removed.</string>
+    <string name="queue_cancel_all_confirm_title">Cancel all downloads?</string>
+    <string name="queue_cancel_all_confirm_body">Every active and waiting download will stop.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_search_hint">Search history</string>
+    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_body">Finished downloads will be listed here.</string>
+    <string name="history_no_results">No matches for \"%1$s\"</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_audio">Audio</string>
+    <string name="history_filter_video">Video</string>
+    <string name="history_open_file">Open file</string>
+    <string name="history_share_file">Share file</string>
+    <string name="history_open_source">Open source link</string>
+    <string name="history_copy_link">Copy link</string>
+    <string name="history_download_again">Download again</string>
+    <string name="history_remove_entry">Remove from history</string>
+    <string name="history_delete_file">Also delete the file</string>
+    <string name="history_clear_all">Clear history</string>
+    <string name="history_clear_confirm_title">Clear all history?</string>
+    <string name="history_clear_confirm_body">This only removes the list. Your downloaded files stay on your device.</string>
+    <string name="history_file_missing">File not found. It may have been moved or deleted.</string>
+    <string name="history_entry_removed">Removed from history</string>
+    <string name="history_undo">Undo</string>
+    <string name="history_downloaded_on">Downloaded %1$s</string>
+    <string name="history_private_note">Private mode is on. New downloads aren\'t saved here.</string>
+
+    <!-- Settings: top level -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_section_directory">Directory</string>
+    <string name="settings_section_format">Format</string>
+    <string name="settings_section_network">Network</string>
+    <string name="settings_section_look">Look &amp; feel</string>
+    <string name="settings_section_interface">Interface</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_section_general_summary">Notifications, clipboard, updates</string>
+    <string name="settings_section_directory_summary">Where files are saved</string>
+    <string name="settings_section_format_summary">Default formats, subtitles, thumbnails</string>
+    <string name="settings_section_network_summary">Mobile data, speed limit, proxy</string>
+    <string name="settings_section_look_summary">Theme, colors, language</string>
+    <string name="settings_section_interface_summary">Start screen, haptics, lists</string>
+    <string name="settings_section_about_summary">Version, credits, licenses</string>
+
+    <!-- Settings: General -->
+    <string name="settings_general_notifications">Notifications</string>
+    <string name="settings_general_notifications_summary">Show completion and failure alerts. The progress notification always shows while downloading.</string>
+    <string name="settings_general_notification_permission">Notification permission</string>
+    <string name="settings_general_notification_permission_summary">Needed on Android 13+ to show download progress</string>
+    <string name="settings_general_clipboard">Clipboard detection</string>
+    <string name="settings_general_clipboard_summary">Offer to use a link you copied</string>
+    <string name="settings_general_private_mode">Private mode</string>
+    <string name="settings_general_private_mode_summary">Don\'t save new downloads to history</string>
+    <string name="settings_general_max_concurrent">Simultaneous downloads</string>
+    <string name="settings_general_max_concurrent_summary">Up to %1$d at a time</string>
+    <string name="settings_general_ytdlp_title">yt-dlp engine</string>
+    <string name="settings_general_ytdlp_version">Version %1$s</string>
+    <string name="settings_general_ytdlp_channel">Update channel</string>
+    <string name="settings_general_ytdlp_channel_stable">Stable</string>
+    <string name="settings_general_ytdlp_channel_nightly">Nightly</string>
+    <string name="settings_general_ytdlp_auto_update">Update automatically</string>
+    <string name="settings_general_ytdlp_auto_update_summary">Check for yt-dlp updates when Nabbo starts</string>
+    <string name="settings_general_ytdlp_update_now">Update now</string>
+    <string name="settings_general_ytdlp_updating">Updating…</string>
+    <string name="settings_general_ytdlp_updated">Updated to %1$s</string>
+    <string name="settings_general_ytdlp_up_to_date">Already up to date</string>
+    <string name="settings_general_ytdlp_update_failed">Update failed</string>
+
+    <!-- Settings: Directory -->
+    <string name="settings_dir_video">Video folder</string>
+    <string name="settings_dir_audio">Audio folder</string>
+    <string name="settings_dir_default_location">Downloads/Nabbo</string>
+    <string name="settings_dir_choose">Choose folder</string>
+    <string name="settings_dir_reset">Reset to default</string>
+    <string name="settings_dir_subfolders">Create subfolders</string>
+    <string name="settings_dir_subfolders_summary">Sort files into folders by site</string>
+    <string name="settings_dir_filename_template">Filename template</string>
+    <string name="settings_dir_filename_template_summary">yt-dlp output template</string>
+    <string name="settings_dir_access_lost">Folder access was lost. Please choose the folder again.</string>
+
+    <!-- Settings: Format -->
+    <string name="settings_format_video_container">Default video format</string>
+    <string name="settings_format_video_resolution">Preferred resolution</string>
+    <string name="settings_format_video_resolution_best">Best available</string>
+    <string name="settings_format_audio_format">Default audio format</string>
+    <string name="settings_format_audio_bitrate">Audio quality</string>
+    <string name="settings_format_prefer_best">Prefer best quality</string>
+    <string name="settings_format_subtitles">Subtitles</string>
+    <string name="settings_format_subtitle_languages">Subtitle languages</string>
+    <string name="settings_format_subtitle_embed">Embed subtitles</string>
+    <string name="settings_format_subtitle_auto">Include auto-generated subtitles</string>
+    <string name="settings_format_thumbnails">Thumbnails</string>
+    <string name="settings_format_thumbnail_embed">Embed thumbnail</string>
+    <string name="settings_format_thumbnail_save">Save thumbnail as a separate file</string>
+    <string name="settings_format_metadata_embed">Embed metadata</string>
+    <string name="settings_format_playlist_default">Download playlists by default</string>
+    <string name="settings_format_templates">Command templates</string>
+    <string name="settings_format_templates_summary">Manage your saved yt-dlp commands</string>
+    <string name="settings_format_template_new">New template</string>
+    <string name="settings_format_template_name">Template name</string>
+    <string name="settings_format_template_body">Command arguments</string>
+    <string name="settings_format_template_empty">No templates yet</string>
+
+    <!-- Settings: Network -->
+    <string name="settings_network_wifi_only">Wi-Fi only</string>
+    <string name="settings_network_wifi_only_summary">Don\'t download on mobile data</string>
+    <string name="settings_network_rate_limit">Speed limit</string>
+    <string name="settings_network_rate_limit_summary">Maximum download speed</string>
+    <string name="settings_network_rate_limit_none">Unlimited</string>
+    <string name="settings_network_proxy">Proxy</string>
+    <string name="settings_network_proxy_summary">Route downloads through a proxy server</string>
+    <string name="settings_network_proxy_url">Proxy URL</string>
+    <string name="settings_network_proxy_hint">socks5://127.0.0.1:1080</string>
+    <string name="settings_network_fragments">Concurrent fragments</string>
+    <string name="settings_network_fragments_summary">Download several fragments at once</string>
+    <string name="settings_network_retries">Retries</string>
+    <string name="settings_network_cookies">Cookies</string>
+    <string name="settings_network_cookies_summary">Use a cookies file for sites that need sign-in</string>
+    <string name="settings_network_cookies_choose">Choose cookies file</string>
+    <string name="settings_network_cookies_remove">Remove cookies file</string>
+    <string name="settings_network_force_ipv4">Force IPv4</string>
+    <string name="settings_network_force_ipv4_summary">Helps on networks with broken IPv6</string>
+    <string name="settings_network_share_statistics">Help improve Nabbo by sharing anonymous download statistics</string>
+
+    <!-- Settings: Look & feel -->
+    <string name="settings_look_theme">Theme</string>
+    <string name="settings_look_theme_system">System default</string>
+    <string name="settings_look_theme_light">Light</string>
+    <string name="settings_look_theme_dark">Dark</string>
+    <string name="settings_look_dynamic_color">Dynamic color</string>
+    <string name="settings_look_dynamic_color_summary">Use wallpaper colors instead of gold (Android 12+)</string>
+    <string name="settings_look_amoled">Pure black dark theme</string>
+    <string name="settings_look_amoled_summary">Saves battery on OLED screens</string>
+    <string name="settings_look_language">Language</string>
+    <string name="settings_look_language_summary">Choose the app language</string>
+    <string name="settings_look_language_system">System default</string>
+    <string name="settings_look_language_en">English</string>
+    <string name="settings_look_language_bn">বাংলা (Bengali)</string>
+
+    <!-- Settings: Interface -->
+    <string name="settings_ui_start_screen">Start screen</string>
+    <string name="settings_ui_haptics">Haptic feedback</string>
+    <string name="settings_ui_confirm_cancel">Confirm before canceling</string>
+    <string name="settings_ui_show_thumbnails">Show thumbnails</string>
+    <string name="settings_ui_compact_lists">Compact lists</string>
+    <string name="settings_ui_compact_lists_summary">Fit more items on screen</string>
+    <string name="settings_ui_quick_download">Quick download from Share</string>
+    <string name="settings_ui_quick_download_summary">Start right away with your default options</string>
+
+    <!-- About / credits -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_build">Build %1$d</string>
+    <string name="about_description">Nabbo is a minimal video and audio downloader built on yt-dlp and FFmpeg.</string>
+    <string name="about_credits">Credits</string>
+    <string name="about_credits_summary">Open-source projects that make Nabbo possible</string>
+    <string name="about_credit_ytdlp">yt-dlp: extracts and downloads media</string>
+    <string name="about_credit_youtubedl_android">youtubedl-android: runs yt-dlp on Android</string>
+    <string name="about_credit_ffmpeg">FFmpeg: merges and converts audio and video</string>
+    <string name="about_credit_compose">Jetpack Compose and Material 3: user interface</string>
+    <string name="about_credit_androidx">AndroidX Room, DataStore and Navigation</string>
+    <string name="about_credit_coil">Coil: image loading</string>
+    <string name="about_credit_aria2">aria2: faster downloads (pack downloaded on demand)</string>
+    <string name="about_licenses">Open-source licenses</string>
+    <string name="about_supported_sites">Supported sites</string>
+    <string name="about_supported_sites_summary">See every site yt-dlp supports</string>
+    <string name="about_disclaimer">Only download content you have the right to save. You are responsible for following copyright law and each site\'s terms.</string>
+    <string name="about_independent">Nabbo is an independent app and isn\'t affiliated with yt-dlp, FFmpeg or any video platform.</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Something went wrong and the cause is not clear. Try again; if it keeps failing, update yt-dlp in Settings.</string>
+    <string name="error_with_detail">Error: %1$s</string>
+    <string name="error_see_log">See the log for details.</string>
+    <string name="error_no_network">No internet connection. Check Wi-Fi or mobile data, then try again.</string>
+    <string name="error_wifi_required">Downloads are set to Wi-Fi only, and this connection is not Wi-Fi. Connect to Wi-Fi or turn off Wi-Fi only in Settings, then Network.</string>
+    <string name="error_invalid_url">This link is not valid. Copy the full link and paste it again.</string>
+    <string name="error_unsupported_url">This link type is not supported. Try the original video page link.</string>
+    <string name="error_extractor_failed">Nabbo could not read this link; the site may have changed. Update yt-dlp in Settings, then try again.</string>
+    <string name="error_video_unavailable">This video was removed, made private, or the link is wrong. Open the link to check it still plays.</string>
+    <string name="error_private_video">This video is private. Only the owner or approved followers can download it.</string>
+    <string name="error_sign_in_required">This video needs a signed-in account. Add cookies in Settings, then Network, and try again.</string>
+    <string name="error_geo_blocked">This video is blocked in your country or region and cannot be downloaded from this connection.</string>
+    <string name="error_format_unavailable">The selected format is not offered for this media. Choose Auto or a lower quality.</string>
+    <string name="error_storage_permission">Nabbo needs permission to save files. Allow storage access or choose a download folder in Settings, then Directory.</string>
+    <string name="error_storage_full">There is not enough free storage. Delete or move some files, then try again.</string>
+    <string name="error_folder_unwritable">Nabbo cannot write to the chosen folder. Choose the folder again in Settings, then Directory.</string>
+    <string name="error_ffmpeg_failed">Converting or merging the file failed. Try Auto quality or a different format.</string>
+    <string name="error_command_empty">Enter a command first</string>
+    <string name="error_command_invalid">That command can\'t be used</string>
+    <string name="error_download_canceled">Download canceled</string>
+    <string name="error_engine_init">The download engine could not start. Close and reopen Nabbo, then try again.</string>
+    <string name="error_timeout">The site took too long to respond. Check your connection and try again.</string>
+
+    <!-- Permissions -->
+    <string name="permission_notifications_title">Allow notifications</string>
+    <string name="permission_notifications_body">Nabbo uses notifications to show download progress and tell you when files are ready.</string>
+    <string name="permission_storage_title">Storage access</string>
+    <string name="permission_storage_body">Nabbo needs permission to save files to your Downloads folder.</string>
+    <string name="permission_open_settings">Open app settings</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress_name">Active downloads</string>
+    <string name="notif_channel_progress_desc">Shows the progress of downloads in progress</string>
+    <string name="notif_channel_result_name">Finished downloads</string>
+    <string name="notif_channel_result_desc">Alerts when a download finishes or fails</string>
+    <string name="notif_service_title">Nabbo is downloading</string>
+    <string name="notif_service_summary">%1$d active, %2$d waiting</string>
+    <string name="notif_downloading">Downloading %1$s</string>
+    <string name="notif_progress_line">%1$d%% · %2$s</string>
+    <string name="notif_processing">Processing %1$s</string>
+    <string name="notif_complete_title">Download complete</string>
+    <string name="notif_complete_text">%1$s is ready</string>
+    <string name="notif_failed_title">Download failed</string>
+    <string name="notif_failed_text">%1$s couldn\'t be downloaded</string>
+    <string name="notif_action_cancel">Cancel</string>
+    <string name="notif_action_cancel_all">Cancel all</string>
+    <string name="notif_action_open">Open</string>
+    <string name="notif_action_share">Share</string>
+    <string name="notif_action_retry">Retry</string>
+
+    <!-- Share / quick download -->
+    <string name="share_title">Download with Nabbo</string>
+    <string name="share_link_received">Link received</string>
+    <string name="share_starting">Starting download…</string>
+    <string name="share_added">Added to downloads</string>
+    <string name="share_choose_options">Choose options</string>
+    <string name="share_no_link">No link found in the shared content.</string>
+
+    <!-- Toasts / snackbars -->
+    <string name="toast_link_copied">Link copied</string>
+    <string name="toast_download_started">Download started</string>
+    <string name="toast_added_to_queue">Added to queue</string>
+    <string name="toast_clipboard_empty">Clipboard is empty</string>
+    <string name="toast_file_deleted">File deleted</string>
+    <string name="toast_saved">Saved</string>
+
+    <!-- Plurals -->
+    <plurals name="plural_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="plural_downloads">
+        <item quantity="one">%d download</item>
+        <item quantity="other">%d downloads</item>
+    </plurals>
+    <plurals name="plural_selected_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+
+    <string name="sheet_configure_title">Set up this download</string>
+    <string name="sheet_configure_subtitle">Choose the type and quality first</string>
+    <string name="sheet_download_type">Download type</string>
+    <string name="sheet_format_selection">Format selection</string>
+    <string name="sheet_format_preference">Format preference</string>
+    <string name="sheet_additional_options">More options</string>
+    <string name="sheet_fetching_stage">Reading available formats…</string>
+    <string name="sheet_format_page_title">Choose a format</string>
+    <string name="sheet_suggested">Suggested</string>
+    <string name="sheet_subtitle_languages_available">Subtitle languages</string>
+    <string name="sheet_audio_formats">Audio</string>
+    <string name="sheet_video_no_audio">Video (no audio)</string>
+    <string name="sheet_video_with_audio">Video with audio</string>
+    <string name="sheet_show_all_formats">Show all %1$d</string>
+    <string name="sheet_show_fewer_formats">Show fewer</string>
+    <string name="sheet_back_to_options">Back to options</string>
+    <string name="sheet_best_quality">Best</string>
+    <string name="sheet_merge_note">The selected audio will be merged into the video.</string>
+    <string name="sheet_live_warning">LIVE now — downloading records until you stop it</string>
+</resources>

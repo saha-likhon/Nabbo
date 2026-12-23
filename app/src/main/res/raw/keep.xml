@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/raw/ytdlp is the bundled yt-dlp engine override; the download
+     library resolves it by resource name, so resource shrinking must
+     never strip it. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/ytdlp" />

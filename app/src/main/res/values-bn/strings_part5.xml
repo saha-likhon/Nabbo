@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="p5_reset_section">এই বিভাগ রিসেট করুন</string>
+    <string name="p5_reset_section_title">এই বিভাগ রিসেট করবেন?</string>
+    <string name="p5_reset_section_body">এই অপশনগুলো ডিফল্টে ফিরে যাবে।</string>
+    <string name="p5_reset_all">সব সেটিংস রিসেট করুন</string>
+    <string name="p5_reset_all_summary">ডাউনলোড ফোল্ডার অপরিবর্তিত থাকবে</string>
+    <string name="p5_reset_all_title">সব সেটিংস রিসেট করবেন?</string>
+    <string name="p5_reset_all_body">সব অপশন ডিফল্টে ফিরে যাবে। আপনার ডাউনলোড ফোল্ডার ও হিস্টরি থেকে যাবে।</string>
+
+    <string name="p5_general_section_downloads">ডাউনলোড</string>
+    <string name="p5_general_ytdlp_checking_version">ভার্সন পড়া হচ্ছে…</string>
+    <string name="p5_general_ytdlp_version_unknown">ভার্সন পাওয়া যায়নি</string>
+    <string name="p5_general_ytdlp_channel_master">মাস্টার</string>
+    <string name="p5_general_ytdlp_last_check">সর্বশেষ যাচাই: %1$s</string>
+    <string name="p5_general_ytdlp_never_checked">এখনও যাচাই করা হয়নি</string>
+    <string name="p5_general_notification_permission_denied">নোটিফিকেশন চালু করতে ট্যাপ করুন</string>
+
+    <string name="p5_dir_download_folder">ডাউনলোড ফোল্ডার</string>
+    <string name="p5_dir_choose_summary">অডিও ও ভিডিও এখানে সংরক্ষিত হবে</string>
+    <string name="p5_template_presets">প্রিসেট</string>
+    <string name="p5_template_preview">প্রিভিউ: %1$s</string>
+    <string name="p5_template_error_empty">একটি টেমপ্লেট লিখুন</string>
+    <string name="p5_template_error_separator">ফোল্ডার বিভাজক ব্যবহার করা যাবে না</string>
+    <string name="p5_template_error_extension">টেমপ্লেটে %1$s থাকতে হবে</string>
+    <string name="p5_template_error_too_long">টেমপ্লেটটি অনেক দীর্ঘ</string>
+
+    <string name="p5_format_default_type">ডিফল্ট ডাউনলোড ধরন</string>
+    <string name="p5_format_section_audio">অডিও</string>
+    <string name="p5_format_section_video">ভিডিও</string>
+    <string name="p5_format_section_playlist">প্লেলিস্ট</string>
+    <string name="p5_audio_best">মূল (রূপান্তর ছাড়া)</string>
+    <string name="p5_container_auto">স্বয়ংক্রিয়</string>
+    <string name="p5_quality_up_to_height">সর্বোচ্চ %1$dp</string>
+    <string name="p5_quality_up_to_bitrate">সর্বোচ্চ %1$d kbps</string>
+    <string name="p5_quality_custom_format">কাস্টম ফরম্যাট</string>
+    <string name="p5_subtitle_languages_hint">কমা দিয়ে ভাষার কোড লিখুন, যেমন en,bn</string>
+    <string name="p5_subtitle_languages_error">কমপক্ষে একটি ভাষার কোড লিখুন</string>
+
+    <string name="p5_network_rate_limit_dialog_hint">গতি KB/s এককে। সীমাহীন হলে ০ দিন।</string>
+    <string name="p5_network_rate_limit_error">০ থেকে %1$d এর মধ্যে একটি পূর্ণসংখ্যা লিখুন</string>
+    <string name="p5_network_rate_limit_value">%1$d KB/s</string>
+    <string name="p5_network_proxy_none">কোনো প্রক্সি নেই</string>
+    <string name="p5_network_proxy_error">পূর্ণ ঠিকানা দিন, যেমন socks5://host:port</string>
+    <string name="p5_network_proxy_dialog_hint">প্রক্সি বন্ধ করতে ঘরটি খালি রাখুন।</string>
+    <string name="p5_network_timeout">সংযোগের সময়সীমা</string>
+    <string name="p5_network_seconds">%1$d সে.</string>
+
+    <string name="p5_ui_confirm_delete">মুছে ফেলার আগে নিশ্চিত করুন</string>
+    <string name="p5_ui_confirm_delete_summary">মোছা, বাতিল করা বা সব পরিষ্কার করার আগে জিজ্ঞেস করবে</string>
+    <string name="p5_ui_quick_download_note">চালু থাকলে শেয়ার করা লিংক জিজ্ঞেস না করেই ডাউনলোডে যোগ হবে।</string>
+
+    <string name="p5_about_developer">তৈরি করেছেন Rakesh Saha Likhon</string>
+    <string name="p5_license_label">লাইসেন্স: %1$s</string>
+    <string name="p5_license_ytdlp">The Unlicense</string>
+    <string name="p5_license_youtubedl_android">GPL-3.0</string>
+    <string name="p5_license_ffmpeg">LGPL-2.1+ বা GPL-2.0+ (বান্ডেল করা বিল্ড অনুযায়ী)</string>
+    <string name="p5_license_apache">Apache-2.0</string>
+    <string name="p5_credit_material_icons">Material Icons: ইন্টারফেসে ব্যবহৃত আইকন</string>
+    <string name="p5_credit_kotlin">Kotlin ও kotlinx.coroutines: ভাষা ও অ্যাসিঙ্ক রানটাইম</string>
+    <string name="p5_licenses_dialog_body">লাইসেন্সের পূর্ণ লেখা</string>
+    <string name="p5_open_link_failed">লিংক খোলা যায়নি</string>
+
+    <string name="p5_share_link_label">লিংক</string>
+    <string name="p5_share_audio">অডিও</string>
+    <string name="p5_share_video">ভিডিও</string>
+    <string name="p5_share_duplicate">এই লিংক আগে থেকেই আপনার ডাউনলোডে আছে। তবুও যোগ করতে আবার ট্যাপ করুন।</string>
+    <string name="p5_share_adding">যোগ করা হচ্ছে…</string>
+    <string name="p5_share_dismiss">বন্ধ করুন</string>
+</resources>

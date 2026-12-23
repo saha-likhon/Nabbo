@@ -116,6 +116,25 @@ That depends on the content and your local law. Only download content you have t
 
 Nabbo is free. If it helps you, you can support development via **Send Money** with bKash or any bank app (Bangla QR) on the [support page](https://getnabbo.asf.run/support) — in English and বাংলা. Support is voluntary and goes directly toward development. Thank you for supporting Nabbo.
 
+## Source code
+
+Nabbo is **open source** under the [GPL-3.0 licence](LICENSE). The full Android
+app source lives in this repository — start with
+[`app/src/main/java/com/sahalikhon/yoink/`](app/src/main/java/com/sahalikhon/yoink/)
+(the package name predates the Nabbo rename and stays for update compatibility).
+
+Build it yourself with JDK 17 and the Android SDK (compileSdk 35):
+
+```bash
+./gradlew :app:assembleRelease
+```
+
+Release signing is optional: without a keystore the build still configures and
+debug builds work. The native yt-dlp/FFmpeg/Python bundles come from
+[youtubedl-android](https://github.com/yausername/youtubedl-android) on Maven
+Central; the pruned ARM overrides in `app/src/main/jniLibs/` are documented in
+[that folder's README](app/src/main/jniLibs/README.md).
+
 ## Credits
 
 Nabbo stands on open-source work:

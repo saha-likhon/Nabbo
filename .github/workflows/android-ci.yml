@@ -36,15 +36,15 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --stacktrace
+        run: ./gradlew testGenericDebugUnitTest --stacktrace
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleGenericDebug --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: nabbo-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: nabbo-generic-debug-apk
+          path: app/build/outputs/apk/generic/debug/*.apk
           if-no-files-found: error
           retention-days: 14

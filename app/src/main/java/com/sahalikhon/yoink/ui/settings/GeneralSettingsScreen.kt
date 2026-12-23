@@ -16,7 +16,9 @@ import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -36,6 +38,7 @@ import androidx.compose.foundation.layout.size
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sahalikhon.yoink.BuildConfig
 import com.sahalikhon.yoink.R
 import com.sahalikhon.yoink.data.model.AppSettings
 import com.sahalikhon.yoink.data.model.SettingsLimits
@@ -74,6 +77,7 @@ fun GeneralSettingsScreen(
     val versionLoaded by viewModel.ytDlpVersionLoaded.collectAsStateWithLifecycle()
     val updateState by viewModel.ytDlpUpdate.collectAsStateWithLifecycle()
     var channelDialog by rememberSaveable { mutableStateOf(false) }
+    var ytDlpConsent by rememberSaveable { mutableStateOf(false) }
     var sponsorDialog by rememberSaveable { mutableStateOf(false) }
     var sponsorCategoriesDialog by rememberSaveable { mutableStateOf(false) }
     var batteryExempt by remember { mutableStateOf(isBatteryExempt(context)) }
@@ -247,7 +251,12 @@ fun GeneralSettingsScreen(
             title = stringResource(R.string.settings_general_ytdlp_auto_update),
             summary = stringResource(R.string.settings_general_ytdlp_auto_update_summary),
             checked = g.ytDlpAutoUpdate,
-            onCheckedChange = { on -> viewModel.updateGeneral { it.copy(ytDlpAutoUpdate = on) } }
+            onCheckedChange = { on ->
+                // F-Droid build: yt-dlp updates are executable downloads, so
+                // turning auto-update on first asks for explicit consent.
+                if (on && BuildConfig.FDROID) ytDlpConsent = true
+                else viewModel.updateGeneral { it.copy(ytDlpAutoUpdate = on) }
+            }
         )
 
         val lastCheck = if (g.lastYtDlpUpdateCheckMillis > 0L) {
@@ -292,6 +301,25 @@ fun GeneralSettingsScreen(
             label = { channelLabel(it) },
             onSelect = { c -> viewModel.updateGeneral { it.copy(ytDlpChannel = c) } },
             onDismiss = { channelDialog = false }
+        )
+    }
+
+    if (ytDlpConsent) {
+        AlertDialog(
+            onDismissRequest = { ytDlpConsent = false },
+            title = { Text(stringResource(R.string.fdroid_consent_ytdlp_title)) },
+            text = { Text(stringResource(R.string.fdroid_consent_ytdlp_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    ytDlpConsent = false
+                    viewModel.updateGeneral { it.copy(ytDlpAutoUpdate = true) }
+                }) { Text(stringResource(R.string.fdroid_consent_agree)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { ytDlpConsent = false }) {
+                    Text(stringResource(R.string.fdroid_consent_cancel))
+                }
+            }
         )
     }
 

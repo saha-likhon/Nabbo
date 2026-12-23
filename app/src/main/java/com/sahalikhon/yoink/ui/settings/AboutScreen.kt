@@ -145,12 +145,15 @@ fun AboutScreen(settings: AppSettings, viewModel: SettingsViewModel, onBack: () 
             )
         }
 
-        SettingsSwitchItem(
-            title = stringResource(R.string.p6_about_auto_update_title),
-            summary = stringResource(R.string.p6_about_auto_update_summary),
-            checked = settings.general.appAutoUpdateCheck,
-            onCheckedChange = { on -> viewModel.updateGeneral { it.copy(appAutoUpdateCheck = on) } }
-        )
+        // F-Droid build: updates come from F-Droid, no GitHub release check.
+        if (!BuildConfig.FDROID) {
+            SettingsSwitchItem(
+                title = stringResource(R.string.p6_about_auto_update_title),
+                summary = stringResource(R.string.p6_about_auto_update_summary),
+                checked = settings.general.appAutoUpdateCheck,
+                onCheckedChange = { on -> viewModel.updateGeneral { it.copy(appAutoUpdateCheck = on) } }
+            )
+        }
         SettingsSectionHeader(stringResource(R.string.support_title))
         SettingsNote(stringResource(R.string.support_summary))
         SettingsClickItem(

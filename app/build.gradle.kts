@@ -53,6 +53,26 @@ android {
         }
     }
 
+    // Publish channels. `generic` is the normal Nabbo build (GitHub/website):
+    // statistics switch default ON, aria2 pack fetched in the background,
+    // small core-only native bundle from src/main/jniLibs. `fdroid` is the
+    // F-Droid build: the statistics sender code is not compiled in at all
+    // (see src/fdroid), executable downloads (aria2 pack, yt-dlp update)
+    // default OFF and need explicit in-app consent, and the native bundle
+    // comes from the youtubedl-android AAR as published (the jniLibs
+    // overrides are excluded below via androidComponents).
+    flavorDimensions += "publishChannel"
+    productFlavors {
+        create("generic") {
+            dimension = "publishChannel"
+            buildConfigField("boolean", "FDROID", "false")
+        }
+        create("fdroid") {
+            dimension = "publishChannel"
+            buildConfigField("boolean", "FDROID", "true")
+        }
+    }
+
     signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
@@ -146,6 +166,37 @@ android {
 
 kotlin {
     jvmToolchain(17)
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("publishChannel" to "fdroid")) { variant ->
+        // F-Droid builds from source: drop the prebuilt core-only bundle
+        // overrides so the youtubedl-android AAR bundle is used as published
+        // (trusted Maven prebuilt FLOSS). fdroiddata scandelete removes the
+        // same files from the source tree before building. libaria2c.so is
+        // kept: it is only a launcher, source in src/main/cpp/.
+        variant.packaging.jniLibs.excludes.addAll(
+            listOf(
+                "lib/*/libffmpeg.so",
+                "lib/*/libffprobe.so",
+                "lib/*/libffmpeg.zip.so",
+                "lib/*/libpython.zip.so"
+            )
+        )
+        // F-Droid needs a distinct versionCode per ABI APK:
+        // versionCode * 100 + ABI offset (universal 0, armeabi-v7a 1,
+        // arm64-v8a 2, x86 3, x86_64 4). Generic keeps the plain code.
+        val abiOffsets = mapOf(
+            "armeabi-v7a" to 1, "arm64-v8a" to 2, "x86" to 3, "x86_64" to 4
+        )
+        variant.outputs.forEach { output ->
+            val abi = output.filters.firstOrNull {
+                it.filterType.name == "ABI"
+            }?.identifier
+            val base = output.versionCode.get() ?: 0
+            output.versionCode.set(base * 100 + (abiOffsets[abi] ?: 0))
+        }
+    }
 }
 
 ksp {

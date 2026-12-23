@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sahalikhon.yoink.BuildConfig
 import com.sahalikhon.yoink.R
 import com.sahalikhon.yoink.data.model.AppSettings
 import com.sahalikhon.yoink.data.model.SettingsLimits
@@ -41,6 +42,7 @@ fun NetworkSettingsScreen(
     val n = settings.network
     val context = LocalContext.current
     var dialog by rememberSaveable { mutableStateOf<NetworkDialog?>(null) }
+    var aria2Consent by rememberSaveable { mutableStateOf(false) }
     val close = { dialog = null }
     val cookiesLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) viewModel.importCookies(uri)
@@ -58,7 +60,12 @@ fun NetworkSettingsScreen(
             title = stringResource(R.string.p6_network_aria2_title),
             summary = stringResource(R.string.p6_network_aria2_summary),
             checked = n.useAria2,
-            onCheckedChange = { on -> viewModel.updateNetwork { it.copy(useAria2 = on) } }
+            onCheckedChange = { on ->
+                // F-Droid build: the aria2 pack is an executable download, so
+                // turning it on first asks for explicit consent.
+                if (on && BuildConfig.FDROID) aria2Consent = true
+                else viewModel.updateNetwork { it.copy(useAria2 = on) }
+            }
         )
         SettingsSwitchItem(
             title = stringResource(R.string.settings_network_force_ipv4),
@@ -67,11 +74,14 @@ fun NetworkSettingsScreen(
             onCheckedChange = { on -> viewModel.updateNetwork { it.copy(forceIpv4 = on) } }
         )
 
-        SettingsSwitchItem(
-            title = stringResource(R.string.settings_network_share_statistics),
-            checked = n.shareStatistics,
-            onCheckedChange = { on -> viewModel.updateNetwork { it.copy(shareStatistics = on) } }
-        )
+        // F-Droid build has no statistics sender compiled in, so no switch.
+        if (!BuildConfig.FDROID) {
+            SettingsSwitchItem(
+                title = stringResource(R.string.settings_network_share_statistics),
+                checked = n.shareStatistics,
+                onCheckedChange = { on -> viewModel.updateNetwork { it.copy(shareStatistics = on) } }
+            )
+        }
 
         SettingsClickItem(
             title = stringResource(R.string.settings_network_rate_limit),
@@ -155,6 +165,25 @@ fun NetworkSettingsScreen(
             onDismiss = close
         )
         null -> Unit
+    }
+
+    if (aria2Consent) {
+        AlertDialog(
+            onDismissRequest = { aria2Consent = false },
+            title = { Text(stringResource(R.string.fdroid_consent_aria2_title)) },
+            text = { Text(stringResource(R.string.fdroid_consent_aria2_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    aria2Consent = false
+                    viewModel.updateNetwork { it.copy(useAria2 = true) }
+                }) { Text(stringResource(R.string.fdroid_consent_agree)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { aria2Consent = false }) {
+                    Text(stringResource(R.string.fdroid_consent_cancel))
+                }
+            }
+        )
     }
 
     cookiesMessage?.let { messageRes ->

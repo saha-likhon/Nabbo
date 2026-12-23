@@ -1,5 +1,7 @@
 package com.sahalikhon.yoink.data.model
 
+import com.sahalikhon.yoink.BuildConfig
+
 import com.sahalikhon.yoink.util.OutputTemplate
 
 enum class AppLanguage(val tag: String) {
@@ -68,7 +70,9 @@ object SettingsLimits {
 }
 
 data class GeneralSettings(
-    val ytDlpAutoUpdate: Boolean = true,
+    // F-Droid build: executable downloads need explicit user consent, so
+    // auto-update defaults OFF there (the switch asks first). Generic: ON.
+    val ytDlpAutoUpdate: Boolean = !BuildConfig.FDROID,
     // Nightly is the default: YouTube extractor fixes land there first and
     // stable can lag behind a breaking YouTube change.
     val ytDlpChannel: YtDlpChannel = YtDlpChannel.NIGHTLY,
@@ -88,7 +92,8 @@ data class GeneralSettings(
     val sponsorBlockMode: SponsorBlockMode = SponsorBlockMode.OFF,
     val sponsorBlockCategories: String = "sponsor,intro,outro,selfpromo",
     /** Check for a newer Yoink release on start. */
-    val appAutoUpdateCheck: Boolean = true
+    // F-Droid build: updates come from F-Droid, no GitHub release check.
+    val appAutoUpdateCheck: Boolean = !BuildConfig.FDROID
 )
 
 data class DirectorySettings(
@@ -163,9 +168,13 @@ data class NetworkSettings(
      * disclosed in Network settings). Until it is ready, or if it fails,
      * downloads use yt-dlp's built-in downloader.
      */
-    val useAria2: Boolean = true,
+    // F-Droid build: default OFF; turning it on asks for explicit consent
+    // before the pack is downloaded. Generic build: ON as before.
+    val useAria2: Boolean = !BuildConfig.FDROID,
     /** Share anonymous download statistics (Network settings switch, default on). */
-    val shareStatistics: Boolean = true
+    // F-Droid build has no statistics sender compiled in; default OFF and
+    // the switch is hidden. Generic build: ON as before.
+    val shareStatistics: Boolean = !BuildConfig.FDROID
 )
 
 data class LookAndFeelSettings(

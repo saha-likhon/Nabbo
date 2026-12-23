@@ -78,6 +78,12 @@
     <string name="p6_network_cellular_title">মোবাইল ডেটায় ডাউনলোড করুন</string>
     <string name="p6_network_cellular_summary">Wi-Fi সংযুক্ত না থাকলেও ডাউনলোড চলতে দিন।</string>
     <string name="p6_network_aria2_title">aria2 ব্যবহার করুন</string>
+    <string name="fdroid_consent_aria2_title">aria2 প্যাক ডাউনলোড করবেন?</string>
+    <string name="fdroid_consent_aria2_body">Nabbo একবার প্রায় ৫ MB-এর aria2 প্যাক (একটি চালানো যায় এমন প্রোগ্রাম) Nabbo-এর GitHub রিলিজ থেকে ডাউনলোড করবে, চেকসাম যাচাইসহ, আর দ্রুত ডাউনলোডে ব্যবহার করবে। আপনি রাজি না হলে কিছুই ডাউনলোড হবে না। যেকোনো সময় বন্ধ করতে পারবেন।</string>
+    <string name="fdroid_consent_ytdlp_title">yt-dlp আপডেট ডাউনলোড করবেন?</string>
+    <string name="fdroid_consent_ytdlp_body">Nabbo ব্যাকগ্রাউন্ডে GitHub থেকে yt-dlp আপডেট (চালানো যায় এমন কোড) ডাউনলোড করে fetching ও ডাউনলোডে চালাবে। আপনি রাজি না হলে কিছুই ডাউনলোড হবে না। যেকোনো সময় বন্ধ করতে পারবেন।</string>
+    <string name="fdroid_consent_agree">ডাউনলোড করুন</string>
+    <string name="fdroid_consent_cancel">বাতিল</string>
     <string name="p6_network_aria2_summary">aria2 দিয়ে দ্রুত ডাউনলোড। অ্যাপ ছোট রাখতে প্রায় ৫ MB-এর aria2 প্যাক একবার ব্যাকগ্রাউন্ডে Nabbo-এর GitHub রিলিজ থেকে ডাউনলোড হবে (চেকসাম যাচাইসহ)। তৈরি না হওয়া পর্যন্ত ডাউনলোড স্বাভাবিকভাবেই চলবে।</string>
     <string name="p6_command_note">ডাউনলোডের ধরন Command হলে নিচের বাছাই করা টেমপ্লেট ব্যবহার হবে। শুরু করার আগে ডাউনলোড শিটে কমান্ড বদলাতেও পারবেন।</string>
     <string name="p6_command_templates">টেমপ্লেট</string>

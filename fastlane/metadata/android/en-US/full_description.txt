@@ -1,0 +1,19 @@
+Grab any video. Keep it forever.
+
+Nabbo is a free, open-source video and audio downloader for Android, powered by yt-dlp. Paste a link, choose the quality and format, and download — no ads, no account, no subscription.
+
+Features:
+* Video downloads up to 2160p where the source offers it, with audio and video merged automatically
+* Audio extraction (MP3, M4A and more) with quality options
+* Download whole playlists at once
+* Subtitles, thumbnails and metadata embedding
+* Download queue with pause, resume, retry and scheduling
+* In-app browser with download detection, plus a floating download button
+* Custom yt-dlp command templates, SponsorBlock and cookies support
+* Network controls: Wi-Fi only, speed limit, proxy, concurrent fragments
+* Private vault with PIN/fingerprint lock, in-app player, searchable history
+* English and Bangla interface, light/dark themes
+
+Nabbo works with the many sites yt-dlp supports. Private, paid or DRM-protected content may not download. Only download content you have the right to save, and respect creators and copyright.
+
+The F-Droid build contains no statistics reporting. Optional components (yt-dlp engine updates, aria2c) are only downloaded after you explicitly agree in the app.

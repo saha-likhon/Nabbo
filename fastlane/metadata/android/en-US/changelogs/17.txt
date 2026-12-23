@@ -1,0 +1,1 @@
+Playlist download-all, clear English failure reasons, retry-all with a queue that survives restarts, finish vibration, scheduled downloads, faster downloads with aria2, original-language audio by default, thumbnail/metadata embedding off by default.

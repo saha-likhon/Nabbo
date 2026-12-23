@@ -78,6 +78,12 @@
     <string name="p6_network_cellular_title">Download on mobile data</string>
     <string name="p6_network_cellular_summary">Allow downloads when Wi-Fi is not connected.</string>
     <string name="p6_network_aria2_title">Use aria2</string>
+    <string name="fdroid_consent_aria2_title">Download the aria2 pack?</string>
+    <string name="fdroid_consent_aria2_body">Nabbo will download a ~5 MB aria2 pack (an executable program) once from Nabbo\u2019s GitHub release, verified by checksum, and use it for faster downloads. Nothing is downloaded unless you agree. You can turn this off anytime.</string>
+    <string name="fdroid_consent_ytdlp_title">Download yt-dlp updates?</string>
+    <string name="fdroid_consent_ytdlp_body">Nabbo will download yt-dlp updates (executable code) from GitHub in the background and run them for fetching and downloading. Nothing is downloaded unless you agree. You can turn this off anytime.</string>
+    <string name="fdroid_consent_agree">Download</string>
+    <string name="fdroid_consent_cancel">Cancel</string>
     <string name="p6_network_aria2_summary">Faster downloads with aria2. To keep the app small, a ~5 MB aria2 pack downloads once in the background from Nabbo\u2019s GitHub release (checksum-verified). Until it is ready, downloads work normally without it.</string>
     <string name="p6_command_note">When the download type is Command, the selected template below is used. You can still edit the command in the download sheet before starting.</string>
     <string name="p6_command_templates">Templates</string>

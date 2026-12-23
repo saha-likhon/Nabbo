@@ -81,7 +81,7 @@
     {
       "@type": "Question",
       "name": "What Android version do I need?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Android 8.0 or above. Nabbo is about 33 MB and needs no account to use." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Android 8.0 or above. Nabbo is about 35 MB and needs no account to use." }
     }
   ]
 }
@@ -308,7 +308,7 @@ html[data-theme="dark"] .theme-btn .tb-moon{opacity:1;transform:rotate(0deg) sca
 
 <header id="top"><div class="wrap nav">
 <a class="brand" href="#top"><span class="logo" role="img" aria-label="Nabbo logo"></span>Nabbo</a>
-<nav class="links" aria-label="Primary"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#engines">Engines</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="blog/">Blog</a><a href="https://github.com/saha-likhon/Nabbo" rel="noopener">GitHub</a>
+<nav class="links" aria-label="Primary"><a href="#whats-new">What’s new</a><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#engines">Engines</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="blog/">Blog</a><a href="https://github.com/saha-likhon/Nabbo" rel="noopener">GitHub</a>
 <button class="theme-btn" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Dark mode"><span class="tb-stars" aria-hidden="true"><i></i><i></i><i></i></span><svg class="tb-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span class="tb-knob" aria-hidden="true"><svg class="tb-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="#fff3cf"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg><svg class="tb-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.8 8.8 0 1 1 9.5 3.5a7.2 7.2 0 1 0 11 11z"/></svg></span></button>
 <a class="btn btn-gold btn-sm" href="https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-arm64-v8a.apk" rel="noopener">Download <span class="pill">Beta</span></a></nav>
 </div></header>
@@ -398,7 +398,7 @@ btn.addEventListener("click",function(){
 <a class="btn btn-ghost" href="https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-armeabi-v7a.apk" rel="noopener"><svg class="i"><use href="#dl"/></svg>Download 32-bit</a>
 <a class="btn btn-ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D" rel="noopener">Get it on Obtainium</a>
 </div>
-<p class="fine"><b>Which one?</b> 64-bit (arm64-v8a, 33.4 MB) suits most modern phones, usually from 2019 or later. 32-bit (armeabi-v7a, 31.9 MB) is for older phones. Both need Android 8.0 or above; if one says “App not installed”, try the other. <a href="https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.4-beta" rel="noopener">Release notes on GitHub</a>. Known issue: fetching a link can take a little time.</p>
+<p class="fine"><b>Which one?</b> 64-bit (arm64-v8a, 35.0 MB) suits most modern phones, usually from 2019 or later. 32-bit (armeabi-v7a, 33.4 MB) is for older phones. Both need Android 8.0 or above; if one says “App not installed”, try the other. <a href="https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.4-beta" rel="noopener">Release notes on GitHub</a>. Known issue: fetching a link can take a little time.</p>
 </div>
 <div class="stage">
 <div class="glow"></div>
@@ -411,6 +411,21 @@ btn.addEventListener("click",function(){
 </div>
 </div></section>
 
+
+<section id="whats-new"><div class="wrap">
+<div class="head"><h2>What’s new in v0.2.4 Beta.</h2><p class="lead">Playlists in one tap, clearer failures, and faster downloads — still free, no ads, no account.</p></div>
+<div class="bento">
+<div class="card w4 hl"><div class="ic"><svg class="i"><use href="#list"/></svg></div><h3>Playlist download-all</h3><p>Queue a whole playlist in one tap with the new “Download all” button, or pick just the videos you want.</p></div>
+<div class="card"><div class="ic"><svg class="i"><use href="#code"/></svg></div><h3>Clear failure reasons</h3><p>When a download fails, Nabbo says why in plain English and what to do next.</p></div>
+<div class="card w3"><div class="ic"><svg class="i"><use href="#dl"/></svg></div><h3>Retry all</h3><p>Retry every failed download at once — and the queue now survives an app restart.</p></div>
+<div class="card w3"><div class="ic"><svg class="i"><use href="#heart"/></svg></div><h3>Vibration on finish</h3><p>Your phone vibrates when a download finishes, so you don’t have to watch the screen.</p></div>
+<div class="card w3"><div class="ic"><svg class="i"><use href="#tag"/></svg></div><h3>Schedule downloads</h3><p>Set a download to start later — for example at night, on cheap data.</p></div>
+<div class="card w3"><div class="ic"><svg class="i"><use href="#term"/></svg></div><h3>aria2 speed pack</h3><p>An optional ~5 MB pack downloads once in the background after install and speeds up large downloads. The APK itself stays small, and normal downloading works until it arrives.</p></div>
+<div class="card w3"><div class="ic"><svg class="i"><use href="#mus"/></svg></div><h3>Original-language audio</h3><p>Videos download in their original language by default — a Bengali video keeps its Bengali audio, not a translated dub.</p></div>
+<div class="card w3"><div class="ic"><svg class="i"><use href="#cc"/></svg></div><h3>Thumbnail &amp; metadata off by default</h3><p>Thumbnail and metadata embedding are now off by default. Turn them on in Settings if you want them.</p></div>
+</div>
+<p class="fine">Full details in the <a href="https://github.com/saha-likhon/Nabbo/releases/tag/v0.2.4-beta" rel="noopener">v0.2.4 Beta release notes on GitHub</a>.</p>
+</div></section>
 
 <section id="telegram-bot"><div class="wrap">
 <div class="head"><h2>No install? Use the Telegram bot.</h2><p class="lead">Nabbo Bot downloads right inside Telegram — send a link, pick video quality or MP3/M4A audio, and the file arrives in chat. It works in the Telegram app, or in your browser with Telegram Web, so there is nothing to install. Files up to 50 MB in chat; for bigger files, use the free Nabbo app above.</p></div>
@@ -485,7 +500,7 @@ btn.addEventListener("click",function(){
 <div class="faq">
 <details><summary>What is Nabbo?<svg class="i"><use href="#plus"/></svg></summary><div class="ans"><div><p>Nabbo is a free video and audio downloader for Android. Paste a link, choose the quality and format, and download — video up to 2160p where the source offers it, or audio as MP3/M4A. It also has playlists, subtitles, thumbnails, an in-app browser and player, and a private vault.</p></div></div></details>
 <details><summary>Which sites does Nabbo support?<svg class="i"><use href="#plus"/></svg></summary><div class="ans"><div><p>The app works with YouTube, Facebook, Instagram, TikTok, Pinterest, X and 1000+ other sites supported by yt-dlp. The website downloader on this page works with Facebook, TikTok, Instagram and Pinterest — YouTube blocks the free website server, so use the app or the Telegram bot for YouTube.</p></div></div></details>
-<details><summary>What Android version do I need?<svg class="i"><use href="#plus"/></svg></summary><div class="ans"><div><p>Android 8.0 or above. Nabbo is about 33 MB and needs no account to use.</p></div></div></details>
+<details><summary>What Android version do I need?<svg class="i"><use href="#plus"/></svg></summary><div class="ans"><div><p>Android 8.0 or above. Nabbo is about 35 MB and needs no account to use.</p></div></div></details>
 <details><summary>Which APK should I download?<svg class="i"><use href="#plus"/></svg></summary><div class="ans"><div><p>Most modern phones need the 64-bit (arm64-v8a) APK. Older 32-bit phones need the armeabi-v7a APK. If one says &ldquo;App not installed&rdquo;, try the other.</p></div></div></details>
 <details><summary>Does Nabbo have ads or need an account?<svg class="i"><use href="#plus"/></svg></summary><div class="ans"><div><p>No ads, no account, no subscription — every feature is free. If Nabbo helps you, you can <a href="/support">support it voluntarily</a>.</p></div></div></details>
 <details><summary>Is there a Telegram bot?<svg class="i"><use href="#plus"/></svg></summary><div class="ans"><div><p>Yes — <a href="https://t.me/nabdownloader_bot" rel="noopener">@nabdownloader_bot</a>. Send it a link and pick a quality; Telegram limits bot files to 50 MB, so bigger downloads belong in the app.</p></div></div></details>
@@ -502,7 +517,7 @@ btn.addEventListener("click",function(){
 <footer><div class="wrap">
 <div class="fg">
 <div><a class="brand" href="#top"><span class="logo" role="img" aria-label="Nabbo logo"></span>Nabbo</a><p class="fl">A free video and audio downloader for Android.</p></div>
-<div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="guide.html">Guide</a></li><li><a href="blog/">Blog</a></li></ul></div>
+<div><h4>Product</h4><ul><li><a href="#whats-new">What’s new</a></li><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="guide.html">Guide</a></li><li><a href="blog/">Blog</a></li></ul></div>
 <div><h4>Project</h4><ul><li><a href="https://github.com/saha-likhon/Nabbo" rel="noopener">GitHub repository</a></li><li><a href="https://github.com/saha-likhon/Nabbo/releases" rel="noopener">Releases</a></li><li><a href="https://github.com/saha-likhon/Nabbo/issues" rel="noopener">Report an issue</a></li><li><a href="support/">Support Nabbo</a></li></ul></div>
 <div><h4>Credits</h4><ul><li><a href="https://github.com/yt-dlp/yt-dlp" rel="noopener">yt-dlp</a></li><li><a href="https://github.com/yausername/youtubedl-android" rel="noopener">youtubedl-android</a></li><li><a href="https://ffmpeg.org" rel="noopener">FFmpeg</a></li></ul></div>
 </div>

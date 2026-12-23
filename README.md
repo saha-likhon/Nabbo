@@ -128,8 +128,8 @@ Home · Browser · Downloads · History · Settings
 
 | File | For | Size |
 | --- | --- | --- |
-| [Nabbo-0.2.4-beta-arm64-v8a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 33.4 MB |
-| [Nabbo-0.2.4-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-armeabi-v7a.apk) | 32-bit / older phones | 31.9 MB |
+| [Nabbo-0.2.4-beta-arm64-v8a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 35.0 MB |
+| [Nabbo-0.2.4-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-armeabi-v7a.apk) | 32-bit / older phones | 33.4 MB |
 
 Both need **Android 8.0 or above**. If one says “App not installed”, try the
 other. SHA-256 checksums are in `SHA256SUMS.txt` on the

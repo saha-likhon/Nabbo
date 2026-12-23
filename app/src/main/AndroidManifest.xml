@@ -120,6 +120,19 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!--
+            Remove the ProfileInstallReceiver that androidx.profileinstaller
+            (transitive via Compose/AppCompat) merges in. That receiver is
+            exported and guarded by android.permission.DUMP, which Nabbo
+            neither requests nor needs; removing the receiver keeps DUMP
+            out of the merged manifest/APK entirely instead of leaving an
+            exported receiver behind. Baseline-profile installation via
+            shell broadcast is not used by Nabbo.
+        -->
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            tools:node="remove" />
+
         <!-- Persists the chosen app language on API < 33 (AppCompat per-app locales) -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

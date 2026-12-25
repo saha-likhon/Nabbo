@@ -20,6 +20,16 @@ Built in Bangladesh, for everyone.
 [![Engine](https://img.shields.io/badge/engine-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
 [![Get it on Obtainium](https://img.shields.io/badge/Get%20it%20on-Obtainium-2ea44f.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D)
 
+<p align="center">
+  <a href="https://store.appforshare.io/apps/com.sahalikhon.yoink"><img src="https://img.shields.io/badge/Also%20on-AppForShare-E65100?style=for-the-badge" alt="Also on AppForShare"></a>
+  <a href="https://www.opensourceplaystore.com/app/nabbo/"><img src="https://img.shields.io/badge/Also%20on-Open%20Source%20Play%20Store-2E7D32?style=for-the-badge" alt="Also on Open Source Play Store"></a>
+  <a href="https://uptozishu.zishuai.cloud/apps/com.sahalikhon.yoink/"><img src="https://img.shields.io/badge/Also%20on-UptoZishu-1565C0?style=for-the-badge" alt="Also on UptoZishu"></a>
+  <a href="https://appteka.store/app/6c1r353022"><img src="https://img.shields.io/badge/Also%20on-Appteka-6A1B9A?style=for-the-badge" alt="Also on Appteka"></a>
+  <a href="https://sourceforge.net/projects/nabbo/"><img src="https://img.shields.io/badge/Also%20on-SourceForge-FF6600?style=for-the-badge" alt="Also on SourceForge"></a>
+  <a href="https://github.com/pcqpcq/open-source-android-apps"><img src="https://img.shields.io/badge/Also%20on-pcqpcq%20list-0A0A0C?style=for-the-badge" alt="Also on pcqpcq list"></a>
+  <a href="https://github.com/MoonWalker440/Music-Megathread"><img src="https://img.shields.io/badge/Also%20on-Music-Megathread-37474F?style=for-the-badge" alt="Also on Music-Megathread"></a>
+</p>
+
 [**Download 64-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-arm64-v8a.apk)
 · [**Download 32-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.2.4-beta/Nabbo-0.2.4-beta-armeabi-v7a.apk)
 · [**Website**](https://getnabbo.asf.run/)

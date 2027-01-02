@@ -13,40 +13,42 @@ pick your quality, download. No ads, no account, no subscription.
 Built in Bangladesh, for everyone.
 
 [![Release](https://img.shields.io/github/v/release/saha-likhon/Nabbo?include_prereleases&label=release)](https://github.com/saha-likhon/Nabbo/releases)
-[![Version](https://img.shields.io/badge/version-v0.3.0%20Beta-f5b53f.svg)](https://github.com/saha-likhon/Nabbo/releases/tag/v0.3.0-beta)
+[![Version](https://img.shields.io/badge/version-v1.0.0%20Stable-2ea44f.svg)](https://github.com/saha-likhon/Nabbo/releases/tag/v1.0.0)
 [![Downloads](https://img.shields.io/github/downloads/saha-likhon/Nabbo/total?label=downloads)](https://github.com/saha-likhon/Nabbo/releases)
 [![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-green.svg)](#download)
 [![Licence](https://img.shields.io/github/license/saha-likhon/Nabbo?label=licence)](LICENSE)
 [![Engine](https://img.shields.io/badge/engine-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
-[![Get it on Obtainium](https://img.shields.io/badge/Get%20it%20on-Obtainium-2ea44f.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D)
+[![Get it on Obtainium](https://img.shields.io/badge/Get%20it%20on-Obtainium-2ea44f.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.nabbo%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D)
 
 <p align="center">
-  <a href="https://store.appforshare.io/apps/com.sahalikhon.yoink"><img src="https://img.shields.io/badge/Also%20on-AppForShare-E65100?style=for-the-badge" alt="Also on AppForShare"></a>
   <a href="https://www.opensourceplaystore.com/app/nabbo/"><img src="https://img.shields.io/badge/Also%20on-Open%20Source%20Play%20Store-2E7D32?style=for-the-badge" alt="Also on Open Source Play Store"></a>
-  <a href="https://uptozishu.zishuai.cloud/apps/com.sahalikhon.yoink/"><img src="https://img.shields.io/badge/Also%20on-UptoZishu-1565C0?style=for-the-badge" alt="Also on UptoZishu"></a>
   <a href="https://appteka.store/app/6c1r353022"><img src="https://img.shields.io/badge/Also%20on-Appteka-6A1B9A?style=for-the-badge" alt="Also on Appteka"></a>
   <a href="https://sourceforge.net/projects/nabbo/"><img src="https://img.shields.io/badge/Also%20on-SourceForge-FF6600?style=for-the-badge" alt="Also on SourceForge"></a>
   <a href="https://github.com/pcqpcq/open-source-android-apps"><img src="https://img.shields.io/badge/Also%20on-pcqpcq%20list-0A0A0C?style=for-the-badge" alt="Also on pcqpcq list"></a>
   <a href="https://github.com/MoonWalker440/Music-Megathread"><img src="https://img.shields.io/badge/Also%20on-Music-Megathread-37474F?style=for-the-badge" alt="Also on Music-Megathread"></a>
 </p>
 
-[**Download 64-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.3.0-beta/Nabbo-0.3.0-beta-arm64-v8a.apk)
-· [**Download 32-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v0.3.0-beta/Nabbo-0.3.0-beta-armeabi-v7a.apk)
+[**Download 64-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v1.0.0/Nabbo-1.0.0-arm64-v8a.apk)
+· [**Download 32-bit APK**](https://github.com/saha-likhon/Nabbo/releases/download/v1.0.0/Nabbo-1.0.0-armeabi-v7a.apk)
 · [**Website**](https://getnabbo.asf.run/)
 · [**Telegram Bot**](https://t.me/nabdownloader_bot)
 · [**Support**](https://getnabbo.asf.run/support)
-· [**Get it on Obtainium**](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D)
+· [**Get it on Obtainium**](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.nabbo%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D)
 
 </div>
 
-> **Beta notice:** Nabbo v0.3.0 Beta is a public beta for Android 7.0 and
-> above. Fetching a link can take a little time, and rough edges are
-> expected. Bug reports are welcome on the
-> [Issues page](https://github.com/saha-likhon/Nabbo/issues).
+> **Stable release:** Nabbo v1.0.0 Stable is out for Android 7.0 and
+> above. Coming from the old Beta? Uninstall it first, then install this
+> release — the package name is now `com.sahalikhon.nabbo`. Bug reports
+> are welcome on the [Issues page](https://github.com/saha-likhon/Nabbo/issues).
 
-## What's new in v0.3.0 Beta
+## What's new in v1.0.0 Stable
 
-Android 7.0+ support, one-tap Tools, batch link import, backup & restore, picture-in-picture (Android 8+), channel/playlist watch, Hindi/Urdu/Arabic/Spanish, general file download, WebDAV cloud upload, QR transfer to PC and Link Doctor.
+YouTube tab, clipboard prefetch, aria2c indicator and faster fetching — on
+top of Android 7.0+ support, one-tap Tools, batch link import, backup &
+restore, picture-in-picture (Android 8+), channel/playlist watch,
+Hindi/Urdu/Arabic/Spanish, general file download, WebDAV cloud upload, QR
+transfer to PC and Link Doctor.
 
 ## Contents
 
@@ -140,14 +142,14 @@ Home · Browser · Downloads · History · Settings
 
 ## Download
 
-| File | For | Size |
-| --- | --- | --- |
-| [Nabbo-0.3.0-beta-arm64-v8a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.3.0-beta/Nabbo-0.3.0-beta-arm64-v8a.apk) | 64-bit phones (most modern phones) | 35.0 MB |
-| [Nabbo-0.3.0-beta-armeabi-v7a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v0.3.0-beta/Nabbo-0.3.0-beta-armeabi-v7a.apk) | 32-bit / older phones | 33.4 MB |
+| File | For |
+| --- | --- |
+| [Nabbo-1.0.0-arm64-v8a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v1.0.0/Nabbo-1.0.0-arm64-v8a.apk) | 64-bit phones (most modern phones) |
+| [Nabbo-1.0.0-armeabi-v7a.apk](https://github.com/saha-likhon/Nabbo/releases/download/v1.0.0/Nabbo-1.0.0-armeabi-v7a.apk) | 32-bit / older phones |
 
 Both need **Android 7.0 or above**. If one says “App not installed”, try the
 other. SHA-256 checksums are in `SHA256SUMS.txt` on the
-[release page](https://github.com/saha-likhon/Nabbo/releases/tag/v0.3.0-beta).
+[release page](https://github.com/saha-likhon/Nabbo/releases/tag/v1.0.0).
 
 Nabbo is not on the Google Play Store — downloader apps are restricted by
 Play Store policy. Official places to get it:
@@ -156,8 +158,8 @@ Play Store policy. Official places to get it:
 - [Official website](https://getnabbo.asf.run/)
 - [BengalLaunch](https://bengallaunch.com/p/nabbo)
 - [itch.io](https://rakeshsahalikhon.itch.io/nabbo)
-- [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.yoink%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D) — add Nabbo in Obtainium for automatic update
-  notifications from GitHub Releases (pre-releases included, and the APK
+- [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.sahalikhon.nabbo%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsaha-likhon%2FNabbo%22%2C%22author%22%3A%22saha-likhon%22%2C%22name%22%3A%22Nabbo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%7D%22%7D) — add Nabbo in Obtainium for automatic update
+  notifications from GitHub Releases (the APK
   matching your phone's architecture is picked automatically)
 - F-Droid submission is in review — not listed yet
 
@@ -198,9 +200,9 @@ with 1,000+ sites. That said, honestly:
 - Fetching formats can take a few seconds, especially on slow networks.
 - The website downloader cannot fetch YouTube (server IP blocked) — the app
   and bot are the YouTube route.
-- This is a beta: expect rough edges, and please
-  [report problems](https://github.com/saha-likhon/Nabbo/issues) with the
-  link and what happened.
+- If something fails, please
+  [report the problem](https://github.com/saha-likhon/Nabbo/issues) with
+  the link and what happened.
 
 ## FAQ
 
